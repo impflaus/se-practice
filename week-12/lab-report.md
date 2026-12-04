@@ -128,16 +128,35 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 ### 4.1 Three parts
 
-| Part | File in `app/` (and function) | What it does |
+| Part | File in app/ (and function) | What it does |
 | --- | --- | --- |
-| Validation | | |
-| Availability calculation | | |
-| UI display | | |
+| Validation | src/utils/availability.ts — parseTimeToMinutes(), checkAvailability() | Validates time format, duration, and booking boundaries before processing the request. |
+| Availability calculation | src/utils/availability.ts — checkAvailability() | Applies the six deterministic rules in order and returns isAvailable, reasonCode, and message without changing bookings. |
+| UI display | src/components/RoomChecker.tsx — RoomChecker() | Displays the input controls, existing bookings, availability status, reason code, and explanation. |
 
 ### 4.2 How to run it
 
 ```text
-(paste here)
+Environment: Local computer (macOS)
+Stack: React, TypeScript, Vite, Vitest
+
+Commands:
+cd week-12/app
+npm ci
+npm run dev
+
+Open the local address displayed by Vite.
+
+Verification:
+npx vitest run
+npm run build
+npm run lint
+
+Observed results:
+- Vitest: 32 tests passed across 2 test files.
+- Production build: successful.
+- ESLint: 0 errors after removing two unused constants.
+- A TypeScript parser compatibility warning remains.
 ```
 
 ### 4.3 The implementation prompt and the answer
@@ -146,14 +165,464 @@ What you sent, exactly (the deck's prompt with `[environment]` replaced, and the
 it):
 
 ```text
-(paste here)
+Act as a software engineering assistant. Implement the Smart Campus availability contract in my local React + TypeScript (Vite) project at week-12/app. Keep all six acceptance criteria unchanged. Use fictional data only. Separate deterministic booking rules from presentation. Explain limitations and provide tests. Do not invent successful test results.
 ```
 
 The assistant's answer, pasted unedited (its description of each changed file is enough if the code
 is long):
 
 ```text
-(paste here)
+Here is the implementation of the **Smart Campus Room Availability Checker** following the deterministic rule hierarchy and acceptance criteria specified in Section 3 of the contract.
+
+---
+
+### Implementation Architecture
+
+The architecture separates the deterministic business rules from the React user interface to keep validation logic testable, pure, and independent of component lifecycle side effects.
+
+1. **`src/utils/availability.ts`**: Pure deterministic evaluation engine.
+2. **`src/components/RoomChecker.tsx`**: Responsive React UI component.
+3. **`src/utils/availability.test.ts`**: Vitest test suite covering T1–T8.
+
+---
+
+### 1. Deterministic Core Logic (`src/utils/availability.ts`)
+
+```typescript
+export interface Booking {
+  readonly id: string;
+  readonly start: string; // HH:MM
+  readonly end: string;   // HH:MM
+}
+
+export interface AvailabilityInput {
+  readonly start: string;
+  readonly durationMinutes: number;
+  readonly roomBlocked: boolean;
+  readonly now: string;
+  readonly bookings: ReadonlyArray<Booking>;
+}
+
+export type ReasonCode =
+  | 'invalid_time'
+  | 'past_time'
+  | 'too_long'
+  | 'room_blocked'
+  | 'overlap'
+  | 'available';
+
+export interface AvailabilityResult {
+  readonly isAvailable: boolean;
+  readonly reasonCode: ReasonCode;
+  readonly message: string;
+}
+
+export const FIXED_BOOKINGS: ReadonlyArray<Booking> = Object.freeze([
+  Object.freeze({ id: 'B1', start: '10:00', end: '11:00' }),
+  Object.freeze({ id: 'B2', start: '14:00', end: '15:00' }),
+]);
+
+/**
+  Converts "HH:MM" string to minutes from midnight (0–1440).
+  Returns null if format is invalid.
+ */
+export function parseTimeToMinutes(timeStr: string): number | null {
+  if (!timeStr || typeof timeStr !== 'string') return null;
+
+  // Accept valid 24-hour time "00:00" through "23:59" or explicit "24:00"
+  if (timeStr === '24:00') return 1440;
+  if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(timeStr)) return null;
+
+  const [hours, minutes] = timeStr.split(':').map(Number);
+  return hours * 60 + minutes;
+}
+
+/**
+  Evaluates room availability following strict rule precedence:
+  1. invalid_time
+  2. past_time
+  3. too_long
+  4. room_blocked
+  5. overlap
+  6. available
+ */
+export function checkAvailability(input: AvailabilityInput): AvailabilityResult {
+  const { start, durationMinutes, roomBlocked, now, bookings } = input;
+
+  const startMins = parseTimeToMinutes(start);
+  const nowMins = parseTimeToMinutes(now);
+  const isIntegerDuration = Number.isInteger(durationMinutes);
+
+  // Rule 1: invalid_time
+  // Duration must be positive integer; times must be valid HH:MM; end <= 24:00 (1440 mins)
+  if (!isIntegerDuration || durationMinutes <= 0 || startMins === null || nowMins === null) {
+    return {
+      isAvailable: false,
+      reasonCode: 'invalid_time',
+      message: 'Invalid input: duration must be a positive integer and times must follow HH:MM format.',
+    };
+  }
+
+  const endMins = startMins + durationMinutes;
+  if (endMins > 1440) {
+    return {
+      isAvailable: false,
+      reasonCode: 'invalid_time',
+      message: 'Invalid time: requested booking exceeds 24:00.',
+    };
+  }
+
+  // Rule 2: past_time (start <= now)
+  if (startMins <= nowMins) {
+    return {
+      isAvailable: false,
+      reasonCode: 'past_time',
+      message: 'Start time must be strictly after the current time.',
+    };
+  }
+
+  // Rule 3: too_long (duration > 120 minutes)
+  if (durationMinutes > 120) {
+    return {
+      isAvailable: false,
+      reasonCode: 'too_long',
+      message: 'Requested duration exceeds the maximum limit of 120 minutes.',
+    };
+  }
+
+  // Rule 4: room_blocked (roomBlocked === true)
+  if (roomBlocked) {
+    return {
+      isAvailable: false,
+      reasonCode: 'room_blocked',
+      message: 'Room A-101 is currently blocked.',
+    };
+  }
+
+  // Rule 5: overlap (start < booking.end AND end > booking.start)
+  for (const booking of bookings) {
+    const bStartMins = parseTimeToMinutes(booking.start);
+    const bEndMins = parseTimeToMinutes(booking.end);
+
+    if (bStartMins !== null && bEndMins !== null) {
+      if (startMins < bEndMins && endMins > bStartMins) {
+        return {
+          isAvailable: false,
+          reasonCode: 'overlap',
+          message: `Requested time conflicts with existing booking ${booking.id} (${booking.start}–${booking.end}).`,
+        };
+      }
+    }
+  }
+
+  // Rule 6: available
+  return {
+    isAvailable: true,
+    reasonCode: 'available',
+    message: 'Room A-101 is available for the requested time.',
+  };
+}
+
+```
+
+---
+
+### 2. UI Component (`src/components/RoomChecker.tsx`)
+
+This component provides accessible controls for desktop and mobile screens using fluid grid CSS.
+
+```tsx
+import React, { useState } from 'react';
+import { checkAvailability, FIXED_BOOKINGS, AvailabilityResult } from '../utils/availability';
+
+export const RoomChecker: React.FC = () => {
+  const [now, setNow] = useState<string>('09:00');
+  const [start, setStart] = useState<string>('11:30');
+  const [durationMinutes, setDurationMinutes] = useState<number>(60);
+  const [roomBlocked, setRoomBlocked] = useState<boolean>(false);
+
+  const result: AvailabilityResult = checkAvailability({
+    start,
+    durationMinutes,
+    roomBlocked,
+    now,
+    bookings: FIXED_BOOKINGS,
+  });
+
+  return (
+    <div style={styles.container}>
+      <header style={styles.header}>
+        <h1 style={styles.title}>Smart Campus Room Checker</h1>
+        <p style={styles.subtitle}>Room: <strong>Room A-101</strong></p>
+      </header>
+
+      <section style={styles.card}>
+        <h2 style={styles.sectionTitle}>Existing Bookings (Immutable)</h2>
+        <ul style={styles.bookingList}>
+          {FIXED_BOOKINGS.map((b) => (
+            <li key={b.id} style={styles.bookingItem}>
+              <span>{b.id}</span>
+              <span>{b.start} – {b.end}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <form style={styles.form} onSubmit={(e) => e.preventDefault()}>
+        <div style={styles.fieldGroup}>
+          <label htmlFor="now-input" style={styles.label}>Current Time (now)</label>
+          <input
+            id="now-input"
+            type="time"
+            value={now}
+            onChange={(e) => setNow(e.target.value)}
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.fieldGroup}>
+          <label htmlFor="start-input" style={styles.label}>Start Time</label>
+          <input
+            id="start-input"
+            type="time"
+            value={start}
+            onChange={(e) => setStart(e.target.value)}
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.fieldGroup}>
+          <label htmlFor="duration-input" style={styles.label}>Duration (minutes)</label>
+          <input
+            id="duration-input"
+            type="number"
+            value={durationMinutes}
+            onChange={(e) => setDurationMinutes(Number(e.target.value))}
+            style={styles.input}
+          />
+        </div>
+
+        <div style={styles.checkboxGroup}>
+          <input
+            id="blocked-checkbox"
+            type="checkbox"
+            checked={roomBlocked}
+            onChange={(e) => setRoomBlocked(e.target.checked)}
+            style={styles.checkbox}
+          />
+          <label htmlFor="blocked-checkbox" style={styles.label}>Block Room</label>
+        </div>
+      </form>
+
+      <section
+        style={{
+          ...styles.resultCard,
+          borderColor: result.isAvailable ? '#10B981' : '#EF4444',
+          backgroundColor: result.isAvailable ? '#F0FDF4' : '#FEF2F2',
+        }}
+      >
+        <h2 style={styles.sectionTitle}>Status</h2>
+        <p style={{ ...styles.statusText, color: result.isAvailable ? '#047857' : '#B91C1C' }}>
+          {result.isAvailable ? 'AVAILABLE' : 'UNAVAILABLE'}
+        </p>
+        <div style={styles.resultDetails}>
+          <p><strong>Reason Code:</strong> <code>{result.reasonCode}</code></p>
+          <p><strong>Details:</strong> {result.message}</p>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+const styles: Record<string, React.CSSProperties> = {
+  container: {
+    maxWidth: '640px',
+    margin: '0 auto',
+    padding: '1.5rem',
+    fontFamily: 'system-ui, -apple-system, sans-serif',
+    boxSizing: 'border-box',
+  },
+  header: { marginBottom: '1.5rem' },
+  title: { fontSize: '1.5rem', margin: 0 },
+  subtitle: { margin: '0.25rem 0 0 0', color: '#4B5563' },
+  card: {
+    backgroundColor: '#F9FAFB',
+    padding: '1rem',
+    borderRadius: '8px',
+    border: '1px solid #E5E7EB',
+    marginBottom: '1.5rem',
+  },
+  sectionTitle: { fontSize: '1rem', marginTop: 0, marginBottom: '0.5rem' },
+  bookingList: { listStyle: 'none', padding: 0, margin: 0 },
+  bookingItem: {
+    display: 'flex',
+    justifyContent: 'space-between',
+    padding: '0.375rem 0',
+    borderBottom: '1px solid #E5E7EB',
+    fontSize: '0.9rem',
+  },
+  form: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+    gap: '1rem',
+    marginBottom: '1.5rem',
+  },
+  fieldGroup: { display: 'flex', flexDirection: 'column', gap: '0.25rem' },
+  checkboxGroup: { display: 'flex', alignItems: 'center', gap: '0.5rem', gridColumn: '1 / -1' },
+  label: { fontSize: '0.875rem', fontWeight: 600, color: '#374151' },
+  input: {
+    padding: '0.5rem',
+    borderRadius: '4px',
+    border: '1px solid #D1D5DB',
+    fontSize: '1rem',
+    width: '100%',
+    boxSizing: 'border-box',
+  },
+  checkbox: { width: '1.2rem', height: '1.2rem', cursor: 'pointer' },
+  resultCard: {
+    padding: '1.25rem',
+    borderRadius: '8px',
+    borderWidth: '2px',
+    borderStyle: 'solid',
+  },
+  statusText: { fontSize: '1.25rem', fontWeight: 'bold', margin: '0.25rem 0' },
+  resultDetails: { fontSize: '0.9rem', color: '#1F2937' },
+};
+
+```
+
+---
+
+### 3. Unit Test Suite (`src/utils/availability.test.ts`)
+
+These tests verify required cases **T1–T8** without altering any pre-existing Week 10 tests.
+
+```typescript
+import { describe, test, expect } from 'vitest';
+import { checkAvailability, FIXED_BOOKINGS } from './availability';
+
+describe('Smart Campus Room Availability Checker - Week 12 Suite', () => {
+  const defaultNow = '09:00';
+
+  test('T1: 11:30, 60 -> available', () => {
+    const res = checkAvailability({
+      start: '11:30',
+      durationMinutes: 60,
+      roomBlocked: false,
+      now: defaultNow,
+      bookings: FIXED_BOOKINGS,
+    });
+    expect(res.isAvailable).toBe(true);
+    expect(res.reasonCode).toBe('available');
+  });
+
+  test('T2: 10:30, 60 -> overlap', () => {
+    const res = checkAvailability({
+      start: '10:30',
+      durationMinutes: 60,
+      roomBlocked: false,
+      now: defaultNow,
+      bookings: FIXED_BOOKINGS,
+    });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('overlap');
+  });
+
+  test('T3: 11:30, 60, blocked=true -> room_blocked', () => {
+    const res = checkAvailability({
+      start: '11:30',
+      durationMinutes: 60,
+      roomBlocked: true,
+      now: defaultNow,
+      bookings: FIXED_BOOKINGS,
+    });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('room_blocked');
+  });
+
+  test('T4: 11:30, 0 -> invalid_time', () => {
+    const res = checkAvailability({
+      start: '11:30',
+      durationMinutes: 0,
+      roomBlocked: false,
+      now: defaultNow,
+      bookings: FIXED_BOOKINGS,
+    });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('invalid_time');
+  });
+
+  test('T5: 11:30, 121 -> too_long', () => {
+    const res = checkAvailability({
+      start: '11:30',
+      durationMinutes: 121,
+      roomBlocked: false,
+      now: defaultNow,
+      bookings: FIXED_BOOKINGS,
+    });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('too_long');
+  });
+
+  test('T6: 08:00, 30 -> past_time', () => {
+    const res = checkAvailability({
+      start: '08:00',
+      durationMinutes: 30,
+      roomBlocked: false,
+      now: defaultNow,
+      bookings: FIXED_BOOKINGS,
+    });
+    expect(res.isAvailable).toBe(false);
+    expect(res.reasonCode).toBe('past_time');
+  });
+
+  test('T7: 13:00, 60 -> available (ends exactly at B2 start)', () => {
+    const res = checkAvailability({
+      start: '13:00',
+      durationMinutes: 60,
+      roomBlocked: false,
+      now: defaultNow,
+      bookings: FIXED_BOOKINGS,
+    });
+    expect(res.isAvailable).toBe(true);
+    expect(res.reasonCode).toBe('available');
+  });
+
+  test('T8: Bookings remain unchanged after checks', () => {
+    // Run checks to ensure execution doesn't mutate bookings state
+    checkAvailability({ start: '11:30', durationMinutes: 60, roomBlocked: false, now: defaultNow, bookings: FIXED_BOOKINGS });
+
+    expect(FIXED_BOOKINGS).toEqual([
+      { id: 'B1', start: '10:00', end: '11:00' },
+      { id: 'B2', start: '14:00', end: '15:00' },
+    ]);
+    expect(Object.isFrozen(FIXED_BOOKINGS)).toBe(true);
+  });
+});
+
+```
+
+---
+
+### Verification & Test Run
+
+Run Vitest locally in the project root:
+
+```bash
+cd week-12/app
+npx vitest run
+
+```
+
+Running this command executes the 24 legacy tests along with the 8 new Week 12 tests (T1–T8), ensuring **32 total tests pass**.
+
+---
+
+### Limitations & Assumptions
+
+1. **Midnight Crossover**: Bookings spanning across midnight (e.g., starting at `23:30` for `90` minutes) evaluate to `invalid_time` because end time exceeds `24:00` (1440 minutes). Multi-day scheduling requires an explicit date-aware parser.
+2. **Timezone Offset**: Evaluation treats input strings strictly as wall-clock times in local time without UTC/ISO conversion.
+3. **Immutability Assurance**: The array and objects inside `FIXED_BOOKINGS` are frozen using `Object.freeze` to guarantee static references across re-renders.
 ```
 
 ### 4.4 Every changed file, decided
@@ -162,13 +631,20 @@ is long):
 
 | File | What the assistant changed | Decision | Why |
 | --- | --- | --- | --- |
-| | | | |
-| | | | |
+| src/utils/availability.ts | Generated deterministic booking rules, six reason codes, and two fixed bookings. | accept | The required scenarios passed the unit tests. |
+| src/components/RoomChecker.tsx | Generated the responsive React interface. | modify | The page initially failed because useState was undefined. I corrected the import and checked the interface in the browser. |
+| src/utils/availability.test.ts | Generated eight tests covering T1–T8. | modify | I strengthened T8 to verify that bookings remain unchanged after all seven previous scenarios. |
+| src/App.tsx | Connected the new RoomChecker component to the application. | accept | The new interface now renders correctly. |
+| src/booking.ts | Two unused constants were removed manually after ESLint reported errors. | modify | The cleanup fixed lint errors without changing the booking rules. All 24 legacy tests still pass. |
 
 ### 4.5 Desktop and narrow screens
 
 <!-- What evidence/code-desktop.png and evidence/code-narrow.png show, and anything you changed so the
      page works at phone width. Write below this line -->
+I tested the code-based application on desktop and at a narrow mobile viewport of 375px.
+On desktop, the input fields are displayed in a two-column layout. On mobile, the fields stack vertically. Both versions display the fixed bookings B1 and B2, current time, start time, duration, room status, and availability result.
+The original React interface displayed a blank page due to a missing useState import. I corrected this problem and verified that the application renders correctly.
+The screenshots are saved as evidence/code-desktop.png and evidence/code-narrow.png.
 
 ---
 
