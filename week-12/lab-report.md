@@ -13,7 +13,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Starting point (`week-11`, `week-10`, `week-08` or `new`) | |
+| Starting point (`week-11`, `week-10`, `week-08` or `new`) | week-10 |
 | Baseline commit — Part 1, step 5 | |
 | Code-based stack (language, framework, test runner) | |
 | Low-code builder | |
@@ -94,6 +94,7 @@ The baseline screenshot shows the original Smart Campus Room Availability Checke
 ### 3.1 The user story
 
 <!-- One story both builds share: As a ..., I want ..., so that ... -->
+As a student, I want to check whether a campus room is available for a selected start time and duration, so that I can choose a free time slot without conflicting with existing bookings.
 
 ### 3.2 SC1–SC6, for both builds
 
@@ -101,25 +102,25 @@ How each build will **show** the criterion: the field, the message, the rule.
 
 | ID | Criterion (the deck's) | Code-based build | Low-code build |
 | --- | --- | --- | --- |
-| SC1 | Start time must be in the future. | | |
-| SC2 | Duration must be greater than zero and at most 120 minutes. | | |
-| SC3 | Overlapping bookings are unavailable. | | |
-| SC4 | Blocked room is unavailable. | | |
-| SC5 | Display a clear decision without changing existing bookings. | | |
-| SC6 | Invalid input receives understandable feedback. | | |
+| SC1 | Start time must be in the future. | The start-time input is compared with the current-time input. If start <= now, the result is Unavailable with past_time. | The builder compares the start-time and current-time fields and displays past_time when the start is not in the future. |
+| SC2 | Duration must be greater than zero and at most 120 minutes. | The durationMinutes field accepts whole minutes. Invalid values produce invalid_time, while values above 120 produce too_long. | The builder validates the numeric duration field using the same limits and reason codes. |
+| SC3 | Overlapping bookings are unavailable. | The availability function compares the requested interval with B1 and B2. An overlap produces overlap. | The builder checks the requested interval against both bookings using the same overlap expression. |
+| SC4 | Blocked room is unavailable. | The roomBlocked input is checked before booking overlaps. A blocked room produces room_blocked. | The builder uses a room-status control and displays room_blocked when enabled. |
+| SC5 | Display a clear decision without changing existing bookings. | The interface displays isAvailable, reasonCode, and message. The availability function does not modify the bookings array. | The builder displays the same three outputs and keeps the booking records unchanged. |
+| SC6 | Invalid input receives understandable feedback. | Invalid start times and durations are rejected with clear messages explaining the problem. | The builder validates input values and displays understandable error messages. |
 
 ### 3.3 Inputs and outputs
 
 | Field | Type and allowed values | Code-based control or value | Low-code control or value |
 | --- | --- | --- | --- |
-| `start` | | | |
-| `durationMinutes` | | | |
-| `roomBlocked` | | | |
-| `now` | | | |
-| `bookings` | | | |
-| `isAvailable` | | | |
-| `reasonCode` | | | |
-| `message` | | | |
+| `start` | String in HH:MM format, from 00:00 to 23:59 | Time input for the requested booking start | Time picker for the requested booking start |
+| `durationMinutes` | Number of whole minutes; invalid values must be rejected | Number input with validation | Numeric input with validation |
+| `roomBlocked` | Boolean: true or false | Checkbox for blocked room status | Checkbox or toggle for blocked room status |
+| `now` | String in HH:MM format; 09:00 for all tests | Current-time input, default 09:00 | Time picker, default 09:00 |
+| `bookings` | Fixed array: B1 10:00–11:00, B2 14:00–15:00 | Read-only booking data in the application | Fixed booking records in the builder |
+| `isAvailable` | Boolean: true or false | Result calculated by the availability function | Result calculated by the builder workflow |
+| `reasonCode` | available, invalid_time, past_time, too_long, room_blocked, overlap | Deterministic reason code displayed in the result | Reason code displayed in the result |
+| `message` | String explaining the decision | Text displayed in the result panel | Text displayed in the result component |
 
 ---
 
