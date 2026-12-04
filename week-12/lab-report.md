@@ -654,22 +654,22 @@ The screenshots are saved as evidence/code-desktop.png and evidence/code-narrow.
 
 | | |
 | --- | --- |
-| Builder | |
-| Plan (must be a free one: say so) | |
-| Built-in AI used (`no`, or `yes` and for what) | |
-| Export (what is in `lowcode/`) | |
+| Builder | Google Sheets |
+| Plan (must be a free one: say so) | Free personal Google account |
+| Built-in AI used | No. The low-code implementation was configured manually using Google Sheets formulas. |
+| Export (what is in lowcode/) | lowcode/room-checker.xlsx — exported spreadsheet containing input fields, fixed bookings, and availability formulas. |
 
 ### 5.2 The configuration
 
 | | |
 | --- | --- |
-| Start-time control | |
-| Duration control | |
-| Room-status control | |
-| Current-time control | |
-| Bookings data (where B1 and B2 live) | |
-| Availability workflow (the rules, in order) | |
-| Expressions or scripts (paste each one) | |
+| Start-time control | Cell B6, formatted as time (HH:MM). |
+| Duration control | Cell B7, numeric input in minutes. |
+| Room-status control | Cell B8, checkbox returning TRUE or FALSE. |
+| Current-time control | Cell B5, manually set to 09:00 for deterministic testing. |
+| Bookings data (where B1 and B2 live) | Cells D4:F5. B1 is 10:00–11:00 and B2 is 14:00–15:00. |
+| Availability workflow (the rules, in order) | Cell B11 checks invalid_time, past_time, too_long, room_blocked, overlap, and available, in this exact order. B10 converts the reason code to a Boolean result. B12 displays the explanation. |
+| Expressions or scripts (paste each one) | The three formulas used in cells B10, B11, and B12 are provided below. |
 
 ### 5.3 What the builder cannot implement
 
@@ -678,11 +678,15 @@ One row per requirement it could not meet, and what you did instead. If it met t
 
 | Requirement | What I did instead |
 | --- | --- |
-| | |
+| Standalone application interface | Google Sheets provides a spreadsheet-based interface rather than a standalone web application. I used labeled input cells, a checkbox, fixed booking records, and formula-generated results. All eight required test cases were completed in this interface. |
 
 ### 5.4 Incomplete, mocked or simulated
 
 <!-- Name every part of the low-code build that is not real. "None" only if true. Write below this line -->
+The low-code implementation uses real Google Sheets formulas to calculate availability. The results are not manually typed or simulated.
+The current time is manually controlled and set to 09:00 for reproducible testing, as required by the shared contract.
+The two existing bookings are stored in fixed cells and remain unchanged after checking availability.
+The implementation is a spreadsheet-based prototype rather than a standalone application. All eight required test cases were performed using the actual formulas.
 
 ---
 
