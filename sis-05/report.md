@@ -664,26 +664,33 @@ Both mitigations were intentionally small to preserve existing behaviour. Furthe
 
 ### 9.1 A hypothetical background-agent task
 
+
 | Safeguard | For this project |
 | --- | --- |
-| The task | |
-| Isolation (branch or worktree) | |
-| Allowed files | |
-| Commands | |
-| Time limit | |
-| Prohibited operations | |
-| Required artifacts | |
-| Human approval, failure and rollback | |
+| The task | A hypothetical background AI agent reviews the Smart Campus booking validation and adds regression tests for additional time boundaries and malformed booking data. The agent must preserve AC1–AC5 and must not change the booking rules. |
+| Isolation (branch or worktree) | Run the task in a separate Git branch named `sis-05-agent-tests`, preferably using an isolated worktree. The main development branch must remain unchanged until human review. |
+| Allowed files | The agent may modify only test files under `project/src/`, including `project/src/booking.test.ts` and `project/src/utils/availability.test.ts`. Production source files and dependency configuration are read-only. |
+| Commands | Allowed commands: `npm test`, `npm run lint`, `npm run typecheck`, `npm run build`, `git diff`, and `git status`. All execution results must be recorded. |
+| Time limit | Maximum 30 minutes. If the task is incomplete, the agent must stop and report the current state without claiming completion. |
+| Prohibited operations | No production deployment, destructive commands, secret access, dependency installation or upgrades without approval, modification of unrelated files, or automatic merging. |
+| Required artifacts | A change summary, complete Git diff, regression test results, lint and typecheck results, build output, identified risks, and a list of tests or checks not executed. |
+| Human approval, failure and rollback | Dauren must review the diff and verification evidence before accepting changes. If tests fail or the agent exceeds its scope, the changes must not be merged. The isolated branch is retained for investigation, and the original project remains unchanged. |
 
 ### 9.2 Release decision
 
-**Decision:** GO / CONDITIONAL / NO-GO
+**Decision:** CONDITIONAL
 
 <!-- Keep one word above. GO is not allowed while any confirmed risk still scores 6 or more.
      Then 80-150 words: the test evidence, the register, the readiness level. Name at least two
      risk IDs. -->
 
 <!-- Write your justification below this line -->
+
+The release decision is CONDITIONAL.
+The project successfully passed all 35 automated tests, ESLint, TypeScript type checking, and the production build. R1 and R2 were mitigated using targeted regression tests that failed before the fixes and passed afterward. Their residual risk scores decreased to 3 and 2.
+However, R3 remains unresolved because the baseline dependency audit reported 24 vulnerabilities, including three critical. The project also has no automated CI workflow and currently reaches only Agent-Readiness Level 2.
+The application may be used for local demonstration with fictional data under human supervision. Dauren remains responsible for reviewing dependency vulnerabilities and implementing automated security checks before production deployment. External deployment and automatic agent merging remain prohibited.
+
 
 ---
 
