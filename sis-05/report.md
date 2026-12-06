@@ -620,23 +620,43 @@ index b0f658f..4b35eaf 100644
 The real output of the final test run (and any other check you ran):
 
 ```text
-(paste here)
+ RUN  v2.1.9 /Users/daurenkaztay/Desktop/3year/SE /se-practice/sis-05/project
+
+ ✓ src/R2-invalid-now.test.ts (2)
+ ✓ src/booking.test.ts (24)
+ ✓ src/utils/R1-malformed-booking.test.ts (1)
+ ✓ src/utils/availability.test.ts (8)
+
+ Test Files  4 passed (4)
+      Tests  35 passed (35)
+   Start at  20:02:42
+   Duration  640ms (transform 113ms, setup 0ms, collect 161ms, tests 12ms, environment 1ms, prepare 263ms)
 ```
 
 Tests and checks I did not run, and why:
 
 <!-- Write below this line. "None" only if it is true. -->
+I did not run automated end-to-end browser tests because the project does not have an E2E testing framework configured.
+I did not run CI checks because no CI workflow exists inside the project.
+I did not perform production deployment or penetration testing because this is a local application with fictional data.
+I did not perform dependency upgrades or a new dependency audit after the mitigations. The baseline dependency vulnerabilities remain a separate risk.
 
 ### 8.4 Updated scores and what remains
 
 | ID | L before | I before | Score before | L after | I after | Score after | Evidence |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | |
-| | | | | | | | |
+| R1 | 2 | 3 | 6 | 1 | 3 | 3 | Added validation of existing booking times in `availability.ts`. The R1 regression test failed before the fix and passed afterward. All 35 tests passed. |
+| R2 | 2 | 2 | 4 | 1 | 2 | 2 | Added current-time validation in `booking.ts`. The R2 regression test failed before the fix and passed afterward. All 35 tests passed. |
 
 **Remaining limitations and trade-offs:**
 
 <!-- Write below this line -->
+Both targeted correctness risks were mitigated without changing the existing booking requirements.
+R1 now rejects malformed existing booking times, preventing the checker from silently treating invalid booking data as available.
+R2 now validates the current-time parameter before evaluating booking requests.
+The remaining limitations include 24 previously reported npm dependency vulnerabilities, a TypeScript compatibility warning in ESLint, and outdated Browserslist data.
+The project still lacks automated CI and end-to-end browser tests.
+Both mitigations were intentionally small to preserve existing behaviour. Further improvements should be reviewed separately to avoid introducing unnecessary changes.
 
 ---
 
