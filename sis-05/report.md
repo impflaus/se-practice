@@ -459,28 +459,32 @@ The risk is confirmed by executing `canBook()` with `now: -10`, which returned `
 
 `yes` or `no`, and the evidence (README §10).
 
+
 | Row | What | yes / no | Evidence |
 | --- | --- | --- | --- |
-| 1a | Tests, one command | | |
-| 1b | Lint or type check | | |
-| 1c | Build or run from a clean copy | | |
-| 1d | Pinned dependencies | | |
-| 2a | README accurate | | |
-| 2b | Reproducible setup | | |
-| 2c | `AGENTS.md` with safe commands and forbidden actions | | |
-| 3a | CI | | |
-| 3b | Logging an agent can read | | |
-| 3c | Security safeguards | | |
-| 3d | Review gate before merge | | |
+| 1a | Tests, one command | yes | `npm test` executed successfully with 32/32 passing Vitest tests across two test files. |
+| 1b | Lint or type check | yes | `npm run lint` and `npm run typecheck` completed successfully. ESLint reported a non-blocking TypeScript compatibility warning. |
+| 1c | Build or run from a clean copy | yes | Dependencies were installed using `npm ci`, and `npm run build` completed successfully with Vite 5.4.8. |
+| 1d | Pinned dependencies | yes | `project/package-lock.json` records resolved dependency versions and supports reproducible installation with `npm ci`. |
+| 2a | README accurate | yes | `project/README.md` documents installation, testing, linting, type checking, and build commands verified during this assignment. |
+| 2b | Reproducible setup | yes | `project/README.md` describes Node.js, npm, `npm ci`, and `npm run dev`. Dependency installation and production build were verified locally. |
+| 2c | AGENTS.md with safe commands and forbidden actions | yes | `project/AGENTS.md` contains seven required sections, including Safe Commands and Forbidden Actions. |
+| 3a | CI | no | The command `find sis-05/project/.github -maxdepth 3 -type f` returned no workflow files. No project-level CI configuration was found. |
+| 3b | Logging an agent can read | yes | `project/src/utils/availability.ts` returns structured `reasonCode` and `message` fields. `RoomChecker.tsx` displays them to explain rejected booking requests. |
+| 3c | Security safeguards | no | Input validation exists in `availability.ts`, and `npm audit` is documented, but automated secret scanning and dependency security enforcement were not found. |
+| 3d | Review gate before merge | yes | `project/AGENTS.md` line 102 states that pull requests must not be merged without human approval. |
 
 ### 7.2 The level and the missing evidence
 
-**Level:** (0, 1, 2 or 3 — by the 80% rule)
+**Level:** 2
 
 **Missing evidence for the next level:**
+The project satisfies all four Level 1 requirements and all three Level 2 requirements.
+Level 3 currently satisfies 2 out of 4 requirements (50%), which is below the required 80% threshold.
 
 <!-- Name the rows and what would have to exist. -->
--
+- **3a — Continuous Integration:** No GitHub Actions workflow or equivalent CI configuration was found inside `project/`. A workflow should automatically execute tests, linting, type checking, and production builds.
+- **3c — Security Safeguards:** Input validation and a documented manual dependency audit command exist, but automated secret scanning and dependency security checks have not been configured.
 
 ---
 
