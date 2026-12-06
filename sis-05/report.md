@@ -708,6 +708,13 @@ The application may be used for local demonstration with fictional data under hu
 
 <!-- Write your reflection below this line -->
 
+In SIS #05, I used Gemini 4 Hydrogen to perform a read-only review of my Smart Campus Room Availability Checker. I provided the booking logic, availability checker, React component, dependency information, AGENTS.md, and baseline results. I also used ChatGPT (GPT-6) to help prepare agent instructions, regression tests, and documentation.
+One useful Gemini finding was that the canBook() function did not validate the current-time parameter. I verified this by passing now = -10, which incorrectly returned true. I created a regression test that failed before the fix and passed after adding current-time validation.
+However, not every AI suggestion was accurate. Gemini suggested that bookings ending at midnight could be rejected. I tested this with end = 1440, and the function returned true. This demonstrated why AI findings must be verified rather than accepted automatically.
+During further investigation, I discovered another problem: malformed existing booking data was silently ignored. I reproduced the issue, added a failing R1 regression test, and updated the availability logic. After both mitigations, all 35 automated tests passed. ESLint, TypeScript checking, and the production build also succeeded, although some dependency-related warnings remained.
+Updating AGENTS.md improved the development process by documenting the architecture, safe commands, testing requirements, and forbidden operations. It made the expected behaviour of coding agents clearer.
+In the future, I would introduce continuous integration, automated security checks, and a more systematic dependency review. The baseline audit identified 24 vulnerabilities, so additional security work is necessary before considering production deployment.
+
 ---
 
 ## 11. AI evidence appendix
