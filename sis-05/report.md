@@ -725,37 +725,37 @@ At least **three** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | ChatGPT, December 6, 2026 |
+| Exact model | GPT-6 |
+| Prompt (summary) | I requested help updating the existing AGENTS.md for the Smart Campus project according to SIS #05 requirements. I provided the original AGENTS.md, package.json, and project structure. |
+| Output I used | A revised AGENTS.md covering seven required topics, four forbidden actions, and project-specific commands. I also received a project README structure. |
+| Problems I found in it | The suggested instructions required verification against the actual project configuration. In particular, the typecheck command had not been executed during the initial baseline checks. |
+| Changes I made | I updated project/AGENTS.md and created project/README.md. I reviewed the Git diff and documented the instructions in report.md Section 3. |
+| How I verified it | I executed npm test (32 PASS), npm run lint (PASS with warning), npm run typecheck (PASS), and npm run build (PASS). The documentation changes were committed as cef20b4. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | ChatGPT, December 6, 2026 |
+| Exact model | GPT-6 |
+| Prompt (summary) | I requested step-by-step assistance with mitigating confirmed risks R1 and R2. The required workflow was to reproduce each problem using a failing test, apply a minimal correction, review the diff, and run regression checks. |
+| Output I used | ChatGPT proposed an R1 regression test and validation for malformed existing bookings in availability.ts. It also proposed an R2 regression test and current-time validation in booking.ts. |
+| Problems I found in it | The R1 patch introduced a whitespace-only line detected by git diff --check. I also needed to preserve the complete failing test outputs as evidence instead of recording only the final passing results. |
+| Changes I made | I created R1-malformed-booking.test.ts and R2-invalid-now.test.ts, applied the two validation fixes, and documented their failing tests, changes, and verification results in report.md Section 8. |
+| How I verified it | R1 failed before correction and passed afterward. R2 initially produced 1 failed and 1 passed test, then 2 passed after correction. The final test suite passed 35/35 tests. ESLint, typecheck, and build succeeded. The mitigation commits were 593af70 and 01e8d93. |
 
 ### 11.3 Exchange 3
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| How I verified it | |
+| Tool and date | ChatGPT, December 6, 2026 |
+| Exact model | GPT-6 |
+| Prompt (summary) | I requested step-by-step assistance with mitigating confirmed risks R1 and R2. The required workflow was to reproduce each problem using a failing test, apply a minimal correction, review the diff, and run regression checks. |
+| Output I used | ChatGPT proposed an R1 regression test and validation for malformed existing bookings in availability.ts. It also proposed an R2 regression test and current-time validation in booking.ts. |
+| Problems I found in it | The R1 patch introduced a whitespace-only line detected by git diff --check. I also needed to preserve the complete failing test outputs as evidence instead of recording only the final passing results. |
+| Changes I made | I created R1-malformed-booking.test.ts and R2-invalid-now.test.ts, applied the two validation fixes, and documented their failing tests, changes, and verification results in report.md Section 8. |
+| How I verified it | R1 failed before correction and passed afterward. R2 initially produced 1 failed and 1 passed test, then 2 passed after correction. The final test suite passed 35/35 tests. ESLint, typecheck, and build succeeded. The mitigation commits were 593af70 and 01e8d93. |
 
 ### 11.4 Checks I am keeping as FAIL or ERROR
 
