@@ -429,20 +429,27 @@ At least **five**, across at least **three** categories: `correctness`, `maintai
 At least five risks, at least two `confirmed`. **Component:** a path in `project/`, or
 `missing: <check>`. **Score = L × I.**
 
+
 | ID | Category | Cause → event → consequence | Component | Evidence | Status | L | I | Score | Mitigation | Owner | Verification plan |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| R1 | | | | | | | | | | | |
-| R2 | | | | | | | | | | | |
-| R3 | | | | | | | | | | | |
-| R4 | | | | | | | | | | | |
-| R5 | | | | | | | | | | | |
+| R1 | correctness | Invalid existing booking data is silently skipped → the checker reports an available room → a conflicting reservation may be accepted. | `project/src/utils/availability.ts` | Lines 112–125 skip bookings with invalid times. A manual test with `start: 'invalid'` returned `available`. | confirmed | 2 | 3 | 6 | Reject malformed existing booking data instead of ignoring it. Add a regression test. | Dauren | Add `test('R1 ...')` that fails before the fix and passes afterward. Run the full test suite. |
+| R2 | correctness | The current time is not range-validated → a negative `now` value is accepted → booking decisions may be incorrect. | `project/src/booking.ts` | Lines 27–28 validate start and end but not `now`. A manual test with `now: -10` returned `true`. | confirmed | 2 | 2 | 4 | Validate the `now` parameter before evaluating availability. Add a regression test. | Dauren | Add `test('R2 ...')` for negative current time, demonstrate failure before the fix, and rerun all tests. |
+| R3 | dependency | Vulnerable third-party dependencies are installed → a vulnerable package may be exploited → application or development environment security may be affected. | `project/package-lock.json` | Baseline `npm ci` reported 24 vulnerabilities, including 3 critical. | confirmed | 1 | 3 | 3 | Review `npm audit` findings and plan dependency upgrades after human approval. | Dauren | Run `npm audit`, review affected packages, and verify any approved changes with tests and build. |
+| R4 | maintainability | Similar booking rules exist in separate modules → one implementation changes without the other → inconsistent validation behaviour may occur. | `project/src/booking.ts` and `project/src/utils/availability.ts` | `canBook()` and `checkAvailability()` implement overlapping validation conditions. This was inspected during Task 3. | confirmed | 1 | 2 | 2 | Keep both implementations covered by regression tests. Consider shared validation functions if requirements expand. | Dauren | Run both existing test suites and compare relevant boundary cases. |
+| R5 | dependency | The installed TypeScript version is outside the supported ESLint parser range → future tooling changes may cause inaccurate analysis or lint failures. | `project/package.json` | `npm run lint` warned that TypeScript 5.6.3 is not officially supported by the installed parser. | confirmed | 1 | 2 | 2 | Plan a compatible dependency update with human review. Do not modify dependencies without approval. | Dauren | Verify compatibility and rerun lint, typecheck, tests, and build after an approved update. |
+
 
 ### 6.2 The top two for action
 
 Two confirmed risks, highest score first, each with the evidence that justifies its score.
 
-1. **R?** —
-2. **R?** —
+
+1. **R1 — Invalid existing booking data is silently ignored (Score: 6).**
+The risk is confirmed by a manual execution of `checkAvailability()` using a malformed existing booking. The function returned `available` instead of rejecting the invalid data. Likelihood is 2 because malformed booking data is possible, although the current fixed dataset is valid. Impact is 3 because incorrect availability results could lead to booking conflicts. This is the highest-priority risk and will be mitigated with input validation and a targeted regression test.
+
+2. **R2 — Negative current time is accepted (Score: 4).**
+The risk is confirmed by executing `canBook()` with `now: -10`, which returned `true`. Likelihood is 2 because invalid input may be introduced through direct function calls or future integrations. Impact is 2 because it can cause incorrect booking decisions. The mitigation will add explicit current-time validation and an automated regression test.
+
 
 ---
 
