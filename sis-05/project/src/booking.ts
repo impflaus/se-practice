@@ -25,13 +25,14 @@ export function canBook({ start, end, now, blocked, bookings }: {
   bookings: { start: number; end: number }[];
 }): boolean {
 
-  // R2: Validate current time before checking the booking.
-  if (!Number.isInteger(now) || now < 0 || now > 1440) {
-    return false;
-  }
-
+  
   if (!(0 <= start && start < end && end <= 1440)) return false;
-  if (!(start > now)) return false;
+
+  // R2: Validate current time and require a future start.
+  if (!Number.isInteger(now) || now < 0 || now > 1440 || start <= now) {
+  return false;
+ }
+
   if (end - start > 120) return false;
   if (blocked) return false;
   for (const b of bookings) {

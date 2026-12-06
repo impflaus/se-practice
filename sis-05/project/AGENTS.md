@@ -87,12 +87,12 @@ The baseline contains 32 passing tests. New tests must not break existing behavi
 
 ## 7. Forbidden Actions
 
-The coding agent must never:
+The coding agent must obey these restrictions:
 
-1. Commit or expose secrets, passwords, tokens, credentials, or personal data.
-2. Deploy the application to production or external hosting.
-3. Execute destructive commands such as `rm -rf`, `git reset --hard`, or destructive database operations.
-4. Add, remove, or upgrade dependencies without explicit human review and approval.
+- Never commit or expose secrets, passwords, tokens, credentials, or personal data.
+- Never deploy to production or external hosting.
+- Never run destructive commands, including rm -rf, git reset --hard, or destructive database operations.
+- Never change dependencies without explicit human review and approval.
 
 Additional restrictions:
 
