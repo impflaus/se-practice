@@ -24,6 +24,12 @@ export function canBook({ start, end, now, blocked, bookings }: {
   blocked: boolean;
   bookings: { start: number; end: number }[];
 }): boolean {
+
+  // R2: Validate current time before checking the booking.
+  if (!Number.isInteger(now) || now < 0 || now > 1440) {
+    return false;
+  }
+
   if (!(0 <= start && start < end && end <= 1440)) return false;
   if (!(start > now)) return false;
   if (end - start > 120) return false;

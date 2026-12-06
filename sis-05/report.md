@@ -545,20 +545,74 @@ The diff (`git diff`):
 
 ### 8.2 The second mitigation
 
-**Risk:** R?
+**Risk:** R2
 
 **What I changed, and what I rejected from the assistant's proposal:**
+I mitigated R2 by adding explicit validation of the current time in project/src/booking.ts.
+Previously, canBook() accepted negative current-time values, which could produce incorrect availability decisions.
+I added a validation condition using Number.isInteger(now) and range checks to ensure that now is between 0 and 1440 minutes.
+I rejected unrelated refactoring and dependency updates because they were unnecessary for this mitigation.
+The R2 regression test failed before the correction and passed afterward. The existing booking behaviour remained unchanged, and all 35 automated tests passed.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+ RUN  v2.1.9 /Users/daurenkaztay/Desktop/3year/SE /se-practice/sis-05/project
+
+ ❯ src/R2-invalid-now.test.ts (2)
+   ❯ R2: Current time validation (2)
+     × R2 rejects a negative current time
+     ✓ R2 accepts a valid future booking
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/R2-invalid-now.test.ts > R2: Current time validation > R2 rejects a negative current time
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/R2-invalid-now.test.ts:15:20
+     13|     });
+     14| 
+     15|     expect(result).toBe(false);
+       |                    ^
+     16|   });
+     17| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  19:56:38
+   Duration  452ms (transform 28ms, setup 0ms, collect 20ms, tests 6ms, environment 0ms, prepare 51ms)
 ```
 
 The diff (`git diff`):
 
 ```text
-(paste here)
+
+diff --git a/sis-05/project/src/booking.ts b/sis-05/project/src/booking.ts
+index b0f658f..4b35eaf 100644
+--- a/sis-05/project/src/booking.ts
++++ b/sis-05/project/src/booking.ts
+@@ -24,6 +24,12 @@ export function canBook({ start, end, now, blocked, bookings }: {
+   blocked: boolean;
+   bookings: { start: number; end: number }[];
+ }): boolean {
++
++  // R2: Validate current time before checking the booking.
++  if (!Number.isInteger(now) || now < 0 || now > 1440) {
++    return false;
++  }
++
+   if (!(0 <= start && start < end && end <= 1440)) return false;
+   if (!(start > now)) return false;
+   if (end - start > 120) return false;
+
 ```
 
 ### 8.3 The final checks
