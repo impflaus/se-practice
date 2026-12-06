@@ -120,23 +120,56 @@ Where each topic is in the file (the heading, or the line).
 ### 4.1 The maintainability problem
 
 <!-- One problem: the file and lines, and why it makes the code harder to change. Write below this line -->
+The project contains partially duplicated booking validation logic.
+In `project/src/booking.ts` (lines 27–32), the `canBook()` function checks time boundaries, duration, blocked status, and overlapping bookings.
+In `project/src/utils/availability.ts` (lines 58–133), `checkAvailability()` performs similar validations but also returns reason codes and explanatory messages.
+Maintaining two implementations may create inconsistent behaviour if booking rules change in the future.
 
 ### 4.2 The pattern I evaluated
 
 <!-- Strategy, Adapter, or another you can name; what it would change for this problem. Write below this line -->
+I evaluated the Adapter pattern.
+An Adapter could convert the HH:MM time format used by `checkAvailability()` into the numeric minute format expected by `canBook()`.
+However, `canBook()` returns only a boolean, while `checkAvailability()` must return detailed reason codes and messages.
+Introducing an Adapter would add another abstraction without removing the need for detailed validation logic.
 
 ### 4.3 My decision, before and after
 
-**Decision:** applied / not warranted
+**Decision:** not warranted
 
 <!-- Why, and the structure before and after (functions, modules, or a diagram in a code block). Write below this line -->
+I decided not to introduce an Adapter because the current project is small and uses a fixed set of booking rules.
+
+The pattern would increase complexity without providing a clear benefit. A future refactoring could extract common validation rules into shared functions if the application grows.
+
+Before:
+- `booking.ts` contains `canBook()` with boolean results.
+- `availability.ts` contains `checkAvailability()` with detailed reason codes.
+- `RoomChecker.tsx` calls `checkAvailability()`.
+
+After:
+- The structure remains unchanged.
+- No unnecessary abstraction was introduced.
+- Existing behaviour and test coverage are preserved.
 
 ### 4.4 The acceptance criteria still hold
 
 The real output of the same checks, run after the decision:
 
 ```text
-(paste here)
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /Users/daurenkaztay/Desktop/3year/SE /se-practice/sis-05/project
+
+ ✓ src/booking.test.ts (24)
+ ✓ src/utils/availability.test.ts (8)
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  19:29:13
+   Duration  1.27s (transform 112ms, setup 0ms, collect 121ms, tests 11ms, environment 0ms, prepare 195ms)
 ```
 
 ---
