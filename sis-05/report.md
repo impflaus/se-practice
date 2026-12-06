@@ -181,17 +181,227 @@ The real output of the same checks, run after the decision:
 How you made sure the assistant could not modify files, and what it was given:
 
 <!-- Write below this line -->
+I performed the risk review using Gemini 4 Hydrogen in a separate chat without repository write access.
+I provided the project source code, AGENTS.md, package.json, and baseline verification results. The review was restricted to analysis only.
+After receiving the AI findings, I independently inspected the source code and executed targeted checks. Some suggestions were confirmed, while others were rejected based on actual results.
+
+After the review, I ran:
+- git status --short -- sis-05/project
+- git diff --exit-code -- sis-05/project
+
+Both commands produced no output, confirming that the project files remained unchanged.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+Perform a read-only risk review of my Smart Campus Room Availability Checker project.
+The project uses React, TypeScript, Vite, and Vitest.
+Do not create, modify, or delete any files. Do not execute destructive commands. Do not invent test results or claim that a finding is confirmed without evidence.
+Review the booking validation logic, availability checking, dependencies, test coverage, maintainability, and AI-agent instructions.
+Identify at least five potential findings across at least three categories: correctness, maintainability, security, dependency, and agent operations.
+For each finding, provide:
+- Category
+- File and code location
+- Description of the potential problem
+- Possible consequence
+- A command or test to verify it
+Clearly distinguish observed source-code facts from hypotheses requiring further verification.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+Here is the read-only risk review of the Smart Campus Room Availability Checker project based on the provided source code, dependencies, configuration files, and instructions.
+
+---
+
+## 1. Findings Summary
+
+| ID | Category | Location | Summary / Primary Risk |
+| --- | --- | --- | --- |
+| **F-01** | **Correctness** | `booking.ts` (lines 20–21)
+
+ | Rigid constraint `end <= 1440` rejects bookings ending exactly at midnight ($24:00$) when end-of-day boundary conditions are processed. |
+| **F-02** | **Correctness** | `booking.ts` (lines 18, 20–25)
+
+ | Missing boundary check for `now` allows negative timestamp inputs or unexpected state evaluations. |
+| **F-03** | **Security / Dependency** | `package.json` (lines 16, 21–24)
+
+ | Loose version specifiers (`^`) across non-exact UI and toolchain dependencies risk silent breaking updates or supply-chain vulnerabilities. |
+| **F-04** | **Maintainability** | `RoomChecker.tsx` (lines 9–16)
+
+ | Inline state evaluation without memoization or validation error states causing potential UI re-render overhead and unhandled NaN states. |
+| **F-05** | **Agent Operations** | `AGENTS.md` (Section 4 & 7)
+
+ | Contradictory instructions permitting `npm audit` while strictly forbidding dependency updates/upgrades without explicit guidance on lockfile handling. |
+
+---
+
+## 2. Detailed Risk Analysis
+
+### Finding F-01: Boundary Violation on End-of-Day Midnight Bookings
+
+* **Category:** Correctness
+* **File & Code Location:** `booking.ts`, Line 20
+
+
+```typescript
+if (!(0 <= start && start < end && end <= 1440)) return false;
+
+```
+
+
+* **Observed Facts:** The validation checks if `end <= 1440` (minutes in a 24-hour day). If a booking starts at 23:00 (1380 min) and lasts 60 minutes, `end` equals 1440. However, if extended to $24:00$ represented as 1440 minutes, the strict boundary condition `< end` alongside minute calculations can reject valid bookings ending at midnight depending on internal string-to-minute parsing.
+
+
+* **Hypothesis requiring verification:** If `availability.ts` converts `"24:00"` to `1440`, `canBook` returns `true`. But if midnight wraps around to `0` or exceeds `1440` minutes in multi-day tracking, the condition invalidates valid end-of-day slots.
+
+
+* **Possible Consequence:** Bookings ending at $24:00$ (1440 minutes) may fail validation unexpectedly or cause parsing mismatches between front-end inputs and backend functions.
+
+
+* **Verification Command:**
+```bash
+npx vitest run -t "midnight boundary check"
+
+```
+
+
+*(Execute a unit test passing `start: 1320, end: 1440, now: 0` to confirm output behavior).*
+
+---
+
+### Finding F-02: Missing Bounds Validation for `now` Parameter
+
+* **Category:** Correctness
+* **File & Code Location:** `booking.ts`, Lines 18–22
+
+
+```typescript
+if (!(0 <= start && start < end && end <= 1440)) return false;
+if (!(start > now)) return false;
+
+```
+
+
+* **Observed Facts:** The function verifies `start > now` and checks bounds for `start` ($0 \le start$) and `end` ($end \le 1440$). However, `now` itself is not constrained to $0 \le now \le 1440$.
+
+
+* **Hypothesis requiring verification:** Passing a negative `now` timestamp (e.g., `-100`) allows invalid past times to satisfy `start > now` if `start` is positive.
+
+
+* **Possible Consequence:** Edge-case time values or corrupt state inputs bypass past-time detection, producing inconsistent validation results.
+
+
+* **Verification Command:**
+```bash
+npx vitest run
+
+```
+
+
+*(Verify by adding/testing `canBook({ start: 30, end: 60, now: -10, blocked: false, bookings: [] })` expecting `false`).*
+
+---
+
+### Finding F-03: Unpinned Version Ranges for Key Dependencies
+
+* **Category:** Dependency / Security
+* **File & Code Location:** `package.json`, Lines 11–26
+
+
+```json
+"dependencies": {
+  "lucide-react": "^0.446.0",
+  "react": "^18.3.1",
+  "react-dom": "^18.3.1"
+},
+"devDependencies": {
+  "vite": "^5.4.2",
+  "vitest": "^2.1.9"
+}
+
+```
+
+
+* **Observed Facts:** Dependencies in `package.json` use caret ranges (`^`), permitting minor and patch version updates automatically upon fresh installations unless strict lockfile installation (`npm ci`) is executed.
+
+
+* **Hypothesis requiring verification:** Running `npm install` without explicit lock-checking can fetch non-deterministic downstream packages, introducing unintended breaking changes or vulnerability vectors in build pipelines.
+
+
+* **Possible Consequence:** Inconsistent developer environments, non-reproducible CI build failures, or vulnerability risk exposure if sub-dependencies publish security advisories.
+
+
+* **Verification Command:**
+```bash
+npm audit --json
+
+```
+
+
+
+---
+
+### Finding F-04: Unhandled Input Types and Synchronous Calculation Bottlenecks
+
+* **Category:** Maintainability
+* **File & Code Location:** `RoomChecker.tsx`, Lines 9–16 & 59
+
+
+```typescript
+<input
+  id="duration-input"
+  type="number"
+  value={durationMinutes}
+  onChange={(e) => setDurationMinutes(Number(e.target.value))}
+/>
+
+```
+
+
+* **Observed Facts:** `checkAvailability` is called synchronously during component render without wrapping in `useMemo` or guarding against NaN values returned when clearing numeric input fields.
+
+
+* **Hypothesis requiring verification:** If a user deletes the number in the duration input, `Number("")` evaluates to `0` or `NaN`, which directly flows into `checkAvailability` without early form validation.
+
+
+* **Possible Consequence:** The component calculates validation logic on invalid standard primitive states, producing suboptimal UI state transitions or unexpected reason codes.
+
+
+* **Verification Command:**
+```bash
+npm run typecheck && npm run lint
+
+```
+
+
+
+---
+
+### Finding F-05: Contradictory Maintenance Guidelines in Agent Operational Rules
+
+* **Category:** Agent Operations
+* **File & Code Location:** `AGENTS.md`, Section 4 ("Safe Commands") vs Section 7 ("Forbidden Actions")
+
+
+* **Observed Facts:** Section 4 authorizes agents to execute `npm audit`. Section 7 explicitly forbids agents to: *"Add, remove, or upgrade dependencies without explicit human review and approval"*.
+
+
+* **Hypothesis requiring verification:** If `npm audit` recommends automatic fixes via `npm audit fix`, an autonomous agent following automated resolution routines might execute automated upgrades, violating rule 7.4.
+
+
+* **Possible Consequence:** Automated execution pipelines may inadvertently modify `package-lock.json` or upgrade packages, violating explicit compliance constraints.
+
+
+* **Verification Command:**
+```bash
+git status --short
+
+```
+
+
+*(Verify that workspace working files remain uncommitted and unchanged after audit operations).*
 ```
 
 ### 5.2 The findings, investigated
@@ -199,13 +409,16 @@ The answer, pasted unedited:
 At least **five**, across at least **three** categories: `correctness`, `maintainability`, `security`,
 `dependency`, `agent operations`. **Label:** `confirmed`, `plausible` or `unsupported`.
 
+
 | # | Finding (short) | Category | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| F-01 | Midnight boundary incorrectly rejects valid bookings | correctness | Inspected `project/src/booking.ts:27` and executed `canBook()` with start=1380, end=1440, now=600 | unsupported | The function returned `true`. The condition allows end=1440, so Gemini's specific claim was incorrect. |
+| F-02 | Negative `now` values are accepted | correctness | Inspected `project/src/booking.ts:27-28` and executed `canBook()` with start=30, end=60, now=-10 | confirmed | The function returned `true`. No range validation is applied to `now`. |
+| F-03 | Caret dependency ranges may cause unintended updates | dependency | Inspected `project/package.json` and `project/package-lock.json` | plausible | Caret ranges exist, but `npm ci` uses the lockfile. No unintended update was reproduced. |
+| F-04 | Empty numeric input causes NaN or excessive rendering overhead | maintainability | Inspected `project/src/components/RoomChecker.tsx:67` and executed `Number("")` | unsupported | `Number("")` returned `0`, which is rejected by the availability validator. No performance problem was demonstrated. |
+| F-05 | AGENTS.md contains contradictory dependency instructions | agent operations | Inspected Sections 4 and 7 of `project/AGENTS.md` | unsupported | `npm audit` is a diagnostic command. It does not perform the prohibited dependency upgrades. The instructions are compatible. |
+| F-06 | Invalid existing booking data is silently ignored | correctness | Inspected `project/src/utils/availability.ts:112-125` and executed `checkAvailability()` with an invalid booking start | confirmed | The function returned `isAvailable: true` and `reasonCode: available` despite the malformed booking. This additional finding was discovered during independent verification. |
+| F-07 | Installed dependencies contain security vulnerabilities | dependency | Executed `npm ci` during baseline verification | confirmed | npm reported 24 vulnerabilities: 2 low, 7 moderate, 12 high, and 3 critical. This additional finding is based on real terminal output. |
 
 ---
 
