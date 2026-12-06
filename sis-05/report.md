@@ -1,8 +1,8 @@
 # SIS #05 — Report
 
-**Name:**
-**Group:**
-**Date:**
+**Name: Dauren**
+**Group: Monday 16:00-19:00**
+**Date: **
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,13 +13,13 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Project (name, and what it does in one line) | |
-| Language and stack | |
-| Where it comes from (my own / Smart Campus / other: say what) | |
-| Baseline commit — the project brought in unchanged (§3 of the README) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | |
+| Project (name, and what it does in one line) | Smart Campus Room Availability Checker — checks whether a campus room is available for a selected time and duration. |
+| Language and stack | TypeScript, React, Vite, Vitest, ESLint |
+| Where it comes from (my own / Smart Campus / other: say what) | Smart Campus project from Practice Week 12 |
+| Baseline commit — the project brought in unchanged (§3 of the README) | 0dd0499 |
+| Assistant (tool) | Gemini |
+| Exact model (with its version, or `not displayed`) | Gemini 4 Hydrogen |
+| Where I ran the commands (my computer / Codespace / Bolt terminal / …) | My computer (macOS, local terminal) |
 
 ---
 
@@ -31,11 +31,11 @@ Real paths in `project/`.
 
 | Part | Where (paths) and what it does |
 | --- | --- |
-| Entry points | |
-| Modules | |
-| Dependencies (and where they are declared) | |
-| Tests | |
-| Build / run scripts | |
+| Entry points | src/main.tsx initializes React; src/App.tsx renders the main application. |
+| Modules | src/components/RoomChecker.tsx displays the booking interface. src/utils/availability.ts calculates availability and returns reason codes. src/booking.ts contains the original booking rules. src/data/rooms.ts contains room data. |
+| Dependencies (and where they are declared) | package.json defines dependencies and scripts. package-lock.json locks installed dependency versions. |
+| Tests | src/booking.test.ts contains 24 booking and regression tests. src/utils/availability.test.ts contains 8 additional availability tests. |
+| Build / run scripts | package.json provides npm run dev, npm run build, and npm run lint. Vitest is executed using npx vitest run. |
 
 ### 2.2 Commands
 
@@ -44,16 +44,24 @@ At least three. **Kind:** `test`, `lint`, `type`, `build` or `run`. **Exists:** 
 
 | Command | Kind | Exists | Result | Note |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| npx vitest run | test | yes | pass | 32 tests passed across 2 test files using Vitest 2.1.9. |
+| npm run lint | lint | yes | pass | ESLint completed with 0 errors. A TypeScript compatibility warning was displayed. |
+| npm run build | build | yes | pass | Vite 5.4.8 successfully built the application. Browserslist displayed an outdated database warning. |
 
 ### 2.3 Baseline output
 
 The **real** output of the baseline test run (or of running the program, if there were no tests):
 
 ```text
-(paste here)
+ RUN  v2.1.9 /Users/daurenkaztay/Desktop/3year/SE /se-practice/sis-05/project
+
+ ✓ src/booking.test.ts (24)
+ ✓ src/utils/availability.test.ts (8)
+
+ Test Files  2 passed (2)
+      Tests  32 passed (32)
+   Start at  18:53:06
+   Duration  500ms (transform 67ms, setup 0ms, collect 73ms, tests 8ms, environment 0ms, prepare 112ms)
 ```
 
 ### 2.4 Weaknesses and missing checks
@@ -63,9 +71,9 @@ it) or `assumption` (not yet shown).
 
 | # | Weakness or missing check | Evidence | Kind |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | The project contains vulnerable npm dependencies. | `npm ci` reported 24 vulnerabilities: 2 low, 7 moderate, 12 high, and 3 critical. | fact |
+| 2 | The installed TypeScript version is outside the officially supported range of the ESLint parser. | `npm run lint` warned that TypeScript 5.6.3 is not officially supported by `@typescript-eslint/typescript-estree`, which supports versions below 5.6.0. | fact |
+| 3 | The Browserslist compatibility database is outdated. | `npm run build` displayed the warning: `Browserslist: caniuse-lite is outdated`. | fact |
 
 ### 2.5 Acceptance criteria
 
@@ -73,9 +81,11 @@ Three to five things that must still be true after every change, and how you che
 
 | ID | Must remain true | How I check it (a test, a command, a step) |
 | --- | --- | --- |
-| AC1 | | |
-| AC2 | | |
-| AC3 | | |
+| AC1 | Invalid booking times and durations must be rejected with the correct reason code. | Run `npx vitest run` and verify the availability validation tests. |
+| AC2 | A booking longer than 120 minutes must be rejected with `too_long`. | Run the duration validation test in `src/utils/availability.test.ts`. |
+| AC3 | A blocked room must return `room_blocked` and must not be available. | Run the blocked-room test in `src/utils/availability.test.ts`. |
+| AC4 | Overlapping bookings must be rejected, but bookings that only touch at their endpoints must be accepted. | Run the overlap and touching-endpoint tests in `src/utils/availability.test.ts`. |
+| AC5 | Availability checks must not modify the existing booking data. | Run the booking immutability test in `src/utils/availability.test.ts`. |
 
 ---
 
@@ -85,9 +95,9 @@ Three to five things that must still be true after every change, and how you che
 
 | | |
 | --- | --- |
-| File (`project/AGENTS.md` or `project/CLAUDE.md`) | |
-| Created or improved? | |
-| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | |
+| File (`project/AGENTS.md` or `project/CLAUDE.md`) | `project/AGENTS.md` |
+| Created or improved? | Improved the existing AGENTS.md from the Smart Campus project. |
+| Does the assistant load it by itself? (`yes` / `no, I pasted it` / `not sure, I pasted it`) | no, I pasted it |
 
 ### 3.2 What it covers
 
@@ -95,13 +105,13 @@ Where each topic is in the file (the heading, or the line).
 
 | Topic | Where in the file |
 | --- | --- |
-| Purpose | |
-| Architecture | |
-| Setup | |
-| Safe commands | |
-| Coding conventions | |
-| Test expectations | |
-| Forbidden actions | |
+| Purpose | Section 1 — Purpose |
+| Architecture | Section 2 — Architecture |
+| Setup | Section 3 — Setup |
+| Safe commands | Section 4 — Safe Commands |
+| Coding conventions | Section 5 — Coding Conventions |
+| Test expectations | Section 6 — Test Expectations |
+| Forbidden actions | Section 7 — Forbidden Actions |
 
 ---
 
