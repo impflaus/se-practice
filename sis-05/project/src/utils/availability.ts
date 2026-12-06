@@ -108,21 +108,34 @@ export function checkAvailability(input: AvailabilityInput): AvailabilityResult 
     };
   }
 
-  // Rule 5: overlap (start < booking.end AND end > booking.start)
+  
+  // Rule 5: validate existing bookings and check overlaps
   for (const booking of bookings) {
     const bStartMins = parseTimeToMinutes(booking.start);
     const bEndMins = parseTimeToMinutes(booking.end);
 
-    if (bStartMins !== null && bEndMins !== null) {
-      if (startMins < bEndMins && endMins > bStartMins) {
-        return {
-          isAvailable: false,
-          reasonCode: 'overlap',
-          message: `Requested time conflicts with existing booking ${booking.id} (${booking.start}–${booking.end}).`,
-        };
-      }
+    // R1: Fail closed when existing booking data is malformed.
+    if (
+      bStartMins === null ||
+      bEndMins === null ||
+      bStartMins >= bEndMins
+    ) {
+      return {
+        isAvailable: false,
+        reasonCode: 'invalid_time',
+        message: `Invalid existing booking time for ${booking.id}.`,
+      };
+    }
+
+    if (startMins < bEndMins && endMins > bStartMins) {
+      return {
+        isAvailable: false,
+        reasonCode: 'overlap',
+        message: `Requested time conflicts with existing booking ${booking.id} (${booking.start}–${booking.end}).`,
+      };
     }
   }
+
 
   // Rule 6: available
   return {

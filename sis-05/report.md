@@ -492,14 +492,49 @@ Level 3 currently satisfies 2 out of 4 requirements (50%), which is below the re
 
 ### 8.1 The first mitigation
 
-**Risk:** R?
+**Risk:** R1
 
 **What I changed, and what I rejected from the assistant's proposal:**
+I fixed R1 by updating checkAvailability() in project/src/utils/availability.ts.
+Previously, the function silently ignored existing bookings with malformed time data. This could cause an incorrect available result.
+I added validation for booking start and end times. If either time is invalid or the start is not earlier than the end, the function now returns isAvailable: false with reasonCode: invalid_time.
+I kept the existing overlap logic and rejected unrelated refactoring and dependency updates.
+The new R1 regression test failed before the fix and passed afterward. All 33 automated tests passed.
 
 The test that fails before the fix (or why a test is not feasible):
 
 ```text
-(paste here)
+ RUN  v2.1.9 /Users/daurenkaztay/Desktop/3year/SE /se-practice/sis-05/project
+
+ ❯ src/utils/R1-malformed-booking.test.ts (1)
+   ❯ R1: Malformed booking validation (1)
+     × R1 rejects an existing booking with invalid time data
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/utils/R1-malformed-booking.test.ts > R1: Malformed booking validation > R1 rejects an existing booking with invalid time data
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/utils/R1-malformed-booking.test.ts:21:32
+     19|     });
+     20| 
+     21|     expect(result.isAvailable).toBe(false);
+       |                                ^
+     22|     expect(result.reasonCode).toBe('invalid_time');
+     23|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  19:51:16
+   Duration  549ms (transform 58ms, setup 0ms, collect 39ms, tests 6ms, environment 0ms, prepare 214ms)
 ```
 
 The diff (`git diff`):
