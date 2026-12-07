@@ -618,10 +618,10 @@ The application itself does not send user input to an AI model, so ordinary seat
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | | |
-| Implementation | | |
-| Debugging | | |
-| Testing | | |
+| Setup | Not recorded | Not recorded |
+| Implementation | Not recorded | Not recorded |
+| Debugging | Not recorded | Not recorded |
+| Testing | Not recorded | Not recorded |
 
 ### 8.2 Comparison matrix
 
@@ -629,18 +629,19 @@ Evidence, not opinions. **Test pass count** as `N/M`, exactly as your §5 table 
 
 | Criterion | Code-based | Low-code | Evidence |
 | --- | --- | --- | --- |
-| Test pass count | | | |
-| Customization | | | |
-| Maintainability | | | |
-| Security controls | | | |
-| Portability / versioning | | | |
-| Cost | | | |
+| Test pass count | 8/8 | 8/8 | Both implementations passed the common T1–T8 test suite documented in Section 5. The code-based version also passed two additional regression tests after AI-assisted review. |
+| Customization | High: validation, business logic, UI, and HTTP server can be modified independently. | Moderate: formulas and spreadsheet layout can be customized, but interaction is limited to spreadsheet cells. | The code-based version uses separate JavaScript modules. The low-code version uses Google Sheets formulas, a checkbox, and output cells. |
+| Maintainability | Modular JavaScript files, automated tests, and Git-tracked changes support maintenance. | Simple for a small feature, but long nested formulas can become difficult to maintain. | The JavaScript version separates validation, logic, and presentation. The Google Sheets version uses nested IF formulas and SWITCH. |
+| Security controls | Input validation, textContent output, local HTTP binding, and a file whitelist. | Restricted document sharing and spreadsheet input validation. | Section 7 documents source inspection, HTTP checks, dependency inspection, and Restricted Google Sheets access. |
+| Portability / versioning | Source code can be stored in Git and run with Node.js. Changes can be reviewed using Git diffs. | The spreadsheet can be exported as XLSX, but spreadsheet-specific behavior and formula compatibility may vary between applications. | JavaScript source files and the exported student-event-seat-checker.xlsx are included in the repository. |
+| Cost | No paid services or third-party npm packages were required for the local implementation. | Implemented using a free Google account without paid extensions. | package.json declares no external dependencies, and the low-code implementation uses the free Google Sheets functionality. |
 
 ### 8.3 My selection
 
-**Selected:** code-based / low-code
+**Selected:** code-based
 
 <!-- At least 40 words: why, for THIS feature, from the evidence above. Write below this line -->
+I selected the code-based implementation for the Student Event Seat Checker. Both approaches passed all eight common tests, but the JavaScript implementation provides better control over input validation, business logic, automated testing, and version management. During the agentic review, I reproduced and fixed two functional problems using regression tests and Git diffs. This process provided clear evidence that the changes worked without breaking the original functionality. Google Sheets was effective for building a small prototype quickly, but its nested formulas and spreadsheet interface would be more difficult to extend into a larger application. For future development and maintenance, the code-based approach is more suitable.
 
 ---
 
