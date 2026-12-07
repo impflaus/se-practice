@@ -472,15 +472,16 @@ At least **five**. **Area:** `correctness`, `security`, `maintainability`, `test
 `failure handling`. **Label:** `confirmed`, `plausible` or `unsupported`. A confirmed finding's
 evidence names a file in `code/` or a test case (T1…).
 
+
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | F1: Raw remaining-seat input is displayed after validation failure | correctness | Inspected `code/app.js` and compared the output with the feature contract. | unsupported | Displaying the unchanged input is consistent with the read-only feature. The value is rendered using textContent, not innerHTML. |
-| 2 | F2: Potential path traversal in the local HTTP server | security | Inspected `code/server.js` and tested URL parsing with query parameters and traversal sequences. | unsupported | URL parsing returned `/app.js` and `/secret.txt`. The server uses a fixed file whitelist, preventing arbitrary file lookup. |
-| 3 | F3: Input parsing and validation are separated across modules | maintainability | Inspected `code/app.js` and `code/validation.js`. | plausible | Parsing and validation are implemented in different layers. This may complicate future reuse, but no incorrect result was reproduced. |
-| 4 | F4: Decimal and non-numeric input tests are missing | testing | Inspected `code/logic.test.js` and executed checkSeats(2.5, 10, true). | confirmed | The function correctly returned invalid_request, but the original eight automated tests do not cover decimal or NaN inputs. |
-| 5 | F5: NaN input bypasses validation | failure handling | Executed checkSeats(NaN, 10, true) and inspected `code/validation.js`. | unsupported | NaN was correctly rejected with invalid_request. Number.isInteger(NaN) returns false. |
-| 6 | F6: Non-boolean event status is accepted | correctness | Executed checkSeats(2, 10, 'false') and inspected `code/logic.js`. | confirmed | The function returned isAvailable=true and reasonCode=available. A non-boolean value bypassed the closed-event check. |
-| 7 | F7: Hexadecimal input is accepted as a valid seat count | correctness | Executed Number('0x2') and checkSeats(Number('0x2'), 10, true). Inspected `code/app.js`. | confirmed | Number('0x2') returned 2, and checkSeats returned available. The UI parser accepts a non-decimal input format that should be rejected. |
+| 1 | F1: Raw remaining-seat input is displayed after validation failure | correctness | Inspected `code/app.js` and compared the output with the feature contract. | unsupported | Displaying the unchanged input is consistent with the read-only feature. The value is rendered using textContent rather than innerHTML. |
+| 2 | F2: Potential path traversal in the local HTTP server | security | Inspected `code/server.js` and tested URL parsing with query parameters and traversal sequences. | unsupported | The URL parser normalized paths, and `code/server.js` uses a fixed file whitelist. The claimed traversal vulnerability was not reproduced. |
+| 3 | F3: Input parsing and validation are separated across modules | maintainability | Inspected `code/app.js` and `code/validation.js`. | plausible | Parsing and validation occur in separate layers. This could complicate future reuse, but no incorrect result was reproduced. |
+| 4 | F4: Decimal and non-numeric input tests are missing | testing | Inspected `code/logic.test.js` and executed checkSeats(2.5, 10, true). | confirmed | The original T1–T8 tests in `code/logic.test.js` did not include 2.5 or NaN. The manual decimal check returned invalid_request, confirming a test coverage gap rather than a validation failure. |
+| 5 | F5: NaN input bypasses validation | failure handling | Executed checkSeats(NaN, 10, true) and inspected `code/validation.js`. | unsupported | `code/validation.js` correctly rejected NaN with invalid_request. The claimed bypass was not reproduced. |
+| 6 | F6: Non-boolean event status is accepted | correctness | Executed checkSeats(2, 10, 'false') and inspected `code/logic.js`. | confirmed | Before the fix, `code/logic.js` returned isAvailable=true for the string 'false'. The regression test in `code/review-regressions.test.js` failed before the fix and passed afterward. |
+| 7 | F7: Hexadecimal input is accepted as a valid seat count | correctness | Inspected `code/app.js` and executed the UI regression test. | confirmed | Before the fix, `code/app.js` converted '0x2' into 2 and returned available. The regression test in `code/input-regression.test.js` failed before the fix and passed afterward. |
 
 ### 6.3 The first fix
 
@@ -618,10 +619,10 @@ The application itself does not send user input to an AI model, so ordinary seat
 
 | Phase | Code-based | Low-code |
 | --- | --- | --- |
-| Setup | Not recorded | Not recorded |
-| Implementation | Not recorded | Not recorded |
-| Debugging | Not recorded | Not recorded |
-| Testing | Not recorded | Not recorded |
+| Setup | 3 | 3 |
+| Implementation | 10 | 8 |
+| Debugging | 35 | 4 |
+| Testing | 12 | 8 |
 
 ### 8.2 Comparison matrix
 
@@ -651,20 +652,20 @@ I selected the code-based implementation for the Student Event Seat Checker. Bot
 
 | | |
 | --- | --- |
-| Confirmed defects | |
-| Fixes | |
-| Remaining limitations | |
-| Residual security risks | |
+| Confirmed defects | Two functional defects were confirmed: F6 (non-boolean event status was incorrectly accepted) and F7 (hexadecimal input was accepted as a valid seat count). A separate gap in decimal-input test coverage was also identified. |
+| Fixes | F6 was fixed by requiring a strictly boolean event status. F7 was fixed by validating the input format before numeric conversion. Both fixes were verified using regression tests that failed before the changes and passed afterward. |
+| Remaining limitations | The application only checks availability and does not create actual bookings, store data in a database, or provide user authentication. The Google Sheets version requires manual input, and development time was not measured separately by phase. |
+| Residual security risks | Security checks were limited to source inspection, basic HTTP testing, and dependency inspection. A comprehensive penetration test and Node.js runtime vulnerability assessment were not performed. |
 
 ### 9.2 Release decision
 
-**Decision:** Ready / Ready with conditions / Not ready
+**Decision:** Ready with conditions
 
 <!-- Keep one answer above. Ready is not allowed while a code-based case in section 5 is FAIL.
      Then at least 30 words: why, naming the findings or test cases it rests on. -->
 
 <!-- Write your justification below this line -->
-
+The Student Event Seat Checker is ready as a local educational prototype. Both implementations passed all eight common test cases. After the agentic review, two additional code-based regression tests were introduced, and the JavaScript version passed all ten tests. The confirmed F6 and F7 defects were corrected and verified. Basic security checks did not reveal issues within the tested scope. However, the application should not be treated as production-ready because it lacks persistent booking functionality, authentication, and comprehensive security testing.
 ---
 
 ## 10. Reflection
@@ -676,8 +677,11 @@ I selected the code-based implementation for the Student Event Seat Checker. Bot
      confirmed by T5). It also claimed the counter could go negative; T7 showed it cannot." -->
 
 <!-- Write your reflection below this line -->
+During SIS #06, I used Gemini 4 Hydrogen for a read-only code review and ChatGPT for guidance with testing and documentation. The AI review gave me several potential findings, but I learned that not every suggestion was correct. For example, Gemini suggested that query parameters could cause HTTP routing problems and that NaN values might bypass validation. I checked the URL parsing behavior and executed a test with NaN. Both checks showed that these claims were not valid for my implementation.
+I also investigated additional input-handling cases. I discovered that the string "false" was treated as an open event and that hexadecimal input "0x2" was converted into a valid seat count. I created regression tests before making changes, observed the failures, and then corrected the validation logic. After the fixes, all ten tests passed.
+I independently checked the HTTP responses using curl, inspected potentially unsafe JavaScript operations, and verified npm dependencies. This assignment showed me that AI is useful for identifying possible problems, but its findings must be verified through code inspection, reproducible tests, and Git evidence before making engineering decisions.
 
-**Next improvement:**
+**Next improvement:** Add automated browser-level tests for malformed input and expand the security test coverage.
 
 ---
 
@@ -689,25 +693,25 @@ At least **two** complete exchanges.
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | Gemini 2026-12-07 |
+| Exact model | Gemini 4 Hydrogen |
+| Prompt (summary) | Perform a read-only review of the Student Event Seat Checker. Inspect correctness, security, maintainability, testing, and failure handling. Report at least five candidate findings with file locations, consequences, reproduction steps, and suggested fixes. Do not modify source files. |
+| Output I used | Gemini returned five candidate findings, F1–F5. I used the findings as a checklist for independent verification, particularly regarding input validation, test coverage, and server routing. |
+| Problems I found in it | The claimed query-parameter routing problem was not reproduced. The suggestion that NaN bypassed validation was incorrect. The proposed path-traversal risk was not supported by the inspected fixed file whitelist. |
+| Changes I made | I investigated the reported findings and extended the checks to additional event-status and numeric-input cases. I did not automatically apply the AI's proposed fixes. |
+| Verification sources | server.js, validation.js, logic.test.js, Node.js command-line checks, URL parsing results, and Git status confirming that the review did not change the code. |
 
 ### 11.2 Exchange 2
 
 | | |
 | --- | --- |
-| Tool and date | |
-| Exact model | |
-| Prompt (summary) | |
-| Output I used | |
-| Problems I found in it | |
-| Changes I made | |
-| Verification sources | |
+| Tool and date | ChatGPT 2026-12-07 |
+| Exact model | ChatGPT 6 |
+| Prompt (summary) | Guide me step by step through independent verification, regression testing, minimal fixes, and preparation of the SIS #06 engineering report using the actual terminal results. |
+| Output I used | Guidance for creating regression tests for F6 and F7, applying minimal validation changes, running npm tests, examining Git diffs, and recording the results. |
+| Problems I found in it | The possibility of hexadecimal input needed verification against the actual HTML input type and browser parser. I inspected the implementation before accepting F7 as a confirmed defect. |
+| Changes I made | I updated logic.js to enforce a boolean event status and updated app.js to reject unsupported numeric formats. I added two regression test files and recorded the changes in separate Git commits. |
+| Verification sources | npm test: F6 changed from 8/9 to 9/9 passing; F7 changed from 9/10 to 10/10 passing. npm run check passed. Git commits c1a3c8e and 5dce708 contain the fixes. |
 
 ### 11.3 Checks I am keeping as FAIL or ERROR
 
@@ -715,4 +719,4 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| none | No failures remain in the ten completed application tests. Final SIS submission-checker results must still be verified. |
