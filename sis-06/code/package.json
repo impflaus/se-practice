@@ -1,0 +1,12 @@
+
+{
+  "name": "student-event-seat-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "start": "node server.js",
+    "check": "node --check validation.js && node --check logic.js && node --check app.js"
+  }
+}

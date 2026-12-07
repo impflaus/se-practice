@@ -84,21 +84,28 @@ The file in `code/` for each part (add the function name if you like: `code/logi
 
 | Part | File in `code/` | What it does |
 | --- | --- | --- |
-| Input validation | | |
-| Core logic | | |
-| User-facing output | | |
+| Input validation | `code/validation.js` | Validates requested seats (1–4) and remaining seats (0–100), rejecting invalid or non-integer values. |
+| Core logic | `code/logic.js` | Applies event status and seat availability rules, returning the correct reason code and message. |
+| User-facing output | `code/app.js`, `code/index.html` | Reads form inputs, calls checkSeats(), and displays AVAILABLE or UNAVAILABLE with a message. |
 
 ### 3.2 Build and run
 
 The commands, exactly as in `code/README.md`:
 
 ```text
-(paste here)
+npm start
+npm test
+npm run check
+node --check server.js
 ```
 
 ### 3.3 Demonstration
 
 <!-- Name the screenshot(s) in evidence/ (code-....png) and say what each shows. Write below this line -->
+evidence/code-demo.png
+The screenshot shows the working Student Event Seat Checker in Google Chrome on localhost:3000.
+The test input is requestedSeats=2, remainingSeats=10, and eventOpen=true.
+The application displays AVAILABLE, reasonCode=available, and the message "Seats are available." The remaining seat count stays at 10.
 
 ### 3.4 AI prompts, edits and my own decisions
 
@@ -107,9 +114,10 @@ The commands, exactly as in `code/README.md`:
 
 | # | Kind | What | Why |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
-| 3 | | | |
+| 1 | prompt | Requested step-by-step assistance from ChatGPT (GPT-6) to implement the feature using JavaScript, HTML, and CSS according to the contract written before development. | To build the code-based version against the predefined acceptance criteria. |
+| 2 | edit | Manually created and integrated the validation, logic, interface, test, and local server files from the provided code snippets. | To make the application executable in the local project structure. |
+| 3 | decision | Selected native JavaScript modules and the Node.js built-in test runner without third-party dependencies. | To reduce setup complexity and simplify local verification. |
+| 4 | decision | Kept availability checks read-only, without modifying the remaining seat count. | To satisfy AC6 and ensure repeated checks return consistent results. |
 
 ---
 
