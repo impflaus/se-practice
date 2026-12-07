@@ -570,37 +570,45 @@ All original eight tests and the F6 regression test continued to pass. The F7 re
 
 ### 7.1 Threat model
 
+
 | Element | For this application |
 | --- | --- |
-| Assets | |
-| Trust boundaries | |
-| Attack surfaces | |
-| Likely misuse | |
+| Assets | The correctness of seat availability results, the integrity of user inputs, the application source code, and the availability of the local HTTP server. |
+| Trust boundaries | Untrusted browser input enters the JavaScript application and passes through input parsing, validation, and business logic. HTTP requests also cross a boundary between the client and the local static-file server. |
+| Attack surfaces | Requested-seat and remaining-seat text fields, the event-status selector, displayed results, and HTTP requests to the local server. |
+| Likely misuse | Submitting malformed numeric values, attempting script injection through text fields, requesting unauthorized file paths, supplying unexpected data types, or attempting to access the local server from another device. |
 
 ### 7.2 Inspection
 
 **Result:** `ok`, `issue` or `n/a`.
 
+
 | Area | What I inspected | Result | Evidence |
 | --- | --- | --- | --- |
-| Input / output handling | | | |
-| Injection or XSS | | | |
-| Permissions | | | |
-| Public sharing | | | |
-| Secrets | | | |
+| Input / output handling | I reviewed the numeric input parsing, validation rules, and result rendering in app.js, validation.js, and logic.js. | ok | The application rejects invalid seat counts. The F6 and F7 issues were fixed, and all 10 automated tests passed. Output values are displayed using textContent. |
+| Injection or XSS | I searched app.js and server.js for potentially unsafe operations, including innerHTML, eval(), and document.write. | ok | The inspected files use textContent instead of HTML injection methods. No occurrences of the searched unsafe functions were found. This was a static inspection, not a complete penetration test. |
+| Permissions | I inspected server.js, including supported HTTP methods, allowed files, and network binding. | ok | The server listens on 127.0.0.1 and uses a fixed file whitelist. GET / returned 200, POST / returned 404, and a request for /../package.json returned 404. |
+| Public sharing | I inspected the Google Sheets sharing settings and the local application configuration. | ok | Google Sheets was configured with Restricted access, with the owner listed as the only permitted user. The Node.js server was bound to localhost instead of a public network interface. |
+| Secrets | I searched the JavaScript, HTML, and package.json files for API keys, passwords, tokens, authorization information, and related keywords. | ok | The grep command returned no matches. No secret values were identified by this basic keyword search, although it does not replace a comprehensive secrets scan. |
 
 ### 7.3 SAST, DAST and SCA
 
+
 | Kind | What it is, in my words | What I applied to this project | Result |
 | --- | --- | --- | --- |
-| SAST | | | |
-| DAST | | | |
-| SCA | | | |
+| SAST | Static Application Security Testing examines source code to identify potentially unsafe operations without running the application. | I inspected app.js and server.js using grep. The inspected code uses textContent for displaying results and does not use innerHTML, eval(), or document.write. I also verified JavaScript syntax using npm run check. | OK — no unsafe output operations were found in the inspected files. |
+| DAST | Dynamic Application Security Testing checks how a running application responds to requests and potentially invalid actions. | I tested the local Node.js HTTP server with curl. GET / returned 200, a traversal-style request to /../package.json returned 404, POST / returned 404, and GET /app.js?v=1 returned 200. | OK — all four HTTP checks produced the expected responses. |
+| SCA | Software Composition Analysis checks third-party dependencies for known vulnerabilities and related risks. | I inspected package.json, executed npm ls --all, and executed npm pkg get dependencies devDependencies. Both commands confirmed that no third-party npm dependencies were declared or installed. | OK — no third-party npm dependencies were found. Node.js runtime vulnerabilities were not assessed. |
 
 ### 7.4 Agent tool permissions and prompt-injection exposure
 
 <!-- At least 30 words: what the coding assistant could read, run and change, and where text a
      user types could reach a model as instructions. Write below this line -->
+
+For the agentic code review, I used Gemini 4 Hydrogen in a separate chat and provided the application source files, feature contract, and existing test results. The review was explicitly limited to read-only analysis. The assistant was instructed not to modify files, install dependencies, or execute destructive commands.
+I independently verified the findings using local terminal commands and regression tests. All code modifications were applied manually and recorded in Git. The read-only review did not change the local source files.
+A potential prompt-injection risk exists when an AI assistant processes untrusted source-code comments, user input, or external documents. Such content might contain instructions designed to influence the assistant. To reduce this risk, I treated the supplied code and AI findings as data rather than authoritative instructions, verified claims independently, and did not grant the review assistant direct access to modify the repository.
+The application itself does not send user input to an AI model, so ordinary seat-checking requests do not directly create a prompt-injection entry point.
 
 ---
 
