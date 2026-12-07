@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Event Seat Checker</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <span class="tag">SMART CAMPUS</span>
+      <h1>Student Event Seat Checker</h1>
+      <p>Check whether seats are available for a student event.</p>
+    </div>
+
+    <section class="card">
+      <h2>Event Details</h2>
+
+      <form id="seat-form" novalidate>
+        <label for="requested">Requested Seats (1–4)</label>
+        <input
+          type="text"
+          inputmode="numeric"
+          id="requested"
+          value="2"
+        >
+
+        <label for="remaining">Remaining Seats (0–100)</label>
+        <input
+          type="text"
+          inputmode="numeric"
+          id="remaining"
+          value="10"
+        >
+
+        <label for="event-open">Event Status</label>
+        <select id="event-open">
+          <option value="true">Open</option>
+          <option value="false">Closed</option>
+        </select>
+
+        <button type="submit">Check Availability</button>
+      </form>
+    </section>
+
+    <section class="card result" id="result" role="status" aria-live="polite">
+      <h2>Availability Result</h2>
+      <p id="status">No check performed</p>
+      <p id="reason"></p>
+      <p id="message">Enter event details and check availability.</p>
+      <p id="remaining-display"></p>
+    </section>
+
+    <footer>Fictional event data · No actual reservations</footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
