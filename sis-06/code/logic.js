@@ -8,7 +8,7 @@ export function checkSeats(requestedSeats, remainingSeats, eventOpen) {
     return error;
   }
 
-  if (!eventOpen) {
+  if (eventOpen !== true) {
     return {
       isAvailable: false,
       reasonCode: 'event_closed',

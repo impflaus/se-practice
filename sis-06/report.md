@@ -56,7 +56,6 @@ and one `failure`.
 
 ### 2.3 Feature contract
 
-
 | Part | Specification |
 | --- | --- |
 | Inputs (types, allowed ranges) | `requestedSeats`: integer from 1 to 4. `remainingSeats`: integer from 0 to 100. `eventOpen`: boolean (`true` or `false`). |
@@ -192,17 +191,279 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 How you made sure the assistant made no automatic changes, and what it was given:
 
 <!-- Write below this line -->
+I used Gemini 4 Hydrogen in a separate chat for a read-only review of the Student Event Seat Checker.
+The assistant received the application source files, the feature contract, and the existing test results. It was explicitly instructed not to modify files, install dependencies, or invent verification results.
+The findings were treated as candidates rather than confirmed defects. I independently checked the relevant code and executed targeted tests before assigning labels.
 
 What you sent, exactly:
 
 ```text
-(paste here)
+Perform a read-only agentic code review of my Student Event Seat Checker application for SIS #06.
+The application uses JavaScript, HTML, CSS, and Node.js. It validates student event seat requests without creating actual bookings.
+STRICT READ-ONLY REQUIREMENTS:
+- Do not create, modify, rename, or delete any files.
+- Do not automatically fix issues.
+- Do not install packages or execute destructive commands.
+- Do not invent test results or security vulnerabilities.
+- Only inspect the supplied code and report potential findings.
+Review these five areas:
+1. Correctness — validation logic, boundary conditions, input types, and compliance with the feature contract.
+2. Security — injection, XSS, unsafe input handling, and potential exposure of sensitive information.
+3. Maintainability — code structure, duplication, readability, and separation of responsibilities.
+4. Testing — missing edge cases, weak assertions, and insufficient test coverage.
+5. Failure handling — unexpected input, HTTP errors, runtime exceptions, and user-facing error messages.
+Identify at least five candidate findings across these areas.
+For each finding, provide:
+- Finding number (F1, F2, etc.)
+- Area
+- Exact file and line number
+- Description of the potential issue
+- Possible consequence
+- A reproducible verification procedure
+- A suggested minimal fix
+Separate facts directly visible in the supplied files from hypotheses that require testing.
+Known verification results:
+- Node.js built-in tests: 8/8 PASS.
+- JavaScript syntax checks: PASS.
+- Local server: running successfully.
+- Browser demonstration: working.
+- The application uses fictional data only.
+- The application does not modify remaining seats.
+Do not claim that any additional tests were executed unless their real output is provided.
+Return your review as a structured report with a findings summary and detailed explanations.
 ```
 
 The answer, pasted unedited:
 
 ```text
-(paste here)
+Here is the read-only agentic code review of your Student Event Seat Checker application for SIS #06, structured according to your requirements.
+
+---
+
+Executive Summary & Findings Overview
+
+| Finding ID | Area | Exact File & Line | Short Description | Label |
+| --- | --- | --- | --- | --- |
+| **F1** | Correctness | `app.js:28-29`
+
+ | Mismatch between raw input string and validated numeric value for `remainingDisplay` | Confirmed |
+| **F2** | Security | `server.js:9-25`
+
+ | Lack of URL decoding and path normalization leading to potential path traversal risk | Plausible |
+| **F3** | Maintainability | `app.js:10-13` & `validation.js:2-19`
+
+ | Duplicate string trimming and parsing responsibility split across UI and validation layers | Plausible |
+| **F4** | Testing | `logic.test.js:5-13`
+
+ | Missing test coverage for floating-point / decimal inputs (e.g., `2.5`) and non-numeric strings | Confirmed |
+| **F5** | Failure Handling | `app.js:12` & `logic.js:4`
+
+ | `NaN` inputs pass silently into validation, relying on implicit comparison failures rather than explicit type checks | Confirmed |
+
+---
+
+Fact vs. Hypothesis Ledger
+
+* **Facts Directly Visible in Supplied Files:**
+* `readNumber()` in `app.js:10-13` returns `NaN` when an input is empty or contains non-numeric text.
+
+
+* `app.js:28-29` reads `document.getElementById('remaining').value` directly from the DOM input rather than using `remainingSeats` or the validation result.
+
+
+* `logic.test.js` contains 8 test cases, none of which supply float values like `2.5` or `NaN`.
+
+
+* `server.js` does not call `decodeURIComponent()` or sanitize path delimiters (e.g., `../`) on `req.url` before `files[path]` lookup, though it relies on exact key matching in `files` object.
+
+
+* Node.js built-in tests pass (8/8 PASS) as specified.
+
+
+
+
+* **Hypotheses Requiring Testing:**
+* Special URL encodings or query parameters (e.g., `http://localhost:3000/?foo=bar`) cause `server.js` to return `404 Not Found` because `new URL(req.url, ...).pathname` retains query string paths while exact key matching fails.
+
+
+* If a user types `2.5` into `#requested`, `Number.isInteger(2.5)` returns `false`, causing `validateInputs` to return `invalid_request`, but this path is unhedged by explicit unit tests.
+
+
+
+
+
+---
+
+Detailed Findings
+F1: Output Display Mismatch on Invalid Remaining Seats
+
+* **Area:** Correctness
+* **Exact File & Line:** `app.js:28-29`
+
+
+* **Description:** In `app.js`, `remainingDisplay.textContent` is set using `document.getElementById('remaining').value` directly (the raw user input string), rather than checking if the input is valid or formatting the processed numeric value. If a user submits an invalid input (e.g., `-5` or `abc`), the UI banner displays `UNAVAILABLE` alongside `Remaining Seats: -5` or `Remaining Seats: abc`, despite the feature contract stating that invalid inputs trigger validation errors (`invalid_capacity`).
+
+
+* **Possible Consequence:** Displaying raw invalid user input back to the user in the result status section creates inconsistent UI state where invalid capacity text is rendered as valid capacity context.
+
+
+* **Reproducible Verification Procedure:**
+1. Open the application in the browser at `[http://127.0.0.1:3000](http://127.0.0.1:3000)`.
+
+
+2. Enter `2` for Requested Seats and `-5` for Remaining Seats.
+
+
+3. Click "Check Availability".
+
+
+4. Observe that while the status reads `UNAVAILABLE` and reason reads `invalid_capacity`, the footer text displays `Remaining Seats: -5`.
+
+
+
+
+* **Suggested Minimal Fix:**
+javascript
+// Change line 28-29 in app.js from:
+// remainingDisplay.textContent = `Remaining Seats: ${document.getElementById('remaining').value}`;
+// To:
+remainingDisplay.textContent = Number.isInteger(remainingSeats) && remainingSeats >= 0 && remainingSeats <= 100
+  ? `Remaining Seats: ${remainingSeats}`
+  : '';
+
+
+---
+
+F2: Unsanitized Path Parsing in HTTP Static Server
+
+* **Area:** Security
+* **Exact File & Line:** `server.js:12-14`
+
+
+* **Description:** `server.js` resolves incoming requests using `const path = new URL(req.url, 'http://localhost').pathname` and directly indexes into the `files` object. While the whitelist dictionary `files` prevents arbitrary filesystem access under standard static lookups, `new URL()` does not normalize path traversal sequences if keys are dynamically modified or extended, nor does it strip matrix parameters or query string noise before key checking.
+
+
+* **Possible Consequence:** Requests containing unexpected query parameters (e.g., `GET /app.js?v=1`) fail with a `404 Not Found` error because `/app.js?v=1`'s pathname strictly evaluates to `/app.js`, but any sub-path manipulation could cause route resolution mismatches.
+
+
+* **Reproducible Verification Procedure:**
+1. Start the server using `npm start`.
+
+
+2. Issue a request using `curl`: `curl -i [http://127.0.0.1:3000/app.js?v=1.0](http://127.0.0.1:3000/app.js?v=1.0)`.
+
+
+3. Observe that `server.js` returns HTTP 404 because query parameters prevent matching, despite `/app.js` being a valid script route.
+
+
+
+
+* **Suggested Minimal Fix:**
+javascript
+// In server.js line 12:
+const url = new URL(req.url, 'http://localhost');
+const file = files[url.pathname];
+
+
+
+
+
+---
+
+F3: Split Parsing Responsibility Between UI and Validation Core
+
+* **Area:** Maintainability
+* **Exact File & Line:** `app.js:10-13` & `validation.js:2-19`
+
+
+* **Description:** `app.js` implements string-to-number parsing in `readNumber()` using `trim()`, empty string checks, and `Number()` conversion. It then passes the resulting numbers (or `NaN`) to `checkSeats()` in `logic.js`, which passes them to `validateInputs()` in `validation.js`. This splits input sanitation across two boundaries: presentation layer trims empty strings, while domain layer checks `Number.isInteger()`.
+
+
+* **Possible Consequence:** Reusing `validateInputs()` or `checkSeats()` in a non-browser environment (e.g., direct API handler or CLI tool) with raw string inputs will bypass `app.js`'s empty string handling, causing `Number("")` (which equals `0`) to fail with integer zero validation rather than explicit type errors.
+
+
+* **Reproducible Verification Procedure:**
+1. Execute `node -e "import('./validation.js').then(m => console.log(m.validateInputs('', 10)))"` in terminal.
+
+
+2. Observe that passing `""` (empty string) coerced to number `0` returns `reasonCode: 'invalid_request'`, confusing empty input with explicit integer zero input.
+
+
+
+
+* **Suggested Minimal Fix:** Move coercion and strict type enforcement into `validation.js` so that `validateInputs()` explicitly checks `typeof requestedSeats !== 'number'` before evaluation.
+
+
+
+---
+
+F4: Insufficient Unit Test Coverage for Non-Integer and Decimal Inputs
+
+* **Area:** Testing
+* **Exact File & Line:** `logic.test.js:5-13`
+
+
+* **Description:** The test suite in `logic.test.js` contains 8 test cases (T1–T8) covering boundary integer limits (`1`, `4`, `0`, `-1`, `100`), closed status, and seat sufficiency. However, there are zero tests asserting the behavior of float/decimal inputs (such as `requestedSeats = 2.5`), string values, or `NaN` inputs, despite AC2 explicitly stating "Test requests of 0, 5, and 2.5 seats".
+
+
+* **Possible Consequence:** Regressions in `Number.isInteger()` checks in `validation.js` could allow fractional seat requests (e.g., requesting 1.5 seats) to pass undetected if code changes rely solely on the existing test suite.
+
+
+* **Reproducible Verification Procedure:**
+1. Inspect `logic.test.js` lines 5–13.
+
+
+2. Verify that `cases` array does not include any decimal input (e.g., `2.5`).
+
+
+
+
+* **Suggested Minimal Fix:** Add test cases for decimal inputs and `NaN` to `logic.test.js`:
+javascript
+// Add to cases array in logic.test.js:
+['T9 decimal request', 2.5, 10, true, 'invalid_request', false],
+['T10 NaN capacity', NaN, 10, true, 'invalid_request', false]
+
+---
+
+F5: Implicit NaN Handling via `Number.isInteger()` Failure
+
+* **Area:** Failure Handling
+* **Exact File & Line:** `app.js:12` & `validation.js:2`
+
+
+* **Description:** When a user enters non-numeric text (e.g., `abc`) into the input fields, `readNumber()` returns `NaN`. `validateInputs()` in `validation.js` evaluates `!Number.isInteger(NaN)`, which evaluates to `true`. Consequently, it returns `{ isAvailable: false, reasonCode: 'invalid_request', message: 'Choose 1 to 4 whole seats.' }`.
+
+
+* **Possible Consequence:** While the system safely rejects the input without throwing a runtime error, relying on implicit `NaN` rejection via integer checks generates generic error messages ("Choose 1 to 4 whole seats.") rather than distinct feedback for non-numeric/corrupted inputs.
+
+
+* **Reproducible Verification Procedure:**
+1. Open the application in Chrome.
+
+
+2. Type `xyz` into the "Requested Seats" field.
+
+
+3. Click "Check Availability".
+
+
+4. Observe that the system displays `invalid_request` with "Choose 1 to 4 whole seats.", treating text strings identically to out-of-range integer numbers.
+
+
+
+
+* **Suggested Minimal Fix:**
+```javascript
+// In validation.js:
+if (typeof requestedSeats !== 'number' || Number.isNaN(requestedSeats) || !Number.isInteger(requestedSeats) || requestedSeats < 1 || requestedSeats > 4) {
+  return {
+    isAvailable: false,
+    reasonCode: 'invalid_request',
+    message: 'Choose 1 to 4 whole seats.'
+  };
+}
+
 ```
 
 ### 6.2 The findings, investigated
@@ -213,28 +474,48 @@ evidence names a file in `code/` or a test case (T1…).
 
 | # | Finding (short) | Area | What I opened or ran | Label | Evidence or why not |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
-| 2 | | | | | |
-| 3 | | | | | |
-| 4 | | | | | |
-| 5 | | | | | |
+| 1 | F1: Raw remaining-seat input is displayed after validation failure | correctness | Inspected `code/app.js` and compared the output with the feature contract. | unsupported | Displaying the unchanged input is consistent with the read-only feature. The value is rendered using textContent, not innerHTML. |
+| 2 | F2: Potential path traversal in the local HTTP server | security | Inspected `code/server.js` and tested URL parsing with query parameters and traversal sequences. | unsupported | URL parsing returned `/app.js` and `/secret.txt`. The server uses a fixed file whitelist, preventing arbitrary file lookup. |
+| 3 | F3: Input parsing and validation are separated across modules | maintainability | Inspected `code/app.js` and `code/validation.js`. | plausible | Parsing and validation are implemented in different layers. This may complicate future reuse, but no incorrect result was reproduced. |
+| 4 | F4: Decimal and non-numeric input tests are missing | testing | Inspected `code/logic.test.js` and executed checkSeats(2.5, 10, true). | confirmed | The function correctly returned invalid_request, but the original eight automated tests do not cover decimal or NaN inputs. |
+| 5 | F5: NaN input bypasses validation | failure handling | Executed checkSeats(NaN, 10, true) and inspected `code/validation.js`. | unsupported | NaN was correctly rejected with invalid_request. Number.isInteger(NaN) returns false. |
+| 6 | F6: Non-boolean event status is accepted | correctness | Executed checkSeats(2, 10, 'false') and inspected `code/logic.js`. | confirmed | The function returned isAvailable=true and reasonCode=available. A non-boolean value bypassed the closed-event check. |
+| 7 | F7: Hexadecimal input is accepted as a valid seat count | correctness | Executed Number('0x2') and checkSeats(Number('0x2'), 10, true). Inspected `code/app.js`. | confirmed | Number('0x2') returned 2, and checkSeats returned available. The UI parser accepts a non-decimal input format that should be rejected. |
 
 ### 6.3 The first fix
 
-**Finding:** #?
+**Finding:** #6
 
 **What I changed, and why:**
+
+Finding F6 — Non-boolean event status is accepted.
+The original checkSeats() function used !eventOpen to determine whether registration was closed. JavaScript treats non-empty strings, including "false", as truthy. As a result, checkSeats(2, 10, "false") incorrectly returned isAvailable=true.
+I changed the condition to eventOpen !== true so that only the boolean value true represents an open event.
 
 The diff (`git diff`), or `not feasible` and why:
 
 ```text
-(paste here)
+
+-  if (!eventOpen) {
++  if (eventOpen !== true) {
+
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+
+Before the fix:
+npm test — 8 passed, 1 failed.
+The F6 regression test failed because the actual isAvailable value was true instead of false.
+
+After the fix:
+npm test — 9 passed, 0 failed.
+npm run check — PASS.
+git diff --check — PASS.
+
+The original eight test cases continued to pass.
+
 ```
 
 ### 6.4 The second fix
