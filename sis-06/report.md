@@ -520,20 +520,48 @@ The original eight test cases continued to pass.
 
 ### 6.4 The second fix
 
-**Finding:** #?
+**Finding:** #7
 
 **What I changed, and why:**
+
+Finding F7 — Hexadecimal input was accepted as a valid seat count.
+The original readNumber() function converted user input using Number(value). JavaScript converts the string "0x2" into the number 2, allowing an unsupported input format to pass validation.
+I fixed this issue in code/app.js by adding a regular expression check before numeric conversion. The updated function accepts only decimal digits and returns NaN for unsupported input formats.
+This change prevents hexadecimal, fractional, and scientific-notation inputs from being interpreted as valid seat counts. The existing validation module still enforces the allowed seat ranges.
 
 The diff (`git diff`), or `not feasible` and why:
 
 ```text
-(paste here)
+
+ function readNumber(id) {
+   const value = document.getElementById(id).value.trim();
+-  return value === '' ? NaN : Number(value);
++
++  if (!/^\d+$/.test(value)) {
++    return NaN;
++  }
++
++  return Number(value);
+ }
+
 ```
 
 The re-test (the real output, or the T-cases run again and their results):
 
 ```text
-(paste here)
+
+Before the fix:
+npm test — 9 passed, 1 failed.
+
+The F7 regression test failed because the application converted "0x2" into 2 and returned reasonCode=available instead of invalid_request.
+
+After the fix:
+npm test — 10 passed, 0 failed.
+npm run check — PASS.
+git diff --check — PASS.
+
+All original eight tests and the F6 regression test continued to pass. The F7 regression test now confirms that hexadecimal input is rejected by the UI.
+
 ```
 
 ---

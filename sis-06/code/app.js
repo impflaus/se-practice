@@ -8,10 +8,17 @@ const reason = document.getElementById('reason');
 const message = document.getElementById('message');
 const remainingDisplay = document.getElementById('remaining-display');
 
+
 function readNumber(id) {
   const value = document.getElementById(id).value.trim();
-  return value === '' ? NaN : Number(value);
+
+  if (!/^\d+$/.test(value)) {
+    return NaN;
+  }
+
+  return Number(value);
 }
+
 
 form.addEventListener('submit', (event) => {
   event.preventDefault();
