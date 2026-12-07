@@ -11,16 +11,17 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 ## 1. Setup
 
+
 | | |
 | --- | --- |
-| Application (name, and what it does in one line) | |
-| The feature (one line) | |
-| Starting version (`new`, or the commit hash of the unchanged starting version) | |
-| Code-based stack (language, framework) | |
-| Low-code platform and plan | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Environment (OS, browser, editor, runtime versions) | |
+| Application (name, and what it does in one line) | Student Event Seat Checker — validates seat requests for a fictional student event. |
+| The feature (one line) | Check whether a request for 1–4 seats can be accepted without changing the remaining seat count. |
+| Starting version (`new`, or the commit hash of the unchanged starting version) | new |
+| Code-based stack (language, framework) | JavaScript, HTML, CSS, Node.js |
+| Low-code platform and plan | Google Sheets, free Google account |
+| Assistant (tool) | Gemini |
+| Exact model (with its version, or `not displayed`) | Gemini 4 Hydrogen |
+| Environment (OS, browser, editor, runtime versions) | macOS, Google Chrome, Visual Studio Code, Node.js v24.13.1, npm 11.8.0, Python 3.12.7 |
 
 ---
 
@@ -31,34 +32,47 @@ grader find your answers by them. You can add rows to any table, but never remov
 <!-- 150-250 words: who uses it, what problem it solves, what the feature does, what is in scope
      and what is out of scope. Write below this line -->
 
+The Student Event Seat Checker is a small application designed for students and event organizers who need to check whether a seat request can be accepted for a university event. For example, students may want to attend a workshop, club meeting, or educational seminar with a limited number of available seats.
+The main problem is that event organizers must validate seat requests before accepting them. A student might request too many seats, enter an invalid number, or try to register for an event that is already closed. Without proper validation, the application could display incorrect availability information.
+The selected feature checks one seat request using three inputs: requested seats, remaining seats, and event status. A student can request between one and four seats. The application returns an availability decision, a reason code, and a clear message explaining the result.
+The feature will be implemented in two ways: a code-based application using JavaScript, HTML, and CSS, and a low-code implementation using Google Sheets with formulas. Both implementations will use identical validation rules and test cases.
+The scope includes input validation, seat availability checking, failure messages, and repeated checks. It excludes authentication, payments, real student records, databases, and actual reservations. All sample data will be fictional.
+
+
 ### 2.2 Acceptance criteria
 
 Four to six, AC1–AC6. **Kind:** `normal`, `invalid input` or `failure`. At least one `invalid input`
 and one `failure`.
 
+
 | ID | Observable criterion | Kind | How I check it |
 | --- | --- | --- | --- |
-| AC1 | | | |
-| AC2 | | | |
-| AC3 | | | |
-| AC4 | | | |
+| AC1 | A valid request for an open event with enough remaining seats returns `available`. | normal | Submit 2 requested seats with 10 remaining seats and event status open. |
+| AC2 | Requested seats must be a whole number from 1 to 4. Any other value returns `invalid_request`. | invalid input | Test requests of 0, 5, and 2.5 seats. |
+| AC3 | Remaining seats must be a whole number from 0 to 100. Invalid values return `invalid_capacity`. | invalid input | Enter -1 as the remaining seat count. |
+| AC4 | A closed event returns `event_closed`, even when enough seats remain. | failure | Submit a valid request while event status is closed. |
+| AC5 | A request exceeding the remaining seats returns `insufficient_seats`. | failure | Request 3 seats when only 2 remain. |
+| AC6 | Repeating the same request returns the same decision and does not change the remaining seat count. | normal | Perform the same check twice and compare both results and the remaining seats. |
 
 ### 2.3 Feature contract
 
+
 | Part | Specification |
 | --- | --- |
-| Inputs (types, allowed ranges) | |
-| Outputs | |
-| Rules | |
-| Error feedback | |
+| Inputs (types, allowed ranges) | `requestedSeats`: integer from 1 to 4. `remainingSeats`: integer from 0 to 100. `eventOpen`: boolean (`true` or `false`). |
+| Outputs | `isAvailable`: boolean. `reasonCode`: `available`, `invalid_request`, `invalid_capacity`, `event_closed`, or `insufficient_seats`. `message`: a user-readable explanation. |
+| Rules | Check requested seats first, remaining seats second, event status third, and seat sufficiency fourth. Return `available` only if every check passes. Checking availability must not modify any input or reduce the remaining seats. |
+| Error feedback | `invalid_request`: "Choose 1 to 4 whole seats." `invalid_capacity`: "Enter 0 to 100 whole remaining seats." `event_closed`: "Event registration is closed." `insufficient_seats`: "Not enough seats available." `available`: "Seats are available." |
 
 Example data, at least three rows:
 
+
 | # | Input | Expected result |
 | --- | --- | --- |
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | requestedSeats=2, remainingSeats=10, eventOpen=true | `available`, isAvailable=true, "Seats are available." |
+| 2 | requestedSeats=3, remainingSeats=2, eventOpen=true | `insufficient_seats`, isAvailable=false, "Not enough seats available." |
+| 3 | requestedSeats=2, remainingSeats=10, eventOpen=false | `event_closed`, isAvailable=false, "Event registration is closed." |
+| 4 | requestedSeats=0, remainingSeats=10, eventOpen=true | `invalid_request`, isAvailable=false, "Choose 1 to 4 whole seats." |
 
 ---
 
@@ -141,16 +155,17 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 `boundary`, `invalid`, `repeated`, `error`, every one at least once. **Verdict:** `PASS`, `FAIL`,
 `SIMULATED` or `NOT RUN`. A simulated result is never `PASS`.
 
+
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | | | | | | | |
-| T2 | | | | | | | |
-| T3 | | | | | | | |
-| T4 | | | | | | | |
-| T5 | | | | | | | |
-| T6 | | | | | | | |
-| T7 | | | | | | | |
-| T8 | | | | | | | |
+| T1 | normal | requested=2, remaining=10, open=true | `available`; true | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T2 | boundary | requested=1, remaining=1, open=true | `available`; true | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T3 | boundary | requested=4, remaining=4, open=true | `available`; true | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T4 | invalid | requested=0, remaining=10, open=true | `invalid_request`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T5 | invalid | requested=2, remaining=-1, open=true | `invalid_capacity`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T6 | error | requested=2, remaining=10, open=false | `event_closed`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T7 | error | requested=3, remaining=2, open=true | `insufficient_seats`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T8 | repeated | requested=2, remaining=3, open=true; check twice | Both checks `available`; true; remaining stays 3 | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
 
 ---
 
