@@ -125,35 +125,44 @@ The application displays AVAILABLE, reasonCode=available, and the message "Seats
 
 ### 4.1 Platform
 
+
 | | |
 | --- | --- |
-| Platform | |
-| Plan (`free` and its name) | |
-| Built-in AI used? (`no` / `yes`: what it generated) | |
-| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | |
+| Platform | Google Sheets |
+| Plan (`free` and its name) | free Google account |
+| Built-in AI used? (`no` / `yes`: what it generated) | no |
+| Export in `lowcode/` (the file names, or `none`: see `lowcode/README.md`) | `lowcode/student-event-seat-checker.xlsx` |
 
 ### 4.2 Configuration
 
 How each part of the contract (§2.3) is configured in the builder.
 
+
 | Part | How I configured it |
 | --- | --- |
-| Inputs | |
-| Rules | |
-| Outputs | |
-| Sample data | |
-| Expressions | |
+| Inputs | B2 contains requested seats (1–4), B3 contains remaining seats (0–100), and B4 contains a checkbox representing whether the event is open. |
+| Rules | B7 applies the same validation order as the JavaScript implementation: validate requested seats, validate remaining capacity, check event status, and check whether enough seats remain. |
+| Outputs | B6 shows the boolean availability result, B7 shows the reason code, B8 displays the corresponding message, and B9 shows the unchanged remaining seat count. |
+| Sample data | The initial test uses requestedSeats=2, remainingSeats=10, and eventOpen=TRUE. The expected result is available with 10 remaining seats. |
+| Expressions | B7 uses nested IF, OR, ISNUMBER, and INT functions. B6 uses `=B7="available"`. B8 uses SWITCH to display the reason message. B9 uses `=B3` to preserve the remaining seat count. |
 
 ### 4.3 Restrictions and workarounds
 
+
 | Restriction | Workaround |
 | --- | --- |
-| | |
+| Google Sheets initially displayed a formula syntax error because the spreadsheet locale required semicolons instead of commas as function argument separators. | I replaced commas with semicolons in the formulas and verified that the calculations returned the expected results. |
+| The initial remaining-seat output did not automatically follow changes to the input value. | I replaced the value in B9 with `=B3`, ensuring that the displayed remaining seats always match the input without being reduced. |
+| Google Sheets does not provide the same source-code version control workflow as Git. | I exported the spreadsheet as `student-event-seat-checker.xlsx` and included screenshots documenting the working configuration. |
 
 ### 4.4 Incomplete, mocked or simulated
 
 <!-- Everything in the low-code version that is incomplete, mocked or simulated, clearly labelled.
      "None" only if it is true. Write below this line -->
+
+None of the availability results were simulated or manually entered as outputs. The Google Sheets formulas calculated the results from the input values.
+The implementation is a read-only availability checker. Actual seat reservations, authentication, payments, and database persistence are outside the defined feature scope.
+The test cases were performed using fictional data. No paid features or external integrations were required.
 
 ---
 
@@ -163,17 +172,16 @@ At least eight cases, T1–T8, written **before** either version was built. **Ca
 `boundary`, `invalid`, `repeated`, `error`, every one at least once. **Verdict:** `PASS`, `FAIL`,
 `SIMULATED` or `NOT RUN`. A simulated result is never `PASS`.
 
-
 | ID | Category | Input | Expected | Code-based observed | Code verdict | Low-code observed | Low-code verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| T1 | normal | requested=2, remaining=10, open=true | `available`; true | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
-| T2 | boundary | requested=1, remaining=1, open=true | `available`; true | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
-| T3 | boundary | requested=4, remaining=4, open=true | `available`; true | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
-| T4 | invalid | requested=0, remaining=10, open=true | `invalid_request`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
-| T5 | invalid | requested=2, remaining=-1, open=true | `invalid_capacity`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
-| T6 | error | requested=2, remaining=10, open=false | `event_closed`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
-| T7 | error | requested=3, remaining=2, open=true | `insufficient_seats`; false | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
-| T8 | repeated | requested=2, remaining=3, open=true; check twice | Both checks `available`; true; remaining stays 3 | Not run — implementation not built | NOT RUN | Not run — implementation not built | NOT RUN |
+| T1 | normal | requested=2, remaining=10, open=true | `available`; true; remaining=10 | `available`; true; npm test passed | PASS | `available`; TRUE; B9=10 | PASS |
+| T2 | boundary | requested=1, remaining=1, open=true | `available`; true; remaining=1 | `available`; true; npm test passed | PASS | `available`; TRUE; B9=1 | PASS |
+| T3 | boundary | requested=4, remaining=4, open=true | `available`; true; remaining=4 | `available`; true; npm test passed | PASS | `available`; TRUE; B9=4 | PASS |
+| T4 | invalid | requested=0, remaining=10, open=true | `invalid_request`; false; remaining=10 | `invalid_request`; false; npm test passed | PASS | `invalid_request`; FALSE; B9=10 | PASS |
+| T5 | invalid | requested=2, remaining=-1, open=true | `invalid_capacity`; false; remaining=-1 | `invalid_capacity`; false; npm test passed | PASS | `invalid_capacity`; FALSE; B9=-1 | PASS |
+| T6 | error | requested=2, remaining=10, open=false | `event_closed`; false; remaining=10 | `event_closed`; false; npm test passed | PASS | `event_closed`; FALSE; B9=10 | PASS |
+| T7 | error | requested=3, remaining=2, open=true | `insufficient_seats`; false; remaining=2 | `insufficient_seats`; false; npm test passed | PASS | `insufficient_seats`; FALSE; B9=2 | PASS |
+| T8 | repeated | requested=2, remaining=3, open=true; check twice | Both checks `available`; true; remaining stays 3 | Two identical results; remaining=3; npm test passed | PASS | Repeated input produced `available`; TRUE; B3=3 and B9=3 | PASS |
 
 ---
 
