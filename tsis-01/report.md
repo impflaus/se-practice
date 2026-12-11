@@ -1,8 +1,8 @@
 # TSIS #01 — Report: Vibe-Coded Personal Website
 
-**Name:**
-**Group:**
-**Date:**
+**Name: Dauren**
+**Group: Monday 16:00-19:00**
+**Date: 2026-12-11**
 
 Fill in every section. **Do not delete, rename or renumber the headings.** The checker and the
 grader find your answers by them. You can add rows to any table, but never remove its header.
@@ -13,12 +13,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Vibe-coding platform and plan (`free` and its name) | |
-| Assistant (tool) | |
-| Exact model (with its version, or `not displayed`) | |
-| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | |
-| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | |
-| Hosting (InfinityFree, the subdomain) | |
+| Vibe-coding platform and plan (`free` and its name) | Google Stitch (free) |
+| Assistant (tool) | Gemini |
+| Exact model (with its version, or `not displayed`) | Gemini 4 Hydrogen |
+| Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML, CSS, JavaScript |
+| Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
+| Hosting (InfinityFree, the subdomain) | InfinityFree (free subdomain) |
 
 ---
 
@@ -28,12 +28,12 @@ grader find your answers by them. You can add rows to any table, but never remov
 
 | | |
 | --- | --- |
-| Target audience | |
-| User goals | |
-| Scope | |
-| Constraints | |
-| Risks | |
-| Exclusions | |
+| Target audience | Potential employers, university teachers, students and people interested in my professional background. |
+| User goals | Learn about my education, technical skills, academic projects, interests and career goals. |
+| Scope | A responsive personal portfolio website with a Bento Grid layout, multilingual content, project descriptions, navigation and contact information. |
+| Constraints | Free development tools, free InfinityFree hosting, three languages, HTTPS and no publication of sensitive personal information. |
+| Risks | Incorrect AI-generated content, incomplete translations, mobile layout problems and hosting limitations. |
+| Exclusions | User authentication, database integration, administrative dashboard, payment system and publication of confidential information. |
 
 ### 2.2 Requirements
 
@@ -41,26 +41,29 @@ At least 8 functional requirements:
 
 | ID | Functional requirement |
 | --- | --- |
-| FR-01 | |
-| FR-02 | |
-| FR-03 | |
-| FR-04 | |
-| FR-05 | |
-| FR-06 | |
-| FR-07 | |
-| FR-08 | |
+| FR-01 | The website shall display personal introduction and background information. |
+| FR-02 | The website shall present educational background and completed academic courses. |
+| FR-03 | The website shall display technical skills and competencies. |
+| FR-04 | The website shall present academic and personal projects. |
+| FR-05 | The website shall display achievements, hobbies and extracurricular activities. |
+| FR-06 | The website shall present future career and educational goals. |
+| FR-07 | The website shall allow users to switch between Kazakh, Russian and English. |
+| FR-08 | The website shall provide navigation between all main sections. |
+| FR-09 | The website shall provide a safe contact method through a GitHub profile or a professional email address. |
+| FR-10 | The website shall display a privacy statement. |
 
 At least 6 non-functional requirements. **Quality:** responsiveness, usability, accessibility,
 privacy, security, performance, maintainability: all seven covered between them.
 
 | ID | Quality | Non-functional requirement (measurable) |
 | --- | --- | --- |
-| NFR-01 | | |
-| NFR-02 | | |
-| NFR-03 | | |
-| NFR-04 | | |
-| NFR-05 | | |
-| NFR-06 | | |
+| NFR-01 | Responsiveness | The website shall support screen widths from 320px to 1920px without horizontal scrolling. |
+| NFR-02 | Usability | Every main section shall be accessible through the navigation menu in one click. |
+| NFR-03 | Accessibility | All interactive elements shall be accessible using a keyboard, and all informative images shall have alternative text. |
+| NFR-04 | Privacy | The website shall contain no student ID, home address, private phone number, grades or personal documents. |
+| NFR-05 | Security | The deployed website shall use HTTPS and contain no passwords, API keys or authentication tokens in its source code. |
+| NFR-06 | Performance | The website shall achieve a Lighthouse Performance score of at least 80 on desktop and mobile. |
+| NFR-07 | Maintainability | HTML structure, CSS styles, JavaScript logic and translation content shall be organized separately. |
 
 ### 2.3 User stories and acceptance criteria
 
@@ -68,23 +71,25 @@ At least 6 stories:
 
 | ID | As a … I want … so that … |
 | --- | --- |
-| US-01 | |
-| US-02 | |
-| US-03 | |
-| US-04 | |
-| US-05 | |
-| US-06 | |
+| US-01 | As a visitor, I want to read personal and educational information so that I can understand the website owner's background. |
+| US-02 | As a potential employer, I want to explore technical skills and projects so that I can evaluate professional competencies. |
+| US-03 | As a visitor, I want to learn about achievements, hobbies and career goals so that I can better understand the website owner. |
+| US-04 | As a multilingual visitor, I want to switch between Kazakh, Russian and English so that I can read content in my preferred language. |
+| US-05 | As a mobile user, I want to navigate the website comfortably so that I can access information from my smartphone. |
+| US-06 | As a potential employer, I want to find a safe contact method so that I can communicate with the website owner. |
+| US-07 | As a privacy-conscious visitor, I want to read the privacy statement so that I can understand how personal information is handled. |
 
 At least one criterion per story, in Given / When / Then:
 
 | ID | Story | Given | When | Then |
 | --- | --- | --- | --- | --- |
-| AC-01 | US-01 | | | |
-| AC-02 | US-02 | | | |
-| AC-03 | US-03 | | | |
-| AC-04 | US-04 | | | |
-| AC-05 | US-05 | | | |
-| AC-06 | US-06 | | | |
+| AC-01 | US-01 | The visitor opens the website | The visitor navigates to the education section | Personal background, education and completed courses are displayed |
+| AC-02 | US-02 | The website is loaded | The visitor opens the skills and projects sections | Technical skills and project descriptions are displayed |
+| AC-03 | US-03 | The website is loaded | The visitor navigates to the personal information sections | Achievements, hobbies and career goals are displayed |
+| AC-04 | US-04 | The visitor is viewing any section | The visitor selects Kazakh, Russian or English | All essential content and interface labels change to the selected language without losing the current section |
+| AC-05 | US-05 | The website is opened at a viewport width of 375px | The visitor navigates through the website | All sections remain accessible without horizontal scrolling |
+| AC-06 | US-06 | The visitor opens the contact section | The visitor selects the GitHub contact link | The correct GitHub profile opens |
+| AC-07 | US-07 | The visitor opens the website | The visitor selects the privacy section | The privacy statement is displayed without exposing confidential information |
 
 ### 2.4 Backlog
 
@@ -92,9 +97,21 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
+| Define requirements and project scope | FR-01–FR-10, NFR-01–NFR-07 | must | 1 | In progress |
+| Prepare content and privacy inventory | FR-01–FR-06, FR-09, FR-10, NFR-04 | must | 1 | Planned |
+| Create sitemap, wireframes and UML diagrams | NFR-01, NFR-02, NFR-07 | must | 1 | Planned |
+| Implement Bento Grid layout | US-05, NFR-01 | must | 2 | Planned |
+| Implement personal and educational content | US-01, US-03 | must | 2 | Planned |
+| Implement skills and project sections | US-02 | must | 2 | Planned |
+| Implement navigation | FR-08, NFR-02 | must | 2 | Planned |
+| Implement three-language support | US-04, FR-07 | must | 2 | Planned |
+| Implement contact and privacy sections | US-06, US-07 | must | 2 | Planned |
+| Add interface animations | NFR-01, NFR-06 | could | 2 | Planned |
+| Test functional and non-functional requirements | AC-01–AC-07, NFR-01–NFR-07 | must | 3 | Planned |
+| Perform agentic code review | NFR-03–NFR-07 | must | 3 | Planned |
+| Fix identified defects | FR-01–FR-10, NFR-01–NFR-07 | must | 3 | Planned |
+| Deploy website on InfinityFree with HTTPS | NFR-05 | must | 3 | Planned |
+| Complete documentation and release evidence | All requirements | must | 3 | Planned |
 
 ### 2.5 Checkpoints
 
@@ -120,11 +137,17 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
-| | | | | | |
+| Personal introduction | planned | planned | planned | Personal information, website owner | Own content |
+| Educational background | planned | planned | planned | Personal educational experience | Own content |
+| Completed academic courses | planned | planned | planned | Personal academic experience | Own content |
+| Technical skills | planned | planned | planned | Personal knowledge and experience | Own content |
+| Project descriptions | planned | planned | planned | Personal and academic projects | Own descriptions |
+| Achievements | planned | planned | planned | Personal achievements | Own content |
+| Hobbies and interests | planned | planned | planned | Personal experience | Own content |
+| Career goals | planned | planned | planned | Personal career plans | Own content |
+| Navigation and interface labels | planned | planned | planned | AI-assisted interface content | Reviewed by website owner |
+| Contact information | planned | planned | planned | Personal GitHub profile | Own public profile |
+| Privacy statement | planned | planned | planned | Website owner | Own content |
 
 ### 3.2 Personal details
 
@@ -132,25 +155,37 @@ language version exists (`n/a` for an image without text).
 
 | Detail | Decision | Why |
 | --- | --- | --- |
-| | | |
-| | | |
-| | | |
-| | | |
-| | | |
+| Full name | public | Identifies the portfolio owner |
+| University and major | public | Relevant to academic and professional background |
+| Previous school | public | Relevant to educational background |
+| Technical skills | public | Demonstrates professional competencies |
+| Academic projects | public | Demonstrates practical experience |
+| Achievements | public | Presents personal accomplishments |
+| Hobbies and interests | public | Provides additional personal context |
+| Career goals | public | Demonstrates professional interests |
+| GitHub profile | public | Provides a professional contact method |
+| Student ID | omitted | Confidential personal identifier |
+| Home address | omitted | Protects personal privacy |
+| Phone number | omitted | Prevents unnecessary personal exposure |
+| Academic grades | omitted | Confidential academic information |
+| Personal documents | omitted | Prevents unauthorized access and misuse |
+| Account credentials | omitted | Protects account security |
 
 ### 3.3 Privacy and ethical risks
 
 | Risk | What could go wrong on my site | What I did about it |
 | --- | --- | --- |
-| Oversharing | | |
-| Copyright | | |
-| False claims | | |
-| Bias in generated text | | |
-| Account security | | |
+| Oversharing | Sensitive personal information could become publicly accessible. | Exclude confidential information and review all content before publication. |
+| Copyright | Images, fonts or other resources could be used without permission. | Use original or appropriately licensed resources and document their licences. |
+| False claims | AI-generated content could include incorrect achievements or skills. | Manually verify all personal and professional information. |
+| Bias in generated text | Generated descriptions could contain stereotypes or misleading statements. | Review generated content for accuracy, neutrality and fairness. |
+| Account security | Hosting or GitHub credentials could be exposed in the source code. | Keep credentials outside the repository and use HTTPS for deployment. |
 
 ### 3.4 Contact method
 
 <!-- The method, and why it exposes no unnecessary personal data. Write below this line -->
+The website will provide a link to my public GitHub profile as a professional contact method. This approach allows visitors to explore my projects and professional activities without exposing my personal phone number, home address or private email address.
+GitHub: https://github.com/impflaus
 
 ---
 
