@@ -1,0 +1,32 @@
+
+@startuml
+left to right direction
+
+actor "Visitor" as User
+
+rectangle "Personal Portfolio Website" {
+
+    usecase "View Personal Information" as UC1
+    usecase "Explore Education and Courses" as UC2
+    usecase "View Technical Skills" as UC3
+    usecase "Explore Projects" as UC4
+    usecase "View Achievements and Hobbies" as UC5
+    usecase "View Career Goals" as UC6
+    usecase "Switch Language" as UC7
+    usecase "Navigate Sections" as UC8
+    usecase "Open GitHub Profile" as UC9
+    usecase "Read Privacy Statement" as UC10
+}
+
+User -- UC1
+User -- UC2
+User -- UC3
+User -- UC4
+User -- UC5
+User -- UC6
+User -- UC7
+User -- UC8
+User -- UC9
+User -- UC10
+
+@enduml
