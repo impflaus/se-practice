@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dauren Kaztay — KBTU Student Portfolio</title>
+  <meta name="description" content="Personal portfolio of Dauren Kaztay, third-year Information Systems student at KBTU. Education, technical skills, projects, achievements, interests, and career goals.">
+  <meta name="theme-color" content="#101114">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="ui.skipToContent">Skip to main content</a>
+  <div id="lang-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#hero">
+        <img class="brand-mark" src="./assets/favicon.svg" alt="Dauren Kaztay monogram icon" data-i18n-alt="ui.brandMarkAlt" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="hero.name">Dauren Kaztay</span>
+          <span class="brand-role" data-i18n="nav.brandRole">KBTU · Information Systems</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="primary-nav" data-i18n-aria="nav.primaryLabel" aria-label="Primary navigation">
+          <a class="nav-link" href="#hero" data-i18n="nav.home">Home</a>
+          <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+          <a class="nav-link" href="#education" data-i18n="nav.education">Education</a>
+          <a class="nav-link" href="#skills" data-i18n="nav.skills">Skills</a>
+          <a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a>
+          <a class="nav-link" href="#achievements" data-i18n="nav.achievements">Achievements</a>
+          <a class="nav-link" href="#hobbies" data-i18n="nav.hobbies">Hobbies</a>
+          <a class="nav-link" href="#gallery" data-i18n="nav.gallery">Gallery</a>
+          <a class="nav-link" href="#goals" data-i18n="nav.goals">Goals</a>
+          <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+          <a class="nav-link" href="#privacy" data-i18n="nav.privacy">Privacy</a>
+        </nav>
+
+        <div class="lang-switcher" role="group" data-i18n-aria="nav.langLabel" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false">KK</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" data-i18n-aria="nav.mobileLabel" aria-label="Mobile navigation" hidden>
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#hero" data-i18n="nav.home">Home</a></li>
+          <li><a class="mobile-nav-link" href="#about" data-i18n="nav.about">About</a></li>
+          <li><a class="mobile-nav-link" href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a class="mobile-nav-link" href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a class="mobile-nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="mobile-nav-link" href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+          <li><a class="mobile-nav-link" href="#hobbies" data-i18n="nav.hobbies">Hobbies</a></li>
+          <li><a class="mobile-nav-link" href="#gallery" data-i18n="nav.gallery">Gallery</a></li>
+          <li><a class="mobile-nav-link" href="#goals" data-i18n="nav.goals">Goals</a></li>
+          <li><a class="mobile-nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+          <li><a class="mobile-nav-link" href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <div class="container">
+      <div id="runtime-notice" class="runtime-notice" role="status" aria-live="polite" hidden>
+        <span id="runtime-notice-text"></span>
+        <button type="button" id="runtime-notice-close" class="runtime-notice-close" data-i18n="ui.dismissNotice">Dismiss</button>
+      </div>
+
+      <div class="bento-grid">
+
+        <!-- 1. Home / Hero -->
+        <section id="hero" class="bento-card hero-card span-hero-main" aria-labelledby="hero-title">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Kazakh-British Technical University (KBTU)</span>
+          </div>
+
+          <div>
+            <h1 id="hero-title" class="hero-title" data-i18n="hero.name">Dauren Kaztay</h1>
+          </div>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Third-year Information Systems student at KBTU interested in backend development, full-stack development, and game development.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span data-i18n="hero.ctaProjects">View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+              <span data-i18n="hero.ctaGithub">GitHub (@impflaus)</span>
+            </a>
+          </div>
+        </section>
+
+        <aside class="bento-card hero-side-card span-hero-side" data-i18n-aria="hero.overviewLabel" aria-label="Profile overview">
+          <div class="portrait-header">
+            <span class="meta-label" data-i18n="hero.portraitLabel">Portrait</span>
+            <span class="status-pill" data-i18n="hero.statusBadge">3rd Year · IS</span>
+          </div>
+
+          <div class="media-frame portrait-frame" data-media-frame>
+            <img class="media-img portrait-img" src="./assets/images/portrait.jpg" alt="Portrait photograph of Dauren Kaztay" data-i18n-alt="hero.portraitAlt" width="1080" height="1349">
+            <div class="media-fallback" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span data-i18n="hero.portraitFallback">Personal portrait unavailable</span>
+            </div>
+          </div>
+
+          <dl class="meta-list">
+            <div class="meta-item">
+              <dt class="meta-label" data-i18n="hero.metaUniversityLabel">University</dt>
+              <dd class="meta-value" data-i18n="hero.metaUniversityValue">KBTU</dd>
+            </div>
+            <div class="meta-item">
+              <dt class="meta-label" data-i18n="hero.metaMajorLabel">Major &amp; Year</dt>
+              <dd class="meta-value" data-i18n="hero.metaMajorValue">Information Systems · Third-year student</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <!-- 2. About Me -->
+        <section id="about" class="bento-card span-about" aria-labelledby="about-title">
+          <div class="card-header">
+            <h2 id="about-title" class="card-title" data-i18n="about.title">About Me</h2>
+          </div>
+          <p class="about-body" data-i18n="about.body">
+            I am a third-year Information Systems student at KBTU. I am interested in software development, particularly backend technologies and game development. Outside university, I enjoy football and video games.
+          </p>
+          <div class="about-focus-box">
+            <p class="edu-label" data-i18n="about.focusLabel">Academic &amp; Engineering Focus</p>
+            <p class="about-focus-text" data-i18n="about.focusText">
+              Software Engineering coursework, backend architecture, full-stack applications, and game development.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Education -->
+        <section id="education" class="bento-card span-education" aria-labelledby="education-title">
+          <div class="card-header">
+            <h2 id="education-title" class="card-title" data-i18n="education.title">Education</h2>
+          </div>
+          <div class="edu-grid">
+            <div class="edu-item edu-item-featured">
+              <p class="edu-label" data-i18n="education.universityLabel">University</p>
+              <p class="edu-value" data-i18n="education.universityValue">Kazakh-British Technical University (KBTU)</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-label" data-i18n="education.majorLabel">Major &amp; Year</p>
+              <p class="edu-value" data-i18n="education.majorValue">Information Systems · Third-year student</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-label" data-i18n="education.schoolLabel">Previous School</p>
+              <p class="edu-value" data-i18n="education.schoolValue">Khodzhikov Lyceum No. 39</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-label" data-i18n="education.coursesLabel">Completed Coursework</p>
+              <p class="edu-value" data-i18n="education.coursesValue">Software Engineering</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Technical Skills -->
+        <section id="skills" class="bento-card span-skills" aria-labelledby="skills-title">
+          <div class="card-header">
+            <div>
+              <h2 id="skills-title" class="card-title" data-i18n="skills.title">Technical Skills</h2>
+              <p class="card-subtitle" data-i18n="skills.subtitle">Programming languages, development focus areas, and completed academic coursework.</p>
+            </div>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-group">
+              <h3 class="skill-group-title" data-i18n="skills.catLanguages">Programming Languages</h3>
+              <ul class="tag-list">
+                <li class="skill-tag skill-tag-accent" data-i18n="skills.langPython">Python</li>
+                <li class="skill-tag skill-tag-accent" data-i18n="skills.langJava">Java</li>
+                <li class="skill-tag skill-tag-accent" data-i18n="skills.langCpp">C++</li>
+              </ul>
+            </article>
+
+            <article class="skill-group">
+              <h3 class="skill-group-title" data-i18n="skills.catFocus">Career &amp; Engineering Focus</h3>
+              <ul class="tag-list">
+                <li class="skill-tag" data-i18n="skills.focusBackend">Backend Development</li>
+                <li class="skill-tag" data-i18n="skills.focusFullstack">Full-Stack Development</li>
+                <li class="skill-tag" data-i18n="skills.focusGamedev">Game Development</li>
+              </ul>
+            </article>
+
+            <article class="skill-group">
+              <h3 class="skill-group-title" data-i18n="skills.catCoursework">Academic Coursework</h3>
+              <ul class="tag-list">
+                <li class="skill-tag" data-i18n="skills.courseSe">Software Engineering</li>
+              </ul>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. Selected Projects -->
+        <section id="projects" class="bento-card span-projects" aria-labelledby="projects-title">
+          <div class="card-header">
+            <div class="projects-section-header">
+              <h2 id="projects-title" class="card-title" data-i18n="projects.title">Selected Projects</h2>
+              <p class="card-subtitle" data-i18n="projects.subtitle">Personal and student projects focused on communication platforms and automated notifications.</p>
+            </div>
+          </div>
+
+          <div class="projects-bento">
+            <article class="project-card project-span-7">
+              <div>
+                <h3 class="project-title" data-i18n="projects.card1Title">Scrawl</h3>
+                <p class="project-desc" data-i18n="projects.card1Desc">
+                  A social networking and messaging platform inspired by Threads, designed for communication and interaction between KBTU students.
+                </p>
+              </div>
+              <span class="project-tag" data-i18n="projects.card1Tag">Web Application · Social Platform</span>
+            </article>
+
+            <article class="project-card project-span-5">
+              <div>
+                <h3 class="project-title" data-i18n="projects.card2Title">Telegram Notification Bot</h3>
+                <p class="project-desc" data-i18n="projects.card2Desc">
+                  A Telegram bot designed to automatically deliver important notifications from email and other platforms, helping users stay informed without constantly checking multiple services.
+                </p>
+              </div>
+              <span class="project-tag" data-i18n="projects.card2Tag">Automation · Telegram Bot</span>
+            </article>
+
+            <article class="project-card project-github-card project-span-wide">
+              <div>
+                <h3 class="project-title" data-i18n="projects.githubCardTitle">Explore Code on GitHub</h3>
+                <p class="project-desc" data-i18n="projects.githubCardDesc">Public repositories and coursework are available on my GitHub profile.</p>
+              </div>
+              <div>
+                <a class="btn btn-primary" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.githubCardAction">Visit github.com/impflaus</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 6. Achievements -->
+        <section id="achievements" class="bento-card span-achievements" aria-labelledby="achievements-title">
+          <div class="card-header">
+            <h2 id="achievements-title" class="card-title" data-i18n="achievements.title">Achievements</h2>
+          </div>
+          <div class="achievements-list">
+            <article class="achievement-item">
+              <h3 class="achievement-title" data-i18n="achievements.item1Title">Web application development</h3>
+              <p class="achievement-desc" data-i18n="achievements.item1Desc">Experience developing Scrawl, a social networking and messaging platform.</p>
+            </article>
+            <article class="achievement-item">
+              <h3 class="achievement-title" data-i18n="achievements.item2Title">Notification automation</h3>
+              <p class="achievement-desc" data-i18n="achievements.item2Desc">Development of a Telegram bot for delivering important notifications.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. Hobbies and Interests -->
+        <section id="hobbies" class="bento-card span-hobbies" aria-labelledby="hobbies-title">
+          <div class="card-header">
+            <h2 id="hobbies-title" class="card-title" data-i18n="hobbies.title">Hobbies &amp; Interests</h2>
+          </div>
+          <div class="info-panel">
+            <p class="info-panel-text" data-i18n="hobbies.summary">
+              Outside university studies, I enjoy football, video games, and game development.
+            </p>
+          </div>
+          <ul class="tag-list">
+            <li class="skill-tag" data-i18n="hobbies.itemFootball">Football</li>
+            <li class="skill-tag" data-i18n="hobbies.itemGames">Video Games</li>
+            <li class="skill-tag skill-tag-accent" data-i18n="hobbies.itemGamedev">Game Development</li>
+          </ul>
+        </section>
+
+        <!-- 8. Beyond the Code -->
+        <section id="gallery" class="bento-card span-gallery" aria-labelledby="gallery-title">
+          <div class="card-header">
+            <div class="gallery-header">
+              <h2 id="gallery-title" class="card-title" data-i18n="gallery.title">Beyond the Code</h2>
+              <p class="card-subtitle" data-i18n="gallery.subtitle">Personal moments outside university coursework and software development.</p>
+            </div>
+          </div>
+
+          <div class="gallery-bento" role="region" data-i18n-aria="gallery.regionLabel" aria-label="Personal photo gallery">
+            <figure class="media-frame gallery-item gallery-item-featured" data-media-frame>
+              <img class="media-img gallery-img gallery-img-1" src="./assets/images/photo-01.jpg" alt="Personal photograph 1 of Dauren Kaztay" data-i18n-alt="gallery.photo1Alt" loading="lazy" width="1200" height="1600">
+              <div class="media-fallback" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span data-i18n="gallery.photoFallback">Personal photograph unavailable</span>
+              </div>
+            </figure>
+
+            <figure class="media-frame gallery-item" data-media-frame>
+              <img class="media-img gallery-img gallery-img-2" src="./assets/images/photo-02.jpg" alt="Personal photograph 2 of Dauren Kaztay" data-i18n-alt="gallery.photo2Alt" loading="lazy" width="1200" height="1600">
+              <div class="media-fallback" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span data-i18n="gallery.photoFallback">Personal photograph unavailable</span>
+              </div>
+            </figure>
+
+            <figure class="media-frame gallery-item" data-media-frame>
+              <img class="media-img gallery-img gallery-img-3" src="./assets/images/photo-03.jpg" alt="Personal photograph 3 of Dauren Kaztay" data-i18n-alt="gallery.photo3Alt" loading="lazy" width="1080" height="1349">
+              <div class="media-fallback" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span data-i18n="gallery.photoFallback">Personal photograph unavailable</span>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <!-- 9. Future Career Goals -->
+        <section id="goals" class="bento-card span-goals" aria-labelledby="goals-title">
+          <div class="card-header">
+            <h2 id="goals-title" class="card-title" data-i18n="goals.title">Future Career Goals</h2>
+          </div>
+          <div class="info-panel">
+            <p class="info-panel-text" data-i18n="goals.summary">
+              I aim to grow as a software engineer across backend development, full-stack development, and game development.
+            </p>
+          </div>
+          <ul class="tag-list">
+            <li class="skill-tag skill-tag-accent" data-i18n="goals.goalBackend">Backend Development</li>
+            <li class="skill-tag" data-i18n="goals.goalFullstack">Full-Stack Development</li>
+            <li class="skill-tag" data-i18n="goals.goalGamedev">Game Development</li>
+          </ul>
+          <img class="trajectory-img" src="./assets/trajectory.svg" alt="Minimalist upward progression chart representing future career growth" data-i18n-alt="goals.trajectoryAlt" width="320" height="120">
+        </section>
+
+        <!-- 9. Contact -->
+        <section id="contact" class="bento-card span-contact" aria-labelledby="contact-title">
+          <div class="card-header">
+            <h2 id="contact-title" class="card-title" data-i18n="contact.title">Contact</h2>
+          </div>
+          <p class="card-subtitle" data-i18n="contact.subtitle">
+            No contact forms or visitor tracking scripts are used on this site. You can reach me via my public GitHub profile:
+          </p>
+          <div class="contact-box">
+            <p class="meta-label" data-i18n="contact.githubLabel">GitHub Profile</p>
+            <div class="contact-row">
+              <span class="contact-handle" data-i18n="contact.githubHandle">@impflaus</span>
+              <a class="btn btn-primary" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.githubButton">Open GitHub</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 10. Privacy Statement -->
+        <section id="privacy" class="bento-card privacy-card span-privacy" aria-labelledby="privacy-title">
+          <div class="card-header">
+            <h2 id="privacy-title" class="card-title" data-i18n="privacy.title">Privacy Statement</h2>
+          </div>
+          <p class="privacy-body" data-i18n="privacy.body">
+            This portfolio is a static website with no backend, database, authentication, analytics, or application-level visitor data collection. Only your selected language preference (en, ru, or kk) is saved locally in your browser via localStorage when available, with graceful fallback when storage is disabled. External links to GitHub lead to a third-party website governed by GitHub privacy policies. No student IDs, grades, home addresses, or phone numbers are published.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- 11. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copyright">© 2026 Dauren Kaztay. KBTU Student Portfolio.</p>
+      <div class="footer-meta">
+        <span data-i18n="footer.hostingNote">Static HTML5 / CSS3 / JS · No tracking</span>
+        <a class="footer-link" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">github.com/impflaus</a>
+        <a class="footer-link" href="#top" data-i18n="ui.backToTop">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./translations.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
