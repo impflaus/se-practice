@@ -108,10 +108,10 @@ At least one criterion per story, in Given / When / Then:
 | Implement contact and privacy sections | US-06, US-07 | must | 2 | Done |
 | Add interface animations | NFR-01, NFR-06 | could | 2 | Done |
 | Add personal portrait and photo gallery | US-03, NFR-04 | should | 2 | Done |
-| Test functional and non-functional requirements | AC-01–AC-07, NFR-01–NFR-07 | must | 3 | In progress |
-| Perform agentic code review | NFR-03–NFR-07 | must | 3 | Planned |
-| Fix identified defects | FR-01–FR-10, NFR-01–NFR-07 | must | 3 | In progress |
-| Deploy website on InfinityFree with HTTPS | NFR-05 | must | 3 | Planned |
+| Test functional and non-functional requirements | AC-01–AC-07, NFR-01–NFR-07 | must | 3 | Done, independent user test pending |
+| Perform agentic code review | NFR-03–NFR-07 | must | 3 | Done |
+| Fix identified defects | FR-01–FR-10, NFR-01–NFR-07 | must | 3 | Done |
+| Deploy website on InfinityFree with HTTPS | NFR-05 | must | 3 | Done |
 | Complete documentation and release evidence | All requirements | must | 3 | In progress |
 
 ### 2.5 Checkpoints
@@ -125,7 +125,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP2 Design | 2026-12-11 | 2160ee1 | None | Created sitemap, desktop and mobile wireframes, UML use-case and component diagrams, architecture documentation and design decisions. |
 | CP3 Prototype | 2026-12-11 | f30d29b | None | Generated the initial website using Google Stitch, preserved the original output, refactored the source code, added personal content, multilingual support, responsive layouts and a personal photo gallery. |
 | CP4 Quality | 2026-12-11 | 519f938 | None | Completed functional testing, acceptance criteria traceability, multilingual verification, Lighthouse audits, security assessment, agentic code review and regression testing. |
-| CP5 Launch | 2026-12-11 | | | |
+| CP5 Launch | 2026-12-11 | 3e19dbb | None | Deployed the portfolio to InfinityFree over HTTPS, verified all three languages, navigation, external links, asset loading and mobile responsiveness. Added desktop and mobile launch screenshots. |
 
 ---
 
@@ -526,7 +526,7 @@ With at least one other person. Their role, not their name.
 
 | Tester (role) | What they tried | What they found | What I corrected |
 | --- | --- | --- | --- |
-| | | | |
+| Developer (self-testing) | Tested navigation, language switching, mobile layout and GitHub links. | All tested functions worked correctly. A missing logo fallback and excessive navigation spacing were identified during additional testing. | Improved image error handling and adjusted section scroll margins. |
 
 ### 7.5 Security and dependability
 
@@ -585,11 +585,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 | | |
 | --- | --- |
 | Public URL (https://…) | https://dauren-portfolio.xo.je |
-| Final commit | Pending final release commit |
+| Final commit | 3e19dbb |
 | Release tag | tsis-01-release (pending creation) |
 | Launch date | 2026-12-11 |
-| Hosting limitations | Free shared hosting with limited server control and resources. The website uses static files and does not require a backend or database. |
-| Known limitations | JavaScript is required for language switching and mobile navigation. The website does not provide a direct contact form. Lighthouse mobile performance was 86 and accessibility was 96 during local testing. |
+| Hosting limitations | Free shared hosting with limited server control and resources. The static website does not require a backend or database. |
+| Known limitations | JavaScript is required for language switching and mobile navigation. No direct contact form is provided. Independent user testing was not completed due to time constraints. |
 
 ### 9.2 Checks on the deployed site
 
