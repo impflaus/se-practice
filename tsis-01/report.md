@@ -439,7 +439,7 @@ first four each at least once. Use the columns of your three languages.
 | How I reviewed the translations (and which tools assisted) | AI-assisted translations were reviewed manually by switching between English, Russian and Kazakh in Chrome and inspecting the website content. |
 | How the switch keeps the visitor on the same page | JavaScript dynamically updates translated content without navigating to another page. The current section is preserved. |
 | `lang` attribute per language | Verified using Chrome DevTools Console: English = en, Russian = ru, Kazakh = kk. Page title and meta description also change according to the selected language. |
-| UTF-8 and Kazakh letters checked on the deployed site | Kazakh characters were displayed correctly during local testing. Public deployment verification is pending. |
+| UTF-8 and Kazakh letters checked on the deployed site | Kazakh characters and multilingual content were displayed correctly on both the local and publicly deployed website. Verified through manual testing in Chrome. |
 
 ---
 
@@ -493,6 +493,11 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 | T-24 | error handling | Replace the brand image URL with a nonexistent file | Broken logo is hidden and website remains usable | HTTP 404 recorded, logo hidden and website content preserved | PASS | Chrome DevTools, localhost |
 | T-25 | accessibility | Inspect gallery image alt attributes after updating translations | Images have descriptive alternative text | Three updated English alternative descriptions observed | PASS | Chrome DevTools, localhost |
 | T-26 | error handling | Open the website with an unsupported language parameter | Website uses a supported language and displays a validation message | English content and the unsupported language notice displayed correctly | PASS | Chrome, localhost |
+| T-27 | deployed-site | Open the public website using HTTPS | Website loads without certificate warnings | Public website opened successfully without HTTPS warnings | PASS | InfinityFree, Chrome |
+| T-28 | deployed-site | Switch between English, Russian and Kazakh | All three languages work on the public website | All three languages displayed correctly | PASS | InfinityFree, Chrome |
+| T-29 | deployed-site | Test navigation links and GitHub button | All navigation paths and GitHub links work | Navigation and GitHub links worked correctly | PASS | InfinityFree, Chrome |
+| T-30 | deployed-site | Inspect photographs and graphical assets | All website assets load correctly | All photographs and graphical elements displayed | PASS | InfinityFree, Chrome |
+| T-31 | deployed-site | Open the public website at 375px | Website remains usable on mobile | Mobile layout worked correctly | PASS | InfinityFree, Chrome DevTools, 375px |
 
 ### 7.3 Automated checks
 
@@ -533,6 +538,7 @@ With at least one other person. Their role, not their name.
 | Authentication (`none`, or the threat model) | none | The website is a public static portfolio without private accounts, authentication, backend or database. Authentication is not required. |
 | Graceful failure | PASS for tested scenarios | Storage exception handling and media fallbacks are implemented. T-22 identified a missing logo fallback. The defect was corrected and T-24 confirmed that the website remains usable when the logo fails to load. |
 | Backup of source files | PASS | Source files are version-controlled using Git. Commit 032efa8 was synchronized with origin/tsis-01 on GitHub. The original AI-generated version is preserved in commit 33013dc. |
+| HTTPS | PASS | The public website https://dauren-portfolio.xo.je was opened successfully in Chrome without certificate warnings. Verified by T-27. |
 
 ---
 
@@ -578,12 +584,12 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | | |
 | --- | --- |
-| Public URL (https://…) | |
-| Final commit | |
-| Release tag | |
-| Launch date | |
-| Hosting limitations | |
-| Known limitations | |
+| Public URL (https://…) | https://dauren-portfolio.xo.je |
+| Final commit | Pending final release commit |
+| Release tag | tsis-01-release (pending creation) |
+| Launch date | 2026-12-11 |
+| Hosting limitations | Free shared hosting with limited server control and resources. The website uses static files and does not require a backend or database. |
+| Known limitations | JavaScript is required for language switching and mobile navigation. The website does not provide a direct contact form. Lighthouse mobile performance was 86 and accessibility was 96 during local testing. |
 
 ### 9.2 Checks on the deployed site
 
@@ -591,11 +597,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | Check | Result | Note |
 | --- | --- | --- |
-| Every language | | |
-| Every navigation path | | |
-| Every asset (images, fonts, styles) | | |
-| Every form | | |
-| Mobile layout | | |
+| Every language | PASS | English, Russian and Kazakh were tested successfully on the public website. |
+| Every navigation path | PASS | All section navigation links worked correctly. |
+| Every asset (images, fonts, styles) | PASS | Photographs, graphical elements and website styling were displayed correctly. |
+| Every form | PASS | No forms are implemented by design. Confirmed that the deployed website contains zero form elements. |
+| Mobile layout | PASS | Responsive layout was successfully tested at 375px using Chrome DevTools. |
 
 ### 9.3 Checks I am keeping as FAIL or ERROR
 
