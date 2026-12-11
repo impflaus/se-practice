@@ -1288,3 +1288,17 @@ button {
     transform: none;
   }
 }
+/* CP4: Prevent sticky header from covering section headings */
+.bento-card {
+  scroll-margin-top: 110px;
+}
+
+@media (min-width: 1024px) {
+  .bento-card {
+    scroll-margin-top: 100px;
+  }
+}
+
+.brand-mark[hidden] {
+  display: none;
+}

@@ -16,7 +16,7 @@
       },
       validation: {
         unsupportedLanguage:
-          'The requested language code is not supported. Showing the portfolio in the fallback language.',
+          'The requested language code is not supported. Showing the portfolio in an available language.',
         storageUnavailable:
           'Browser storage is unavailable, so the selected language applies only to the current session.',
         languageChanged: 'Language switched to English.'
@@ -125,9 +125,9 @@
         title: 'Beyond the Code',
         subtitle: 'Personal moments outside university coursework and software development.',
         regionLabel: 'Personal photo gallery',
-        photo1Alt: 'Personal photograph 1 of Dauren Kaztay',
-        photo2Alt: 'Personal photograph 2 of Dauren Kaztay',
-        photo3Alt: 'Personal photograph 3 of Dauren Kaztay',
+        photo1Alt: 'Dauren with family members at a celebration',
+        photo2Alt: 'Dauren with a companion outdoors at night',
+        photo3Alt: 'Dauren outdoors against a sunset sky',
         photoFallback: 'Personal photograph unavailable'
       },
       goals: {
@@ -172,8 +172,7 @@
       },
       validation: {
         unsupportedLanguage:
-          'Запрошенный код языка не поддерживается. Портфолио отображается на языке по умолчанию.',
-        storageUnavailable:
+          'Запрошенный код языка не поддерживается. Портфолио отображается на одном из доступных языков.',        storageUnavailable:
           'Хранилище браузера недоступно, поэтому выбранный язык сохраняется только для текущей сессии.',
         languageChanged: 'Язык переключён на русский.'
       },
@@ -281,9 +280,9 @@
         title: 'Вне кода',
         subtitle: 'Личные моменты вне университетской учёбы и разработки программного обеспечения.',
         regionLabel: 'Персональная фотогалерея',
-        photo1Alt: 'Личная фотография 1 Даурена Казтая',
-        photo2Alt: 'Личная фотография 2 Даурена Казтая',
-        photo3Alt: 'Личная фотография 3 Даурена Казтая',
+        photo1Alt: 'Даурен с членами семьи на торжестве',
+        photo2Alt: 'Даурен со спутником на улице вечером',
+        photo3Alt: 'Даурен на фоне закатного неба',
         photoFallback: 'Личная фотография недоступна'
       },
       goals: {
@@ -328,7 +327,7 @@
       },
       validation: {
         unsupportedLanguage:
-          'Сұралған тіл коды қолдау таппайды. Портфолио әдепкі тілде көрсетіледі.',
+          'Сұралған тіл кодына қолдау көрсетілмейді. Портфолио қолжетімді тілдердің бірінде көрсетіледі.',
         storageUnavailable:
           'Браузер жады қолжетімсіз болғандықтан, таңдалған тіл тек осы сессияда сақталады.',
         languageChanged: 'Тіл қазақ тіліне ауыстырылды.'
@@ -437,9 +436,9 @@
         title: 'Кодтан тыс',
         subtitle: 'Университеттегі оқу мен бағдарламалаудан тыс жеке сәттер.',
         regionLabel: 'Жеке фотогалерея',
-        photo1Alt: 'Дәурен Қазтайдың 1-жеке фотосуреті',
-        photo2Alt: 'Дәурен Қазтайдың 2-жеке фотосуреті',
-        photo3Alt: 'Дәурен Қазтайдың 3-жеке фотосуреті',
+        photo1Alt: 'Дәурен отбасы мүшелерімен мерекеде',
+        photo2Alt: 'Дәурен серігімен кешкі серуенде',
+        photo3Alt: 'Дәурен күн батып бара жатқан аспан аясында',
         photoFallback: 'Жеке фотосурет қолжетімсіз'
       },
       goals: {

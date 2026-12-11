@@ -274,6 +274,19 @@
 
     syncMenuToggleLabel(currentLang);
     initMediaFallbacks();
+    var brandMark = document.querySelector('.brand-mark');
+
+if (brandMark) {
+  function hideBrokenLogo() {
+    brandMark.hidden = true;
+  }
+
+  brandMark.addEventListener('error', hideBrokenLogo);
+
+  if (brandMark.complete && brandMark.naturalWidth === 0) {
+    hideBrokenLogo();
+  }
+}
   }
 
   function initMediaFallbacks() {

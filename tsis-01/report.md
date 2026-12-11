@@ -451,12 +451,13 @@ Every acceptance criterion from §2.3. **Result:** `PASS` or `FAIL`.
 
 | Criterion | Requirement(s) | Test(s) | Result |
 | --- | --- | --- | --- |
-| AC-01 | | | |
-| AC-02 | | | |
-| AC-03 | | | |
-| AC-04 | | | |
-| AC-05 | | | |
-| AC-06 | | | |
+| AC-01 | FR-01, FR-02 | T-01, T-02 | PASS |
+| AC-02 | FR-03, FR-04 | T-03 | PASS |
+| AC-03 | FR-05, FR-06 | T-19 | PASS |
+| AC-04 | FR-07 | T-04, T-05, T-06, T-16 | PASS |
+| AC-05 | FR-08, NFR-01, NFR-02 | T-07, T-15 | PASS |
+| AC-06 | FR-09 | T-08, T-17 | PASS |
+| AC-07 | FR-10, NFR-04 | T-09, T-20, W3 | PASS |
 
 ### 7.2 Executed tests
 
@@ -466,18 +467,32 @@ accessibility, browser compatibility, error handling, deployed-site: all nine at
 
 | ID | Category | Steps | Expected | Observed | Result | Environment |
 | --- | --- | --- | --- | --- | --- | --- |
-| T-01 | | | | | | |
-| T-02 | | | | | | |
-| T-03 | | | | | | |
-| T-04 | | | | | | |
-| T-05 | | | | | | |
-| T-06 | | | | | | |
-| T-07 | | | | | | |
-| T-08 | | | | | | |
-| T-09 | | | | | | |
-| T-10 | | | | | | |
-| T-11 | | | | | | |
-| T-12 | | | | | | |
+| T-01 | navigation | Inspect internal anchor links using JavaScript | Every internal link has a valid destination | 26 links checked, 0 broken | PASS | Chrome DevTools, localhost |
+| T-02 | navigation | Open the About and Education sections | Personal and educational information is displayed | Personal background, university, previous school and coursework displayed | PASS | Chrome, localhost |
+| T-03 | navigation | Open Skills and Projects sections | Technical skills and project descriptions are displayed | Python, Java, C++, Scrawl and Telegram Notification Bot displayed | PASS | Chrome, localhost |
+| T-04 | language switching | Switch between EN, RU and KK | Visible interface and inspected content change language | All three languages displayed correctly in the inspected sections | PASS | Chrome, localhost |
+| T-05 | language switching | Inspect HTML lang in DevTools for each language | Correct en, ru and kk attributes | All three language codes verified | PASS | Chrome DevTools, localhost |
+| T-06 | language switching | Inspect page title and meta description after switching languages | Metadata changes according to the selected language | Localized titles and descriptions observed in all three languages | PASS | Chrome DevTools, localhost |
+| T-07 | responsive layout | Compare document width with viewport width | No horizontal overflow | No overflow at 1095px viewport | PASS | Chrome DevTools, 1095x844 |
+| T-08 | links | Inspect GitHub link destination | URL points to the correct GitHub profile | https://github.com/impflaus found | PASS | Chrome DevTools, localhost |
+| T-09 | forms | Count form elements in the document | No unnecessary personal data collection forms | 0 forms found | PASS | Chrome DevTools, localhost |
+| T-10 | accessibility | Inspect alt attributes of all images | Every image has an alt attribute | 0 missing alt attributes | PASS | Chrome DevTools, localhost |
+| T-11 | browser compatibility | Load and inspect the website in Chrome | Website renders and tested functions work | Website rendered and 11 console checks passed | PASS | Chrome, device emulation |
+| T-12 | browser compatibility | Inspect document character encoding | UTF-8 encoding is used | UTF-8 confirmed | PASS | Chrome DevTools, localhost |
+| T-13 | browser compatibility | Write, read and remove a temporary localStorage value | Browser storage is available | Test value returned correctly | PASS | Chrome DevTools, localhost |
+| T-14 | browser compatibility | Check loading of all website images | Every image loads successfully | 6 images checked, 0 broken | PASS | Chrome DevTools, localhost |
+| T-15 | responsive layout | Open the website at 375px and inspect mobile navigation and cards | All sections remain accessible without horizontal scrolling | Mobile layout and navigation worked correctly | PASS | Chrome DevTools, 375px |
+| T-16 | language switching | Select Kazakh and reload the page | Selected language remains unchanged | Kazakh language preference was preserved after reload | PASS | Chrome, localhost |
+| T-17 | links | Click the GitHub contact button | Correct GitHub profile opens | The impflaus GitHub profile opened successfully | PASS | Chrome, localhost |
+| T-18 | accessibility | Navigate through interactive elements using Tab | Interactive elements are keyboard accessible with visible focus | Keyboard navigation and visible focus worked correctly | PASS | Chrome, localhost |
+| T-19 | navigation | Open Achievements, Hobbies and Career Goals | Personal sections display their content | All three sections were accessible and displayed correctly | PASS | Chrome, localhost |
+| T-20 | navigation | Open the Privacy section and inspect its content | Privacy statement is displayed without confidential information | Privacy statement was accessible and reviewed successfully | PASS | Chrome, localhost |
+| T-21 | browser compatibility | Open the website in Safari and switch languages | Website renders correctly and language switching works | Layout and language switching worked correctly | PASS | Safari, macOS |
+| T-22 | error handling | Replace the header image URL with a nonexistent file using DevTools | Website remains usable and displays an appropriate image fallback | HTTP 404 was recorded. The website remained usable, but the header image displayed a broken image indicator | FAIL | Chrome DevTools, localhost |
+| T-23 | navigation | Navigate between Education, Projects and Privacy after updating scroll margins | Section headings remain visible | Navigation worked without header overlap during manual testing | PASS | Chrome, localhost |
+| T-24 | error handling | Replace the brand image URL with a nonexistent file | Broken logo is hidden and website remains usable | HTTP 404 recorded, logo hidden and website content preserved | PASS | Chrome DevTools, localhost |
+| T-25 | accessibility | Inspect gallery image alt attributes after updating translations | Images have descriptive alternative text | Three updated English alternative descriptions observed | PASS | Chrome DevTools, localhost |
+| T-26 | error handling | Open the website with an unsupported language parameter | Website uses a supported language and displays a validation message | English content and the unsupported language notice displayed correctly | PASS | Chrome, localhost |
 
 ### 7.3 Automated checks
 
@@ -486,6 +501,9 @@ The tool, what it checked, and its real output or score.
 | Tool | What it checked | Result |
 | --- | --- | --- |
 | TSIS automated checker (Python) | Repository structure, requirements, documentation, multilingual support, UML and submission evidence | 15 PASS, 11 FAIL, 0 ERROR |
+| JavaScript browser console tests | Internal links, images, alt attributes, GitHub URL, forms, metadata, encoding, overflow and localStorage | 11 PASS, 0 FAIL |
+| Google Chrome Lighthouse — Desktop | Performance, accessibility, best practices and SEO | Performance 99, Accessibility 96, Best Practices 100, SEO 100 |
+| Google Chrome Lighthouse — Mobile | Performance, accessibility, best practices and SEO | Performance 86, Accessibility 96, Best Practices 100, SEO 100 |
 
 ```text
 PASS W1 site/: an entry page and a README
@@ -509,12 +527,12 @@ With at least one other person. Their role, not their name.
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| HTTPS | | |
-| Input validation | | |
-| Secret handling | | |
-| Authentication (`none`, or the threat model) | | |
-| Graceful failure | | |
-| Backup of source files | | |
+| HTTPS | Pending deployment | Public HTTPS verification will be performed after uploading the website to InfinityFree. |
+| Input validation | PASS | app.js validates language codes against en, ru and kk. T-26 confirmed that an unsupported language produces a validation notice and a supported language fallback. |
+| Secret handling | Partial verification | Automated checker W2 passed. No environment files, key files or prohibited directories were detected. Additional source inspection is pending. |
+| Authentication (`none`, or the threat model) | none | The website is a public static portfolio without private accounts, authentication, backend or database. Authentication is not required. |
+| Graceful failure | PASS for tested scenarios | Storage exception handling and media fallbacks are implemented. T-22 identified a missing logo fallback. The defect was corrected and T-24 confirmed that the website remains usable when the logo fails to load. |
+| Backup of source files | PASS | Source files are version-controlled using Git. Commit 032efa8 was synchronized with origin/tsis-01 on GitHub. The original AI-generated version is preserved in commit 33013dc. |
 
 ---
 
@@ -526,10 +544,10 @@ What the assistant received, instead of a vague prompt.
 
 | Context | How I gave it |
 | --- | --- |
-| Requirements | |
-| Repository map | |
-| Constraints | |
-| Relevant files | |
+| Requirements | Provided the project requirements, functional and non-functional requirements, acceptance criteria and previous testing results. |
+| Repository map | Explained the repository structure, including site/, design/, evidence/, report.md and ai-evidence.md. |
+| Constraints | Static website, three languages, free hosting, responsive design, privacy protection and no unnecessary dependencies or backend. |
+| Relevant files | Provided index.html, styles.css, app.js and translations.js for direct source code inspection. |
 
 ### 8.2 The agentic review
 
@@ -537,7 +555,7 @@ The prompt you sent the reviewing agent, exactly. It reviews the code against yo
 security, accessibility and maintainability.
 
 ```text
-(paste here)
+Review the four uploaded source files against my TSIS functional and non-functional requirements. Inspect security, accessibility, language switching, responsive design, error handling and maintainability. Identify actual defects and provide at least five justified recommendations with file references and severity. Do not modify the source code or fabricate testing results.
 ```
 
 ### 8.3 Suggestions and decisions
@@ -546,11 +564,11 @@ At least 3 `accepted`, 1 `corrected` (accepted after you fixed it) and 1 `reject
 
 | # | Suggestion | Decision | Reason | Evidence |
 | --- | --- | --- | --- | --- |
-| 1 | | | | |
-| 2 | | | | |
-| 3 | | | | |
-| 4 | | | | |
-| 5 | | | | |
+| 1 | Prevent sticky header from covering section headings | accepted | Improves navigation usability and keeps section headings visible after anchor navigation. | Updated scroll-margin-top in styles.css; T-23 PASS. |
+| 2 | Add graceful failure handling for the brand logo | corrected | The original implementation handled gallery and portrait errors but did not handle a missing header logo. I added an error listener and CSS to hide the broken image. | app.js and styles.css updated; T-22 FAIL followed by T-24 PASS. |
+| 3 | Improve gallery image alternative text | accepted | Descriptive alternative text provides more meaningful information for users of assistive technologies. | Updated translations.js; T-25 PASS for English alt attributes. |
+| 4 | Correct unsupported language messages | accepted | The previous message did not accurately describe the language fallback logic when a saved language preference existed. | Updated translations.js; T-26 PASS. |
+| 5 | Provide mobile navigation without JavaScript | rejected | The current release intentionally depends on JavaScript for interactive features. Adding another navigation mechanism increases complexity and is outside the current scope. | Existing HTML, CSS and JavaScript architecture retained. JavaScript dependency documented as a limitation. |
 
 ---
 
