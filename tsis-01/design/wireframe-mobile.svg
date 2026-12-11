@@ -1,0 +1,78 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1600" viewBox="0 0 390 1600">
+
+  <style>
+    .card { fill: #eeeeee; stroke: #777; stroke-width: 1.5; }
+    .heading { font: bold 17px Arial; fill: #222; }
+    .label { font: 13px Arial; fill: #555; }
+  </style>
+
+  <rect width="390" height="1600" fill="#ffffff"/>
+
+  <!-- Header -->
+  <rect class="card" x="15" y="15" width="360" height="60" rx="8"/>
+  <text class="heading" x="30" y="50">PORTFOLIO</text>
+  <text class="label" x="220" y="50">KK RU EN | Menu</text>
+
+  <!-- Introduction -->
+  <rect class="card" x="15" y="90" width="360" height="155" rx="8"/>
+  <text class="heading" x="30" y="120">Introduction / Hero</text>
+  <text class="label" x="30" y="150">Name and professional introduction</text>
+  <rect x="30" y="180" width="140" height="40" rx="5" fill="#cccccc" stroke="#777"/>
+  <text class="label" x="55" y="205">View Projects</text>
+
+  <!-- About -->
+  <rect class="card" x="15" y="260" width="360" height="100" rx="8"/>
+  <text class="heading" x="30" y="295">About Me</text>
+  <text class="label" x="30" y="325">Personal background</text>
+
+  <!-- Education -->
+  <rect class="card" x="15" y="375" width="360" height="140" rx="8"/>
+  <text class="heading" x="30" y="410">Education &amp; Coursework</text>
+  <text class="label" x="30" y="440">University</text>
+  <text class="label" x="30" y="465">Previous school</text>
+  <text class="label" x="30" y="490">Completed courses</text>
+
+  <!-- Skills -->
+  <rect class="card" x="15" y="530" width="360" height="100" rx="8"/>
+  <text class="heading" x="30" y="565">Technical Skills</text>
+  <text class="label" x="30" y="595">Programming languages and technologies</text>
+
+  <!-- Projects -->
+  <rect class="card" x="15" y="645" width="360" height="250" rx="8"/>
+  <text class="heading" x="30" y="680">Selected Projects</text>
+  <rect x="30" y="700" width="330" height="80" rx="5" fill="#dddddd" stroke="#777"/>
+  <rect x="30" y="795" width="330" height="80" rx="5" fill="#dddddd" stroke="#777"/>
+  <text class="label" x="45" y="740">Project 1</text>
+  <text class="label" x="45" y="835">Project 2</text>
+
+  <!-- Achievements -->
+  <rect class="card" x="15" y="910" width="360" height="100" rx="8"/>
+  <text class="heading" x="30" y="945">Achievements</text>
+  <text class="label" x="30" y="975">Academic accomplishments</text>
+
+  <!-- Hobbies -->
+  <rect class="card" x="15" y="1025" width="360" height="100" rx="8"/>
+  <text class="heading" x="30" y="1060">Hobbies &amp; Interests</text>
+  <text class="label" x="30" y="1090">Personal activities</text>
+
+  <!-- Career Goals -->
+  <rect class="card" x="15" y="1140" width="360" height="100" rx="8"/>
+  <text class="heading" x="30" y="1175">Future Career Goals</text>
+  <text class="label" x="30" y="1205">Professional development plans</text>
+
+  <!-- Contact -->
+  <rect class="card" x="15" y="1255" width="360" height="100" rx="8"/>
+  <text class="heading" x="30" y="1290">Contact</text>
+  <text class="label" x="30" y="1320">Public GitHub profile</text>
+
+  <!-- Privacy -->
+  <rect class="card" x="15" y="1370" width="360" height="120" rx="8"/>
+  <text class="heading" x="30" y="1405">Privacy Statement</text>
+  <text class="label" x="30" y="1435">Personal information and privacy</text>
+
+  <!-- Footer -->
+  <rect class="card" x="15" y="1505" width="360" height="60" rx="8"/>
+  <text class="label" x="145" y="1540">Portfolio Footer</text>
+
+</svg>

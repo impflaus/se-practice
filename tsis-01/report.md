@@ -194,13 +194,30 @@ GitHub: https://github.com/impflaus
 ### 4.1 Sitemap and wireframes
 
 ```text
-(paste here)
+Personal Portfolio (index.html)
+├── Home
+├── About Me
+├── Education
+│   ├── University
+│   ├── Previous School
+│   └── Coursework
+├── Technical Skills
+├── Projects
+├── Achievements
+├── Hobbies and Interests
+├── Future Career Goals
+├── Contact
+└── Privacy Statement
+
+Global functionality:
+├── Navigation Menu
+└── Language Switch (KK / RU / EN)
 ```
 
 | Wireframe | File in `design/` |
 | --- | --- |
-| Desktop | |
-| Mobile | |
+| Desktop | design/wireframe-desktop.svg |
+| Mobile | design/wireframe-mobile.svg |
 
 ### 4.2 Diagrams
 
