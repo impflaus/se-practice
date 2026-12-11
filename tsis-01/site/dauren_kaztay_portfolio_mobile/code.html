@@ -1,0 +1,1749 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dauren Kaztay — KBTU Student Portfolio</title>
+  <meta name="description" content="Personal portfolio of Dauren Kaztay, university student at KBTU. Education, technical skills, selected projects, achievements, and career goals.">
+  <meta name="theme-color" content="#101114">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>:root {
+  --bg: #101114;
+  --surface: #22252B;
+  --surface-subtle: #181A1F;
+  --surface-hover: #282C33;
+  --accent: #B7F397;
+  --accent-soft: rgba(183, 243, 151, 0.12);
+  --accent-border: rgba(183, 243, 151, 0.34);
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --text-muted: #71717A;
+  --border: rgba(244, 244, 245, 0.08);
+  --border-strong: rgba(244, 244, 245, 0.16);
+  --radius-card: 20px;
+  --radius-inner: 12px;
+  --radius-pill: 9999px;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --container-max: 1200px;
+  --gap: 16px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 884px;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip Link */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: rgba(16, 17, 20, 0.94);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-mark {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 8px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.brand-role {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.2;
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Desktop Nav */
+.primary-nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-link {
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-primary);
+  background-color: var(--surface);
+}
+
+/* Language Switcher */
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.lang-btn {
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lang-btn:hover {
+  color: var(--text-primary);
+}
+
+.lang-btn[aria-pressed='true'] {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+/* Mobile Menu Button */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+
+.menu-toggle:hover {
+  border-color: var(--border-strong);
+}
+
+/* Mobile Navigation Drawer */
+.mobile-nav {
+  border-top: 1px solid var(--border);
+  background-color: var(--bg);
+  padding: 12px 16px 20px;
+}
+
+.mobile-nav[hidden] {
+  display: none;
+}
+
+.mobile-nav-list {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 10px 14px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.mobile-nav-link:hover {
+  border-color: var(--accent-border);
+}
+
+/* Main Bento Layout */
+.main-content {
+  padding-block: 24px 48px;
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+}
+
+/* Bento Card */
+.bento-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  border-radius: var(--radius-card);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  scroll-margin-top: 84px;
+  transition: transform 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-border);
+}
+
+.card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.card-subtitle {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Owner Review Marker */
+.owner-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.placeholder-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-subtle);
+  border: 1px dashed rgba(244, 244, 245, 0.18);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* Hero Card */
+.hero-card {
+  justify-content: space-between;
+  gap: 24px;
+  padding: 28px 24px;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.hero-subtitle {
+  margin: 0;
+  max-width: 58ch;
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: transform 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover {
+  background-color: #c7f7ad;
+}
+
+.btn-secondary {
+  background-color: var(--surface-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-border);
+  background-color: var(--surface-hover);
+}
+
+/* Hero Identity Side Card */
+.hero-side-card {
+  justify-content: space-between;
+  background-color: var(--surface);
+}
+
+.monogram-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.monogram-img {
+  width: 84px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+.meta-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+}
+
+.meta-item {
+  padding: 12px 14px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.meta-label {
+  margin: 0 0 2px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.meta-value {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Education Grid */
+.edu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.edu-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.edu-item-verified {
+  border-color: var(--accent-border);
+}
+
+.edu-label {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.edu-value {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.edu-value-muted {
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.skill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.skill-group-title {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Projects Section */
+.projects-section-header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.projects-bento {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.project-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-2px);
+}
+
+.project-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.project-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.55;
+}
+
+.tech-tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.project-github-card {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+}
+
+.project-github-card .project-title {
+  color: var(--accent);
+}
+
+/* Achievements List */
+.achievements-list {
+  display: grid;
+  gap: 12px;
+}
+
+.achievement-item {
+  padding: 14px 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.achievement-title {
+  margin: 0 0 4px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.achievement-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* Trajectory Graphic */
+.trajectory-img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-inner);
+}
+
+/* Contact Card */
+.contact-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  border-radius: var(--radius-inner);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.contact-handle {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Privacy Card */
+.privacy-card {
+  background-color: var(--surface-subtle);
+}
+
+.privacy-body {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding-block: 24px 36px;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footer-copy {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.footer-link {
+  color: var(--text-secondary);
+  transition: color 0.18s ease;
+}
+
+.footer-link:hover {
+  color: var(--accent);
+}
+
+/* Tablet Breakpoint (>= 640px): Adaptive 2-Column Bento */
+@media (min-width: 640px) {
+  .container {
+    padding-inline: 24px;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .span-hero-main,
+  .span-skills,
+  .span-projects,
+  .span-privacy {
+    grid-column: span 2;
+  }
+
+  .edu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .edu-item-wide {
+    grid-column: span 2;
+  }
+
+  .skills-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .projects-bento {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Desktop Breakpoint (>= 1024px): Multi-Column 12-Track Bento Grid */
+@media (min-width: 1024px) {
+  .primary-nav {
+    display: flex;
+  }
+
+  .menu-toggle,
+  .mobile-nav {
+    display: none !important;
+  }
+
+  .main-content {
+    padding-block: 32px 64px;
+  }
+
+  .bento-grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .span-hero-main {
+    grid-column: span 8;
+  }
+
+  .span-hero-side {
+    grid-column: span 4;
+  }
+
+  .span-about {
+    grid-column: span 5;
+  }
+
+  .span-education {
+    grid-column: span 7;
+  }
+
+  .span-skills {
+    grid-column: span 12;
+  }
+
+  .span-projects {
+    grid-column: span 12;
+  }
+
+  .projects-bento {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .project-span-7 {
+    grid-column: span 7;
+  }
+
+  .project-span-5 {
+    grid-column: span 5;
+  }
+
+  .project-span-6 {
+    grid-column: span 6;
+  }
+
+  .span-achievements {
+    grid-column: span 7;
+  }
+
+  .span-hobbies {
+    grid-column: span 5;
+  }
+
+  .span-goals {
+    grid-column: span 7;
+  }
+
+  .span-contact {
+    grid-column: span 5;
+  }
+
+  .span-privacy {
+    grid-column: span 12;
+  }
+
+  .hero-card {
+    padding: 36px;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.001ms !important;
+    animation-duration: 0.001ms !important;
+  }
+
+  .bento-card:hover,
+  .project-card:hover,
+  .btn:active {
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="ui.skipToContent">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#hero">
+        <img class="brand-mark" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiBmaWxsPSJub25lIj4KICA8cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNiIgZmlsbD0iIzEwMTExNCIvPgogIDxyZWN0IHg9IjIiIHk9IjIiIHdpZHRoPSI2MCIgaGVpZ2h0PSI2MCIgcng9IjE0IiBzdHJva2U9IiMyMjI1MkIiIHN0cm9rZS13aWR0aD0iMiIvPgogIDxwYXRoIGQ9Ik0xOCAxOEgzMEMzNy43MzIgMTggNDQgMjQuMjY4IDQ0IDMyQzQ0IDM5LjczMiAzNy43MzIgNDYgMzAgNDZIMThWMThaIiBzdHJva2U9IiNGNEY0RjUiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPGNpcmNsZSBjeD0iNDYiIGN5PSIxOCIgcj0iNSIgZmlsbD0iI0I3RjM5NyIvPgo8L3N2Zz4K" alt="Dauren Kaztay monogram" width="32" height="32">
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="hero.name">Dauren Kaztay</span>
+          <span class="brand-role" data-i18n="nav.brandRole">KBTU Student</span>
+        </span>
+      </a>
+
+      <div class="header-controls">
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a class="nav-link" href="#about" data-i18n="nav.about">About</a>
+          <a class="nav-link" href="#education" data-i18n="nav.education">Education</a>
+          <a class="nav-link" href="#skills" data-i18n="nav.skills">Skills</a>
+          <a class="nav-link" href="#projects" data-i18n="nav.projects">Projects</a>
+          <a class="nav-link" href="#achievements" data-i18n="nav.achievements">Achievements</a>
+          <a class="nav-link" href="#contact" data-i18n="nav.contact">Contact</a>
+        </nav>
+
+        <div class="lang-switcher" role="group" data-i18n-aria="nav.langLabel" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="kk" aria-pressed="false">KK</button>
+          <button type="button" class="lang-btn" data-lang="ru" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+        </div>
+
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="container">
+        <ul class="mobile-nav-list">
+          <li><a class="mobile-nav-link" href="#about" data-i18n="nav.about">About</a></li>
+          <li><a class="mobile-nav-link" href="#education" data-i18n="nav.education">Education</a></li>
+          <li><a class="mobile-nav-link" href="#skills" data-i18n="nav.skills">Skills</a></li>
+          <li><a class="mobile-nav-link" href="#projects" data-i18n="nav.projects">Projects</a></li>
+          <li><a class="mobile-nav-link" href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+          <li><a class="mobile-nav-link" href="#contact" data-i18n="nav.contact">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <div class="container">
+      <div class="bento-grid">
+
+        <section id="hero" class="bento-card hero-card span-hero-main" aria-labelledby="hero-title">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span data-i18n="hero.eyebrow">Kazakh-British Technical University (KBTU)</span>
+          </div>
+
+          <div>
+            <h1 id="hero-title" class="hero-title" data-i18n="hero.name">Dauren Kaztay</h1>
+          </div>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            University student at KBTU building a structured foundation in software engineering, systems thinking, and practical technical projects.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">
+              <span data-i18n="hero.ctaProjects">View Projects</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"></path>
+              </svg>
+              <span data-i18n="hero.ctaGithub">GitHub (@impflaus)</span>
+            </a>
+          </div>
+        </section>
+
+        <aside class="bento-card hero-side-card span-hero-side" aria-label="Profile overview">
+          <div class="monogram-wrap">
+            <img class="monogram-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iMiIgeT0iMiIgd2lkdGg9IjExNiIgaGVpZ2h0PSIxMTYiIHJ4PSIyOCIgZmlsbD0iIzE4MUExRiIgc3Ryb2tlPSIjMkUzMjNBIiBzdHJva2Utd2lkdGg9IjEuNSIvPgogIDxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMyMjI1MkIiIHN0cm9rZT0iIzM0Mzk0MiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHJlY3QgeD0iNjQiIHk9IjE2IiB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHJ4PSIxMCIgZmlsbD0iI0I3RjM5NyIgZmlsbC1vcGFjaXR5PSIwLjE0IiBzdHJva2U9IiNCN0YzOTciIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgPGNpcmNsZSBjeD0iODQiIGN5PSIzNiIgcj0iNyIgZmlsbD0iI0I3RjM5NyIvPgogIDxyZWN0IHg9IjE2IiB5PSI2NCIgd2lkdGg9Ijg4IiBoZWlnaHQ9IjQwIiByeD0iMTAiIGZpbGw9IiMyMjI1MkIiIHN0cm9rZT0iIzM0Mzk0MiIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPHBhdGggZD0iTTMwIDc4SDQyQzQ1LjMxMzcgNzggNDggODAuNjg2MyA0OCA4NEM0OCA4Ny4zMTM3IDQ1LjMxMzcgOTAgNDIgOTBIMzBWNzhaIiBzdHJva2U9IiNGNEY0RjUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTU4IDc4VjkwTTU4IDg0TDY3IDc4TTU4IDg0TDY3IDkwIiBzdHJva2U9IiNCN0YzOTciIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8bGluZSB4MT0iNzYiIHkxPSI4NCIgeDI9IjkyIiB5Mj0iODQiIHN0cm9rZT0iI0Y0RjRGNSIgc3Ryb2tlLW9wYWNpdHk9IjAuMzUiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPC9zdmc+Cg==" alt="Geometric Bento monogram representing Dauren Kaztay" width="84" height="84">
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+
+          <dl class="meta-list">
+            <div class="meta-item">
+              <dt class="meta-label" data-i18n="hero.metaUniversityLabel">Institution</dt>
+              <dd class="meta-value" data-i18n="hero.metaUniversityValue">KBTU, Almaty</dd>
+            </div>
+            <div class="meta-item">
+              <dt class="meta-label" data-i18n="hero.metaStatusLabel">Profile Status</dt>
+              <dd class="meta-value" data-i18n="hero.metaStatusValue">Verified Core · Draft Sections Marked</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <section id="about" class="bento-card span-about" aria-labelledby="about-title">
+          <div class="card-header">
+            <h2 id="about-title" class="card-title" data-i18n="about.title">About Me</h2>
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+          <p class="card-subtitle" data-i18n="about.lead">
+            I am a university student at Kazakh-British Technical University (KBTU), currently organizing my academic work, technical growth, and personal portfolio.
+          </p>
+          <div class="placeholder-box" data-i18n="about.placeholderNote">
+            [To be completed by owner: Add a concise personal background, your academic focus at KBTU, and what motivates your engineering work.]
+          </div>
+        </section>
+
+        <section id="education" class="bento-card span-education" aria-labelledby="education-title">
+          <div class="card-header">
+            <h2 id="education-title" class="card-title" data-i18n="education.title">Education</h2>
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+          <div class="edu-grid">
+            <div class="edu-item edu-item-verified">
+              <p class="edu-label" data-i18n="education.universityLabel">University</p>
+              <p class="edu-value" data-i18n="education.universityValue">Kazakh-British Technical University (KBTU)</p>
+            </div>
+            <div class="edu-item">
+              <p class="edu-label" data-i18n="education.majorLabel">Major / Program</p>
+              <p class="edu-value edu-value-muted" data-i18n="education.majorValue">[To be completed by owner: Degree &amp; major]</p>
+            </div>
+            <div class="edu-item edu-item-wide">
+              <p class="edu-label" data-i18n="education.schoolLabel">Previous School</p>
+              <p class="edu-value edu-value-muted" data-i18n="education.schoolValue">[To be completed by owner: High school / lyceum name]</p>
+            </div>
+            <div class="edu-item edu-item-wide">
+              <p class="edu-label" data-i18n="education.coursesLabel">Completed Academic Courses</p>
+              <p class="edu-value edu-value-muted" data-i18n="education.coursesValue">[To be completed by owner: List verified completed university courses, e.g., Algorithms, Databases, Operating Systems.]</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" class="bento-card span-skills" aria-labelledby="skills-title">
+          <div class="card-header">
+            <div>
+              <h2 id="skills-title" class="card-title" data-i18n="skills.title">Technical Skills</h2>
+              <p class="card-subtitle" data-i18n="skills.subtitle">Structured into core technical categories. Only verified skills should be listed here.</p>
+            </div>
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+
+          <div class="skills-grid">
+            <article class="skill-group">
+              <h3 class="skill-group-title" data-i18n="skills.catLanguages">Programming Languages</h3>
+              <div class="placeholder-box" data-i18n="skills.catLanguagesPlaceholder">[To be completed by owner: Verified languages]</div>
+            </article>
+            <article class="skill-group">
+              <h3 class="skill-group-title" data-i18n="skills.catTools">Tools &amp; Environments</h3>
+              <div class="placeholder-box" data-i18n="skills.catToolsPlaceholder">[To be completed by owner: Verified tools, Git, editors, OS]</div>
+            </article>
+            <article class="skill-group">
+              <h3 class="skill-group-title" data-i18n="skills.catTech">Technologies &amp; Frameworks</h3>
+              <div class="placeholder-box" data-i18n="skills.catTechPlaceholder">[To be completed by owner: Verified libraries &amp; platforms]</div>
+            </article>
+          </div>
+        </section>
+
+        <section id="projects" class="bento-card span-projects" aria-labelledby="projects-title">
+          <div class="card-header">
+            <div class="projects-section-header">
+              <h2 id="projects-title" class="card-title" data-i18n="projects.title">Selected Projects</h2>
+              <p class="card-subtitle" data-i18n="projects.subtitle">Academic and personal builds. Each card is ready for verified project titles, summaries, and technologies.</p>
+            </div>
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+
+          <div class="projects-bento">
+            <article class="project-card project-span-7">
+              <div>
+                <h3 class="project-title" data-i18n="projects.card1Title">[Project 01 — To be completed by owner]</h3>
+                <p class="project-desc" data-i18n="projects.card1Desc">[To be completed by owner: Describe the problem solved, your specific contribution, and key outcomes.]</p>
+              </div>
+              <span class="tech-tag" data-i18n="projects.card1Tech">[Tech stack to be added]</span>
+            </article>
+
+            <article class="project-card project-span-5">
+              <div>
+                <h3 class="project-title" data-i18n="projects.card2Title">[Project 02 — To be completed by owner]</h3>
+                <p class="project-desc" data-i18n="projects.card2Desc">[To be completed by owner: Describe the architecture, academic or personal context, and what you learned.]</p>
+              </div>
+              <span class="tech-tag" data-i18n="projects.card2Tech">[Tech stack to be added]</span>
+            </article>
+
+            <article class="project-card project-span-6">
+              <div>
+                <h3 class="project-title" data-i18n="projects.card3Title">[Project 03 — To be completed by owner]</h3>
+                <p class="project-desc" data-i18n="projects.card3Desc">[To be completed by owner: Summarize this project concisely without unverified claims.]</p>
+              </div>
+              <span class="tech-tag" data-i18n="projects.card3Tech">[Tech stack to be added]</span>
+            </article>
+
+            <article class="project-card project-github-card project-span-6">
+              <div>
+                <h3 class="project-title" data-i18n="projects.githubCardTitle">Explore Code on GitHub</h3>
+                <p class="project-desc" data-i18n="projects.githubCardDesc">Public repositories, experiments, and version-controlled coursework are hosted on GitHub.</p>
+              </div>
+              <div>
+                <a class="btn btn-primary" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">
+                  <span data-i18n="projects.githubCardAction">Visit github.com/impflaus</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7"></path>
+                    <path d="M7 7h10v10"></path>
+                  </svg>
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section id="achievements" class="bento-card span-achievements" aria-labelledby="achievements-title">
+          <div class="card-header">
+            <h2 id="achievements-title" class="card-title" data-i18n="achievements.title">Achievements</h2>
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+          <div class="achievements-list">
+            <article class="achievement-item">
+              <h3 class="achievement-title" data-i18n="achievements.item1Title">[Academic / Competition Milestone]</h3>
+              <p class="achievement-desc" data-i18n="achievements.item1Desc">[To be completed by owner: Add verified academic honors, olympiads, hackathons, or scholarships.]</p>
+            </article>
+            <article class="achievement-item">
+              <h3 class="achievement-title" data-i18n="achievements.item2Title">[Personal / Technical Milestone]</h3>
+              <p class="achievement-desc" data-i18n="achievements.item2Desc">[To be completed by owner: Add verified personal accomplishments without publishing private certificates or IDs.]</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="hobbies" class="bento-card span-hobbies" aria-labelledby="hobbies-title">
+          <div class="card-header">
+            <h2 id="hobbies-title" class="card-title" data-i18n="hobbies.title">Hobbies &amp; Interests</h2>
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+          <div class="placeholder-box" data-i18n="hobbies.body">
+            [To be completed by owner: Share verified personal interests, sports, reading, creative pursuits, or student clubs outside coursework.]
+          </div>
+        </section>
+
+        <section id="goals" class="bento-card span-goals" aria-labelledby="goals-title">
+          <div class="card-header">
+            <h2 id="goals-title" class="card-title" data-i18n="goals.title">Future Career Goals</h2>
+            <span class="owner-badge" data-i18n="ui.ownerMarker">Owner review</span>
+          </div>
+          <div class="placeholder-box" data-i18n="goals.body">
+            [To be completed by owner: Outline your target career direction, internship or engineering interests, and long-term technical goals.]
+          </div>
+          <img class="trajectory-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMjAgMTIwIiB3aWR0aD0iMzIwIiBoZWlnaHQ9IjEyMCIgZmlsbD0ibm9uZSI+CiAgPHJlY3QgeD0iMSIgeT0iMSIgd2lkdGg9IjMxOCIgaGVpZ2h0PSIxMTgiIHJ4PSIxNiIgZmlsbD0iIzE4MUExRiIgc3Ryb2tlPSIjMkQzMTM5IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8cGF0aCBkPSJNMjQgOTJMODggNjRMMTUyIDc2TDIxNiA0MEwyOTYgMjgiIHN0cm9rZT0iI0I3RjM5NyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSIyNCIgY3k9IjkyIiByPSI0IiBmaWxsPSIjMjIyNTJCIiBzdHJva2U9IiNCN0YzOTciIHN0cm9rZS13aWR0aD0iMiIvPgogIDxjaXJjbGUgY3g9Ijg4IiBjeT0iNjQiIHI9IjQiIGZpbGw9IiMyMjI1MkIiIHN0cm9rZT0iI0I3RjM5NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iMTUyIiBjeT0iNzYiIHI9IjQiIGZpbGw9IiMyMjI1MkIiIHN0cm9rZT0iI0I3RjM5NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iMjE2IiBjeT0iNDAiIHI9IjQiIGZpbGw9IiMyMjI1MkIiIHN0cm9rZT0iI0I3RjM5NyIgc3Ryb2tlLXdpZHRoPSIyIi8+CiAgPGNpcmNsZSBjeD0iMjk2IiBjeT0iMjgiIHI9IjUiIGZpbGw9IiNCN0YzOTciLz4KICA8bGluZSB4MT0iMjQiIHkxPSIyOCIgeDI9IjI0IiB5Mj0iOTYiIHN0cm9rZT0iI0Y0RjRGNSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxsaW5lIHgxPSI4OCIgeTE9IjI4IiB4Mj0iODgiIHkyPSI5NiIgc3Ryb2tlPSIjRjRGNEY1IiBzdHJva2Utb3BhY2l0eT0iMC4wNyIgc3Ryb2tlLXdpZHRoPSIxIi8+CiAgPGxpbmUgeDE9IjE1MiIgeTE9IjI4IiB4Mj0iMTUyIiB5Mj0iOTYiIHN0cm9rZT0iI0Y0RjRGNSIgc3Ryb2tlLW9wYWNpdHk9IjAuMDciIHN0cm9rZS13aWR0aD0iMSIvPgogIDxsaW5lIHgxPSIyMTYiIHkxPSIyOCIgeDI9IjIxNiIgeTI9Ijk2IiBzdHJva2U9IiNGNEY0RjUiIHN0cm9rZS1vcGFjaXR5PSIwLjA3IiBzdHJva2Utd2lkdGg9IjEiLz4KICA8bGluZSB4MT0iMjk2IiB5MT0iMjgiIHgyPSIyOTYiIHkyPSI5NiIgc3Ryb2tlPSIjRjRGNEY1IiBzdHJva2Utb3BhY2l0eT0iMC4wNyIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjwvc3ZnPgo=" alt="Minimalist upward progression line representing career growth" width="320" height="120">
+        </section>
+
+        <section id="contact" class="bento-card span-contact" aria-labelledby="contact-title">
+          <div class="card-header">
+            <h2 id="contact-title" class="card-title" data-i18n="contact.title">Contact</h2>
+          </div>
+          <p class="card-subtitle" data-i18n="contact.subtitle">
+            No personal contact forms or data-collection scripts are used on this site. Reach out via GitHub:
+          </p>
+          <div class="contact-box">
+            <p class="meta-label" data-i18n="contact.githubLabel">GitHub Profile</p>
+            <div class="contact-row">
+              <span class="contact-handle" data-i18n="contact.githubHandle">@impflaus</span>
+              <a class="btn btn-primary" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">
+                <span data-i18n="contact.githubButton">Open GitHub</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"></path>
+                  <path d="M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section id="privacy" class="bento-card privacy-card span-privacy" aria-labelledby="privacy-title">
+          <div class="card-header">
+            <h2 id="privacy-title" class="card-title" data-i18n="privacy.title">Privacy Statement</h2>
+          </div>
+          <p class="privacy-body" data-i18n="privacy.body">
+            This portfolio is a static website with no backend, database, authentication, analytics, or tracking scripts. It does not collect or transmit personal data. Only your selected language preference (en, ru, or kk) is stored locally in your browser via localStorage when available, and no private student IDs, grades, addresses, or phone numbers are published.
+          </p>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy" data-i18n="footer.copyright">© 2026 Dauren Kaztay. KBTU Student Portfolio.</p>
+      <div class="footer-meta">
+        <span data-i18n="footer.hostingNote">Static HTML5 / CSS3 / JS · No tracking</span>
+        <a class="footer-link" href="https://github.com/impflaus" target="_blank" rel="noopener noreferrer">github.com/impflaus</a>
+        <a class="footer-link" href="#top" data-i18n="ui.backToTop">Back to top</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>(function (global) {
+  'use strict';
+
+  var PORTFOLIO_TRANSLATIONS = {
+    en: {
+      meta: {
+        title: 'Dauren Kaztay — KBTU Student Portfolio',
+        description:
+          'Personal portfolio of Dauren Kaztay, university student at KBTU. Education, technical skills, selected projects, achievements, and career goals.'
+      },
+      ui: {
+        skipToContent: 'Skip to main content',
+        ownerMarker: 'Owner review',
+        externalLinkHint: 'Opens in a new tab',
+        backToTop: 'Back to top'
+      },
+      nav: {
+        brandRole: 'KBTU Student',
+        about: 'About',
+        education: 'Education',
+        skills: 'Skills',
+        projects: 'Projects',
+        achievements: 'Achievements',
+        contact: 'Contact',
+        langLabel: 'Language',
+        menuOpen: 'Open navigation menu',
+        menuClose: 'Close navigation menu'
+      },
+      hero: {
+        eyebrow: 'Kazakh-British Technical University (KBTU)',
+        name: 'Dauren Kaztay',
+        subtitle:
+          'University student at KBTU building a structured foundation in software engineering, systems thinking, and practical technical projects.',
+        ctaProjects: 'View Projects',
+        ctaGithub: 'GitHub (@impflaus)',
+        metaUniversityLabel: 'Institution',
+        metaUniversityValue: 'KBTU, Almaty',
+        metaStatusLabel: 'Profile Status',
+        metaStatusValue: 'Verified Core · Draft Sections Marked'
+      },
+      about: {
+        title: 'About Me',
+        lead:
+          'I am a university student at Kazakh-British Technical University (KBTU), currently organizing my academic work, technical growth, and personal portfolio.',
+        placeholderNote:
+          '[To be completed by owner: Add a concise personal background, your academic focus at KBTU, and what motivates your engineering work.]'
+      },
+      education: {
+        title: 'Education',
+        universityLabel: 'University',
+        universityValue: 'Kazakh-British Technical University (KBTU)',
+        majorLabel: 'Major / Program',
+        majorValue: '[To be completed by owner: Degree & major]',
+        schoolLabel: 'Previous School',
+        schoolValue: '[To be completed by owner: High school / lyceum name]',
+        coursesLabel: 'Completed Academic Courses',
+        coursesValue:
+          '[To be completed by owner: List verified completed university courses, e.g., Algorithms, Databases, Operating Systems.]'
+      },
+      skills: {
+        title: 'Technical Skills',
+        subtitle:
+          'Structured into core technical categories. Only verified skills should be listed here.',
+        catLanguages: 'Programming Languages',
+        catLanguagesPlaceholder: '[To be completed by owner: Verified languages]',
+        catTools: 'Tools & Environments',
+        catToolsPlaceholder: '[To be completed by owner: Verified tools, Git, editors, OS]',
+        catTech: 'Technologies & Frameworks',
+        catTechPlaceholder: '[To be completed by owner: Verified libraries & platforms]'
+      },
+      projects: {
+        title: 'Selected Projects',
+        subtitle:
+          'Academic and personal builds. Each card is ready for verified project titles, summaries, and technologies.',
+        card1Title: '[Project 01 — To be completed by owner]',
+        card1Desc:
+          '[To be completed by owner: Describe the problem solved, your specific contribution, and key outcomes.]',
+        card1Tech: '[Tech stack to be added]',
+        card2Title: '[Project 02 — To be completed by owner]',
+        card2Desc:
+          '[To be completed by owner: Describe the architecture, academic or personal context, and what you learned.]',
+        card2Tech: '[Tech stack to be added]',
+        card3Title: '[Project 03 — To be completed by owner]',
+        card3Desc:
+          '[To be completed by owner: Summarize this project concisely without unverified claims.]',
+        card3Tech: '[Tech stack to be added]',
+        githubCardTitle: 'Explore Code on GitHub',
+        githubCardDesc:
+          'Public repositories, experiments, and version-controlled coursework are hosted on GitHub.',
+        githubCardAction: 'Visit github.com/impflaus'
+      },
+      achievements: {
+        title: 'Achievements',
+        item1Title: '[Academic / Competition Milestone]',
+        item1Desc:
+          '[To be completed by owner: Add verified academic honors, olympiads, hackathons, or scholarships.]',
+        item2Title: '[Personal / Technical Milestone]',
+        item2Desc:
+          '[To be completed by owner: Add verified personal accomplishments without publishing private certificates or IDs.]'
+      },
+      hobbies: {
+        title: 'Hobbies & Interests',
+        body:
+          '[To be completed by owner: Share verified personal interests, sports, reading, creative pursuits, or student clubs outside coursework.]'
+      },
+      goals: {
+        title: 'Future Career Goals',
+        body:
+          '[To be completed by owner: Outline your target career direction, internship or engineering interests, and long-term technical goals.]'
+      },
+      contact: {
+        title: 'Contact',
+        subtitle:
+          'No personal contact forms or data-collection scripts are used on this site. Reach out via GitHub:',
+        githubLabel: 'GitHub Profile',
+        githubHandle: '@impflaus',
+        githubButton: 'Open GitHub'
+      },
+      privacy: {
+        title: 'Privacy Statement',
+        body:
+          'This portfolio is a static website with no backend, database, authentication, analytics, or tracking scripts. It does not collect or transmit personal data. Only your selected language preference (en, ru, or kk) is stored locally in your browser via localStorage when available, and no private student IDs, grades, addresses, or phone numbers are published.'
+      },
+      footer: {
+        copyright: '© 2026 Dauren Kaztay. KBTU Student Portfolio.',
+        hostingNote: 'Static HTML5 / CSS3 / JS · No tracking'
+      }
+    },
+
+    ru: {
+      meta: {
+        title: 'Даурен Казтай — Портфолио студента КБТУ',
+        description:
+          'Персональное портфолио Даурена Казтая, студента КБТУ. Образование, технические навыки, избранные проекты, достижения и карьерные цели.'
+      },
+      ui: {
+        skipToContent: 'Перейти к основному содержанию',
+        ownerMarker: 'Для заполнения',
+        externalLinkHint: 'Откроется в новой вкладке',
+        backToTop: 'Наверх'
+      },
+      nav: {
+        brandRole: 'Студент КБТУ',
+        about: 'Обо мне',
+        education: 'Образование',
+        skills: 'Навыки',
+        projects: 'Проекты',
+        achievements: 'Достижения',
+        contact: 'Контакты',
+        langLabel: 'Язык',
+        menuOpen: 'Открыть меню навигации',
+        menuClose: 'Закрыть меню навигации'
+      },
+      hero: {
+        eyebrow: 'Казахстанско-Британский технический университет (КБТУ)',
+        name: 'Даурен Казтай',
+        subtitle:
+          'Студент КБТУ, формирующий прочную базу в области программной инженерии, системного мышления и практических технических проектов.',
+        ctaProjects: 'Смотреть проекты',
+        ctaGithub: 'GitHub (@impflaus)',
+        metaUniversityLabel: 'Университет',
+        metaUniversityValue: 'КБТУ, Алматы',
+        metaStatusLabel: 'Статус профиля',
+        metaStatusValue: 'Базовые данные · Разделы отмечены'
+      },
+      about: {
+        title: 'Обо мне',
+        lead:
+          'Я учусь в Казахстанско-Британском техническом университете (КБТУ) и систематизирую здесь свои учебные работы, технические навыки и проекты.',
+        placeholderNote:
+          '[Заполняется владельцем: добавьте краткую биографию, академическую специализацию в КБТУ и ключевые профессиональные интересы.]'
+      },
+      education: {
+        title: 'Образование',
+        universityLabel: 'Университет',
+        universityValue: 'Казахстанско-Британский технический университет (КБТУ)',
+        majorLabel: 'Специальность / Программа',
+        majorValue: '[Заполняется владельцем: степень и специальность]',
+        schoolLabel: 'Предыдущая школа',
+        schoolValue: '[Заполняется владельцем: название школы или лицея]',
+        coursesLabel: 'Пройденные академические курсы',
+        coursesValue:
+          '[Заполняется владельцем: перечислите подтверждённые университетские дисциплины, например: алгоритмы, базы данных, операционные системы.]'
+      },
+      skills: {
+        title: 'Технические навыки',
+        subtitle:
+          'Разделено по ключевым категориям. Здесь должны быть указаны только подтверждённые навыки.',
+        catLanguages: 'Языки программирования',
+        catLanguagesPlaceholder: '[Заполняется владельцем: подтверждённые языки]',
+        catTools: 'Инструменты и среды',
+        catToolsPlaceholder: '[Заполняется владельцем: Git, редакторы, ОС]',
+        catTech: 'Технологии и фреймворки',
+        catTechPlaceholder: '[Заполняется владельцем: библиотеки и платформы]'
+      },
+      projects: {
+        title: 'Избранные проекты',
+        subtitle:
+          'Учебные и личные разработки. Карточки подготовлены для добавления реальных названий, описаний и стека технологий.',
+        card1Title: '[Проект 01 — Заполняется владельцем]',
+        card1Desc:
+          '[Заполняется владельцем: опишите решённую задачу, ваш вклад и ключевой результат.]',
+        card1Tech: '[Стек технологий будет добавлен]',
+        card2Title: '[Проект 02 — Заполняется владельцем]',
+        card2Desc:
+          '[Заполняется владельцем: опишите архитектуру, учебный или личный контекст и полученный опыт.]',
+        card2Tech: '[Стек технологий будет добавлен]',
+        card3Title: '[Проект 03 — Заполняется владельцем]',
+        card3Desc:
+          '[Заполняется владельцем: кратко опишите проект без неподтверждённых деталей.]',
+        card3Tech: '[Стек технологий будет добавлен]',
+        githubCardTitle: 'Код и репозитории на GitHub',
+        githubCardDesc:
+          'Открытые репозитории, эксперименты и учебные работы размещены в профиле GitHub.',
+        githubCardAction: 'Открыть github.com/impflaus'
+      },
+      achievements: {
+        title: 'Достижения',
+        item1Title: '[Академическое / конкурсное достижение]',
+        item1Desc:
+          '[Заполняется владельцем: укажите подтверждённые академические награды, олимпиады, хакатоны или стипендии.]',
+        item2Title: '[Личное / техническое достижение]',
+        item2Desc:
+          '[Заполняется владельцем: добавьте подтверждённые личные достижения без публикации приватных сертификатов или документов.]'
+      },
+      hobbies: {
+        title: 'Хобби и интересы',
+        body:
+          '[Заполняется владельцем: расскажите о своих увлечениях, спорте, чтении, творчестве или студенческих клубах вне учёбы.]'
+      },
+      goals: {
+        title: 'Карьерные цели',
+        body:
+          '[Заполняется владельцем: опишите желаемое профессиональное направление, интересы в стажировках, разработке или исследованиях.]'
+      },
+      contact: {
+        title: 'Контакты',
+        subtitle:
+          'На сайте отсутствуют формы обратной связи и сбор персональных данных. Связаться и посмотреть код можно через GitHub:',
+        githubLabel: 'Профиль GitHub',
+        githubHandle: '@impflaus',
+        githubButton: 'Перейти на GitHub'
+      },
+      privacy: {
+        title: 'Заявление о конфиденциальности',
+        body:
+          'Данное портфолио является статическим сайтом без серверной части, базы данных, аутентификации, аналитики и скриптов отслеживания. Сайт не собирает и не передаёт персональные данные. В браузере через localStorage (если доступно) сохраняется только выбранный язык интерфейса (en, ru или kk). Студенческие ID, оценки, адреса и номера телефонов не публикуются.'
+      },
+      footer: {
+        copyright: '© 2026 Даурен Казтай. Портфолио студента КБТУ.',
+        hostingNote: 'Статический HTML5 / CSS3 / JS · Без отслеживания'
+      }
+    },
+
+    kk: {
+      meta: {
+        title: 'Дәурен Қазтай — ҚБТУ студентінің портфолиосы',
+        description:
+          'ҚБТУ студенті Дәурен Қазтайдың жеке портфолиосы. Білімі, техникалық дағдылары, таңдаулы жобалары, жетістіктері және болашақ мансап мақсаттары.'
+      },
+      ui: {
+        skipToContent: 'Негізгі мазмұнға өту',
+        ownerMarker: 'Толтыру қажет',
+        externalLinkHint: 'Жаңа қойындыда ашылады',
+        backToTop: 'Жоғарыға'
+      },
+      nav: {
+        brandRole: 'ҚБТУ студенті',
+        about: 'Мен туралы',
+        education: 'Білім',
+        skills: 'Дағдылар',
+        projects: 'Жобалар',
+        achievements: 'Жетістіктер',
+        contact: 'Байланыс',
+        langLabel: 'Тіл',
+        menuOpen: 'Навигация мәзірін ашу',
+        menuClose: 'Навигация мәзірін жабу'
+      },
+      hero: {
+        eyebrow: 'Қазақ-Британ техникалық университеті (ҚБТУ)',
+        name: 'Дәурен Қазтай',
+        subtitle:
+          'ҚБТУ студенті. Бағдарламалық инженерия, жүйелік ойлау және практикалық техникалық жобалар бойынша берік негіз қалауда.',
+        ctaProjects: 'Жобаларды көру',
+        ctaGithub: 'GitHub (@impflaus)',
+        metaUniversityLabel: 'Оқу орны',
+        metaUniversityValue: 'ҚБТУ, Алматы',
+        metaStatusLabel: 'Профиль күйі',
+        metaStatusValue: 'Негізгі дерек · Бөлімдер белгіленген'
+      },
+      about: {
+        title: 'Мен туралы',
+        lead:
+          'Мен Қазақ-Британ техникалық университетінде (ҚБТУ) білім аламын және оқу жұмыстарымды, техникалық дамуым мен жобаларымды осы портфолиода жүйелеудемін.',
+        placeholderNote:
+          '[Иесі тарапынан толықтырылады: ҚБТУ-дағы оқу бағытыңыз, жеке тәжірибеңіз және инженерлік қызығушылықтарыңыз туралы қысқаша жазыңыз.]'
+      },
+      education: {
+        title: 'Білім',
+        universityLabel: 'Университет',
+        universityValue: 'Қазақ-Британ техникалық университеті (ҚБТУ)',
+        majorLabel: 'Мамандық / Бағдарлама',
+        majorValue: '[Иесі тарапынан толықтырылады: дәрежесі және мамандығы]',
+        schoolLabel: 'Алдыңғы мектеп',
+        schoolValue: '[Иесі тарапынан толықтырылады: мектеп немесе лицей атауы]',
+        coursesLabel: 'Аяқталған академиялық курстар',
+        coursesValue:
+          '[Иесі тарапынан толықтырылады: расталған университеттік пәндерді тізімдеңіз, мысалы: алгоритмдер, дерекқорлар, операциялық жүйелер.]'
+      },
+      skills: {
+        title: 'Техникалық дағдылар',
+        subtitle:
+          'Негізгі техникалық санаттарға бөлінген. Мұнда тек расталған дағдылар көрсетілуі тиіс.',
+        catLanguages: 'Бағдарламалау тілдері',
+        catLanguagesPlaceholder: '[Иесі тарапынан толықтырылады: расталған тілдер]',
+        catTools: 'Құралдар мен орталар',
+        catToolsPlaceholder: '[Иесі тарапынан толықтырылады: Git, редакторлар, ОЖ]',
+        catTech: 'Технологиялар мен фреймворктар',
+        catTechPlaceholder: '[Иесі тарапынан толықтырылады: кітапханалар мен платформалар]'
+      },
+      projects: {
+        title: 'Таңдаулы жобалар',
+        subtitle:
+          'Академиялық және жеке жобалар. Әр карточка нақты атауларды, сипаттамаларды және технологияларды енгізуге дайын.',
+        card1Title: '[Жоба 01 — Иесі тарапынан толықтырылады]',
+        card1Desc:
+          '[Иесі тарапынан толықтырылады: шешілген мәселені, жеке үлесіңізді және негізгі нәтижені сипаттаңыз.]',
+        card1Tech: '[Технологиялар стегі қосылады]',
+        card2Title: '[Жоба 02 — Иесі тарапынан толықтырылады]',
+        card2Desc:
+          '[Иесі тарапынан толықтырылады: архитектураны, оқу немесе жеке мәнмәтінді және жинаған тәжірибені жазыңыз.]',
+        card2Tech: '[Технологиялар стегі қосылады]',
+        card3Title: '[Жоба 03 — Иесі тарапынан толықтырылады]',
+        card3Desc:
+          '[Иесі тарапынан толықтырылады: расталмаған деректерсіз жобаны қысқаша сипаттаңыз.]',
+        card3Tech: '[Технологиялар стегі қосылады]',
+        githubCardTitle: 'GitHub-тағы кодты қарау',
+        githubCardDesc:
+          'Ашық репозиторийлер, тәжірибелер және нұсқаланған оқу жұмыстары GitHub профилінде орналасқан.',
+        githubCardAction: 'github.com/impflaus бетіне өту'
+      },
+      achievements: {
+        title: 'Жетістіктер',
+        item1Title: '[Академиялық / байқау жетістігі]',
+        item1Desc:
+          '[Иесі тарапынан толықтырылады: расталған академиялық марапаттарды, олимпиадаларды, хакатондарды немесе стипендияларды қосыңыз.]',
+        item2Title: '[Жеке / техникалық жетістік]',
+        item2Desc:
+          '[Иесі тарапынан толықтырылады: жеке сертификаттар мен құжаттарды жарияламай, расталған жетістіктерді жазыңыз.]'
+      },
+      hobbies: {
+        title: 'Қызығушылықтар мен хобби',
+        body:
+          '[Иесі тарапынан толықтырылады: оқудан тыс қызығушылықтарыңыз, спорт, кітап оқу, шығармашылық немесе студенттік клубтар туралы жазыңыз.]'
+      },
+      goals: {
+        title: 'Болашақ мансап мақсаттары',
+        body:
+          '[Иесі тарапынан толықтырылады: болашақ кәсіби бағытыңызды, тағылымдама немесе инженерлік қызығушылықтарыңызды сипаттаңыз.]'
+      },
+      contact: {
+        title: 'Байланыс',
+        subtitle:
+          'Бұл сайтта жеке деректерді жинайтын байланыс формалары жоқ. GitHub арқылы байланысуға және кодты көруге болады:',
+        githubLabel: 'GitHub профилі',
+        githubHandle: '@impflaus',
+        githubButton: 'GitHub-ты ашу'
+      },
+      privacy: {
+        title: 'Құпиялылық туралы мәлімдеме',
+        body:
+          'Бұл портфолио серверсіз, дерекқорсыз, аутентификациясыз және бақылау скрипттерінсіз жұмыс істейтін статикалық веб-сайт. Сайт жеке деректерді жинамайды және жібермейді. Браузерде localStorage қолжетімді болған жағдайда тек таңдалған тіл (en, ru немесе kk) сақталады. Студенттік ID, бағалар, мекенжайлар және телефон нөмірлері жарияланбайды.'
+      },
+      footer: {
+        copyright: '© 2026 Дәурен Қазтай. ҚБТУ студентінің портфолиосы.',
+        hostingNote: 'Статикалық HTML5 / CSS3 / JS · Бақылаусыз'
+      }
+    }
+  };
+
+  global.PORTFOLIO_TRANSLATIONS = PORTFOLIO_TRANSLATIONS;
+})(window);
+</script>
+  <script>(function (global) {
+  'use strict';
+
+  var SUPPORTED_LANGS = ['en', 'ru', 'kk'];
+  var DEFAULT_LANG = 'en';
+  var STORAGE_KEY = 'dk_portfolio_lang';
+
+  function isSupportedLang(lang) {
+    return typeof lang === 'string' && SUPPORTED_LANGS.indexOf(lang) !== -1;
+  }
+
+  function safeReadStorage(key) {
+    try {
+      if (typeof global.localStorage !== 'undefined' && global.localStorage) {
+        return global.localStorage.getItem(key);
+      }
+    } catch (err) {
+      // Storage unavailable (e.g., sandboxed iframe or privacy mode)
+    }
+    return null;
+  }
+
+  function safeWriteStorage(key, value) {
+    try {
+      if (typeof global.localStorage !== 'undefined' && global.localStorage) {
+        global.localStorage.setItem(key, value);
+      }
+    } catch (err) {
+      // Graceful fallback when storage is unavailable
+    }
+  }
+
+  function resolveInitialLang() {
+    var saved = safeReadStorage(STORAGE_KEY);
+    if (isSupportedLang(saved)) {
+      return saved;
+    }
+
+    var htmlLang = document.documentElement.getAttribute('lang');
+    if (isSupportedLang(htmlLang)) {
+      return htmlLang;
+    }
+
+    return DEFAULT_LANG;
+  }
+
+  function getNestedValue(obj, dotPath) {
+    if (!obj || typeof dotPath !== 'string') {
+      return undefined;
+    }
+    var parts = dotPath.split('.');
+    var current = obj;
+    for (var i = 0; i < parts.length; i += 1) {
+      if (current && Object.prototype.hasOwnProperty.call(current, parts[i])) {
+        current = current[parts[i]];
+      } else {
+        return undefined;
+      }
+    }
+    return current;
+  }
+
+  function updateMetadata(dict) {
+    if (dict.meta && typeof dict.meta.title === 'string') {
+      document.title = dict.meta.title;
+    }
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc && dict.meta && typeof dict.meta.description === 'string') {
+      metaDesc.setAttribute('content', dict.meta.description);
+    }
+  }
+
+  function applyTranslations(lang) {
+    var translations = global.PORTFOLIO_TRANSLATIONS || {};
+    var targetLang = isSupportedLang(lang) ? lang : DEFAULT_LANG;
+    var dict = translations[targetLang] || translations[DEFAULT_LANG];
+
+    if (!dict) {
+      return targetLang;
+    }
+
+    document.documentElement.setAttribute('lang', targetLang);
+    updateMetadata(dict);
+
+    var textNodes = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < textNodes.length; i += 1) {
+      var el = textNodes[i];
+      var key = el.getAttribute('data-i18n');
+      var value = getNestedValue(dict, key);
+      if (typeof value === 'string') {
+        el.textContent = value;
+      }
+    }
+
+    var ariaNodes = document.querySelectorAll('[data-i18n-aria]');
+    for (var j = 0; j < ariaNodes.length; j += 1) {
+      var ariaEl = ariaNodes[j];
+      var ariaKey = ariaEl.getAttribute('data-i18n-aria');
+      var ariaValue = getNestedValue(dict, ariaKey);
+      if (typeof ariaValue === 'string') {
+        ariaEl.setAttribute('aria-label', ariaValue);
+      }
+    }
+
+    var langButtons = document.querySelectorAll('.lang-btn[data-lang]');
+    for (var k = 0; k < langButtons.length; k += 1) {
+      var btn = langButtons[k];
+      var isActive = btn.getAttribute('data-lang') === targetLang;
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    }
+
+    return targetLang;
+  }
+
+  function initPortfolio() {
+    var currentLang = resolveInitialLang();
+    currentLang = applyTranslations(currentLang);
+
+    var langButtons = document.querySelectorAll('.lang-btn[data-lang]');
+    for (var i = 0; i < langButtons.length; i += 1) {
+      langButtons[i].addEventListener('click', function () {
+        var nextLang = this.getAttribute('data-lang');
+        if (!isSupportedLang(nextLang)) {
+          nextLang = DEFAULT_LANG;
+        }
+        if (nextLang === currentLang) {
+          return;
+        }
+        currentLang = applyTranslations(nextLang);
+        safeWriteStorage(STORAGE_KEY, currentLang);
+        syncMenuToggleLabel(currentLang);
+      });
+    }
+
+    var menuToggle = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+
+    function syncMenuToggleLabel(lang) {
+      if (!menuToggle) {
+        return;
+      }
+      var translations = global.PORTFOLIO_TRANSLATIONS || {};
+      var dict = translations[lang] || translations[DEFAULT_LANG];
+      if (!dict || !dict.nav) {
+        return;
+      }
+      var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-label', isOpen ? dict.nav.menuClose : dict.nav.menuOpen);
+    }
+
+    function setMobileMenuOpen(open) {
+      if (!menuToggle || !mobileNav) {
+        return;
+      }
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      if (open) {
+        mobileNav.removeAttribute('hidden');
+      } else {
+        mobileNav.setAttribute('hidden', '');
+      }
+      syncMenuToggleLabel(currentLang);
+    }
+
+    if (menuToggle && mobileNav) {
+      menuToggle.addEventListener('click', function () {
+        var isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        setMobileMenuOpen(!isOpen);
+      });
+
+      var mobileLinks = mobileNav.querySelectorAll('a');
+      for (var m = 0; m < mobileLinks.length; m += 1) {
+        mobileLinks[m].addEventListener('click', function () {
+          setMobileMenuOpen(false);
+        });
+      }
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+          setMobileMenuOpen(false);
+          menuToggle.focus();
+        }
+      });
+    }
+
+    syncMenuToggleLabel(currentLang);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPortfolio);
+  } else {
+    initPortfolio();
+  }
+})(window);
+</script>
+
+
+</body></html>
