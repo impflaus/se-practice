@@ -121,7 +121,7 @@ is optional: a question you asked me, and the answer, if any.
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | 28c2b93 | none | Defined project scope, functional and non-functional requirements, user stories, acceptance criteria, backlog and privacy requirements. |
-| CP2 Design | 2026-12-11 | | | |
+| CP2 Design | 2026-12-11 | 2160ee1 | None | Created sitemap, desktop and mobile wireframes, UML use-case and component diagrams, architecture documentation and design decisions. |
 | CP3 Prototype | 2026-12-11 | | | |
 | CP4 Quality | 2026-12-11 | | | |
 | CP5 Launch | 2026-12-11 | | | |
