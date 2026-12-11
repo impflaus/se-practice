@@ -230,10 +230,10 @@ Global functionality:
 
 | | |
 | --- | --- |
-| Page or component structure | |
-| Navigation | |
-| Language switching | |
-| Storage | |
+| Page or component structure | A single-page website using semantic HTML and a responsive Bento Grid layout. CSS controls the visual presentation, while JavaScript handles interactive functionality. |
+| Navigation | Internal anchor links provide access to the main sections. A mobile navigation menu supports smaller screens. |
+| Language switching | A JavaScript language controller updates the website content, navigation labels, buttons, page title and HTML lang attribute using separate translation objects for Kazakh, Russian and English. The current section remains unchanged. |
+| Storage | Static content and translation objects are stored in local project files. LocalStorage stores the selected language preference. No database or server-side authentication is required. |
 
 ### 4.4 Design decisions
 
@@ -241,8 +241,11 @@ At least two.
 
 | # | Decision | Alternative considered | Trade-off |
 | --- | --- | --- | --- |
-| 1 | | | |
-| 2 | | | |
+| 1 | Use a Bento Grid layout | Traditional linear portfolio layout | Bento Grid provides better visual organization but requires additional responsive layout planning. |
+| 2 | Use vanilla HTML, CSS and JavaScript | React or another frontend framework | A static implementation reduces dependencies and simplifies deployment but provides fewer built-in development features. |
+| 3 | Use centralized translation objects | Separate HTML pages for each language | Centralized translations reduce duplicated code but require JavaScript for dynamic language switching. |
+| 4 | Use a single-page architecture | Multiple independent pages | A single page simplifies navigation and deployment but may become longer as more content is added. |
+| 5 | Use a public GitHub profile for contact | Backend-based contact form | GitHub avoids collecting visitor data and reduces security risks but does not provide direct messaging through the website. |
 
 ### 4.5 Reused components
 
@@ -251,7 +254,7 @@ is none.
 
 | Component | Where it is used | Licence |
 | --- | --- | --- |
-| | | |
+| none | No third-party components are currently planned | Not applicable |
 
 ---
 
