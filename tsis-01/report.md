@@ -124,7 +124,7 @@ is optional: a question you asked me, and the answer, if any.
 | CP1 Requirements | 2026-12-11 | 28c2b93 | none | Defined project scope, functional and non-functional requirements, user stories, acceptance criteria, backlog and privacy requirements. |
 | CP2 Design | 2026-12-11 | 2160ee1 | None | Created sitemap, desktop and mobile wireframes, UML use-case and component diagrams, architecture documentation and design decisions. |
 | CP3 Prototype | 2026-12-11 | f30d29b | None | Generated the initial website using Google Stitch, preserved the original output, refactored the source code, added personal content, multilingual support, responsive layouts and a personal photo gallery. |
-| CP4 Quality | 2026-12-11 | | | |
+| CP4 Quality | 2026-12-11 | 519f938 | None | Completed functional testing, acceptance criteria traceability, multilingual verification, Lighthouse audits, security assessment, agentic code review and regression testing. |
 | CP5 Launch | 2026-12-11 | | | |
 
 ---
