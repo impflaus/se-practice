@@ -97,21 +97,22 @@ At least one criterion per story, in Given / When / Then:
 
 | Item | Stories / requirements | Priority | Iteration | Status |
 | --- | --- | --- | --- | --- |
-| Define requirements and project scope | FR-01–FR-10, NFR-01–NFR-07 | must | 1 | In progress |
-| Prepare content and privacy inventory | FR-01–FR-06, FR-09, FR-10, NFR-04 | must | 1 | Planned |
-| Create sitemap, wireframes and UML diagrams | NFR-01, NFR-02, NFR-07 | must | 1 | Planned |
-| Implement Bento Grid layout | US-05, NFR-01 | must | 2 | Planned |
-| Implement personal and educational content | US-01, US-03 | must | 2 | Planned |
-| Implement skills and project sections | US-02 | must | 2 | Planned |
-| Implement navigation | FR-08, NFR-02 | must | 2 | Planned |
-| Implement three-language support | US-04, FR-07 | must | 2 | Planned |
-| Implement contact and privacy sections | US-06, US-07 | must | 2 | Planned |
-| Add interface animations | NFR-01, NFR-06 | could | 2 | Planned |
-| Test functional and non-functional requirements | AC-01–AC-07, NFR-01–NFR-07 | must | 3 | Planned |
+| Define requirements and project scope | FR-01–FR-10, NFR-01–NFR-07 | must | 1 | Done |
+| Prepare content and privacy inventory | FR-01–FR-06, FR-09, FR-10, NFR-04 | must | 1 | In progress |
+| Create sitemap, wireframes and UML diagrams | NFR-01, NFR-02, NFR-07 | must | 1 | Done |
+| Implement Bento Grid layout | US-05, NFR-01 | must | 2 | Done |
+| Implement personal and educational content | US-01, US-03 | must | 2 | Done |
+| Implement skills and project sections | US-02 | must | 2 | Done |
+| Implement navigation | FR-08, NFR-02 | must | 2 | Done |
+| Implement three-language support | US-04, FR-07 | must | 2 | Done |
+| Implement contact and privacy sections | US-06, US-07 | must | 2 | Done |
+| Add interface animations | NFR-01, NFR-06 | could | 2 | Done |
+| Add personal portrait and photo gallery | US-03, NFR-04 | should | 2 | Done |
+| Test functional and non-functional requirements | AC-01–AC-07, NFR-01–NFR-07 | must | 3 | In progress |
 | Perform agentic code review | NFR-03–NFR-07 | must | 3 | Planned |
-| Fix identified defects | FR-01–FR-10, NFR-01–NFR-07 | must | 3 | Planned |
+| Fix identified defects | FR-01–FR-10, NFR-01–NFR-07 | must | 3 | In progress |
 | Deploy website on InfinityFree with HTTPS | NFR-05 | must | 3 | Planned |
-| Complete documentation and release evidence | All requirements | must | 3 | Planned |
+| Complete documentation and release evidence | All requirements | must | 3 | In progress |
 
 ### 2.5 Checkpoints
 
@@ -137,17 +138,27 @@ language version exists (`n/a` for an image without text).
 
 | Item | kk | ru | en | Source and owner | Licence or permission |
 | --- | --- | --- | --- | --- | --- |
-| Personal introduction | planned | planned | planned | Personal information, website owner | Own content |
-| Educational background | planned | planned | planned | Personal educational experience | Own content |
-| Completed academic courses | planned | planned | planned | Personal academic experience | Own content |
-| Technical skills | planned | planned | planned | Personal knowledge and experience | Own content |
-| Project descriptions | planned | planned | planned | Personal and academic projects | Own descriptions |
-| Achievements | planned | planned | planned | Personal achievements | Own content |
-| Hobbies and interests | planned | planned | planned | Personal experience | Own content |
-| Career goals | planned | planned | planned | Personal career plans | Own content |
-| Navigation and interface labels | planned | planned | planned | AI-assisted interface content | Reviewed by website owner |
-| Contact information | planned | planned | planned | Personal GitHub profile | Own public profile |
-| Privacy statement | planned | planned | planned | Website owner | Own content |
+| Personal introduction | yes | yes | yes | Personal information, website owner | Own content |
+| Educational background | yes | yes | yes | Personal educational experience | Own content |
+| Completed academic courses | yes | yes | yes | Personal academic experience | Own content |
+| Technical skills | yes | yes | yes | Personal knowledge and experience | Own content |
+| Project descriptions | yes | yes | yes | Personal and academic projects | Own descriptions |
+| Achievements | yes | yes | yes | Personal technical achievements | Own content |
+| Hobbies and interests | yes | yes | yes | Personal experience | Own content |
+| Career goals | yes | yes | yes | Personal career plans | Own content |
+| Navigation and interface labels | yes | yes | yes | AI-assisted interface content | Reviewed by website owner |
+| Contact information | yes | yes | yes | Personal GitHub profile | Own public profile |
+| Privacy statement | yes | yes | yes | Website owner | Own content |
+| Personal portrait | n/a | n/a | n/a | Personal photo collection | Owner permission required |
+| Personal gallery photograph 01 | n/a | n/a | n/a | Personal photo collection | Permission of depicted people required |
+| Personal gallery photograph 02 | n/a | n/a | n/a | Personal photo collection | Permission of depicted people required |
+| Personal gallery photograph 03 | n/a | n/a | n/a | Personal photo collection | Owner permission required |
+| Gallery content | yes | yes | yes | Personal content and AI-assisted translations | Owner-reviewed content |
+| Favicon and decorative graphics | n/a | n/a | n/a | AI-generated website assets | AI-generated assets |
+| Page metadata | yes | yes | yes | AI-assisted website content | Reviewed by website owner |
+| Validation and error messages | yes | yes | yes | AI-assisted interface content | Own project content |
+| Footer | yes | yes | yes | Personal and AI-assisted content | Own project content |
+
 
 ### 3.2 Personal details
 
@@ -170,6 +181,9 @@ language version exists (`n/a` for an image without text).
 | Academic grades | omitted | Confidential academic information |
 | Personal documents | omitted | Prevents unauthorized access and misuse |
 | Account credentials | omitted | Protects account security |
+| Personal portrait | public | Provides a personal identity for the portfolio |
+| Personal photo gallery | public | Presents personal interests and life outside university |
+| GPS metadata in photographs | omitted | Prevents disclosure of private location information |
 
 ### 3.3 Privacy and ethical risks
 
@@ -206,7 +220,6 @@ Personal Portfolio (index.html)
 ├── Achievements
 ├── Hobbies and Interests
 ├── Beyond the Code (Photo Gallery)
-├── Future Career Goals
 ├── Future Career Goals
 ├── Contact
 └── Privacy Statement
@@ -250,6 +263,7 @@ At least two.
 | 3 | Use centralized translation objects | Separate HTML pages for each language | Centralized translations reduce duplicated code but require JavaScript for dynamic language switching. |
 | 4 | Use a single-page architecture | Multiple independent pages | A single page simplifies navigation and deployment but may become longer as more content is added. |
 | 5 | Use a public GitHub profile for contact | Backend-based contact form | GitHub avoids collecting visitor data and reduces security risks but does not provide direct messaging through the website. |
+| 6 | Add a personal portrait and Bento-style photo gallery | Text-only portfolio | Photographs make the portfolio more personal but increase asset size and require additional privacy checks. |
 
 ### 4.5 Reused components
 
@@ -416,6 +430,7 @@ first four each at least once. Use the columns of your three languages.
 | View Projects | button | Жобаларды көру | Смотреть проекты | View Projects |
 | Page title | metadata | Дәурен Қазтай — ҚБТУ студентінің портфолиосы | Даурен Казтай — Портфолио студента КБТУ | Dauren Kaztay — KBTU Student Portfolio |
 | Technical Skills | content | Техникалық дағдылар | Технические навыки | Technical Skills |
+| Photo unavailable | validation | Жеке фотосурет қолжетімсіз | Личная фотография недоступна | Personal photograph unavailable |
 
 ### 6.2 Review and encoding
 
@@ -470,10 +485,16 @@ The tool, what it checked, and its real output or score.
 
 | Tool | What it checked | Result |
 | --- | --- | --- |
-| | | |
+| TSIS automated checker (Python) | Repository structure, requirements, documentation, multilingual support, UML and submission evidence | 15 PASS, 11 FAIL, 0 ERROR |
 
 ```text
-(paste here)
+PASS W1 site/: an entry page and a README
+PASS W2 site/ is clean: no .env, node_modules, nested .git or keys; under 25 MB
+PASS E2 evidence/: one screenshot per language
+
+SUMMARY pass=15 fail=11 error=0 (26 checks)
+
+Full output: `evidence/checker-cp4-initial.txt`
 ```
 
 ### 7.4 Manual user test
