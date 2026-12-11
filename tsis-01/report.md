@@ -609,7 +609,7 @@ Use the same IDs as `known_fails` in `submission.yml`. Write `none` if the run i
 
 | Check | Why it stays |
 | --- | --- |
-| | |
+| A1 | AI tools were used throughout planning, implementation, testing, debugging, refactoring and review. However, the complete original interaction transcripts were not fully documented before submission. |
 
 ---
 
