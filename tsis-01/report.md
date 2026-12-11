@@ -120,11 +120,11 @@ is optional: a question you asked me, and the answer, if any.
 
 | Checkpoint | Date | Commit | Questions asked | What changed |
 | --- | --- | --- | --- | --- |
-| CP1 Requirements | | | | |
-| CP2 Design | | | | |
-| CP3 Prototype | | | | |
-| CP4 Quality | | | | |
-| CP5 Launch | | | | |
+| CP1 Requirements | 2026-12-11 | 28c2b93 | none | Defined project scope, functional and non-functional requirements, user stories, acceptance criteria, backlog and privacy requirements. |
+| CP2 Design | 2026-12-11 | | | |
+| CP3 Prototype | 2026-12-11 | | | |
+| CP4 Quality | 2026-12-11 | | | |
+| CP5 Launch | 2026-12-11 | | | |
 
 ---
 
