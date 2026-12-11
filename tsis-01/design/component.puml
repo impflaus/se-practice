@@ -1,0 +1,34 @@
+
+@startuml
+skinparam componentStyle rectangle
+
+actor "Visitor" as User
+
+node "InfinityFree Hosting" {
+
+    component "HTML Structure\nindex.html" as HTML
+    component "Bento Grid Layout\nstyles.css" as CSS
+    component "Application Logic\napp.js" as JS
+    component "Navigation Controller" as NAV
+    component "Language Controller" as LANG
+    component "Translation Content\ntranslations.js" as CONTENT
+    component "Local Assets" as ASSETS
+
+    HTML ..> CSS : loads styles
+    HTML ..> JS : loads scripts
+    HTML ..> ASSETS : displays resources
+
+    JS ..> NAV : controls navigation
+    JS ..> LANG : manages languages
+
+    LANG ..> CONTENT : reads translations
+    LANG ..> HTML : updates content
+    NAV ..> HTML : navigates sections
+}
+
+component "GitHub Profile" as GITHUB <<external>>
+
+User --> HTML : HTTPS
+HTML ..> GITHUB : external link
+
+@enduml

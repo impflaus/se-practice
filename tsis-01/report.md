@@ -223,8 +223,8 @@ Global functionality:
 
 | Diagram | Kind | File in `design/` |
 | --- | --- | --- |
-| Behaviour | use-case or sequence | |
-| Structure | component or class | |
+| Behaviour | Use-case diagram | design/use-case.puml |
+| Structure | Component diagram | design/component.puml |
 
 ### 4.3 Architecture
 
