@@ -404,23 +404,27 @@ first four each at least once. Use the columns of your three languages.
 
 | Element | Kind | Kazakh | Russian | English |
 | --- | --- | --- | --- | --- |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
-| | | | | |
+| Home | navigation | Басты | Главная | Home |
+| About | navigation | Мен туралы | Обо мне | About |
+| Education | navigation | Білім | Образование | Education |
+| Skills | navigation | Дағдылар | Навыки | Skills |
+| Projects | navigation | Жобалар | Проекты | Projects |
+| Achievements | navigation | Жетістіктер | Достижения | Achievements |
+| Gallery | navigation | Галерея | Галерея | Gallery |
+| Contact | navigation | Байланыс | Контакты | Contact |
+| Privacy | navigation | Құпиялылық | Приватность | Privacy |
+| View Projects | button | Жобаларды көру | Смотреть проекты | View Projects |
+| Page title | metadata | Дәурен Қазтай — ҚБТУ студентінің портфолиосы | Даурен Казтай — Портфолио студента КБТУ | Dauren Kaztay — KBTU Student Portfolio |
+| Technical Skills | content | Техникалық дағдылар | Технические навыки | Technical Skills |
 
 ### 6.2 Review and encoding
 
 | | |
 | --- | --- |
-| How I reviewed the translations (and which tools assisted) | |
-| How the switch keeps the visitor on the same page | |
-| `lang` attribute per language | |
-| UTF-8 and Kazakh letters checked on the deployed site | |
+| How I reviewed the translations (and which tools assisted) | AI-assisted translations were reviewed manually by switching between English, Russian and Kazakh in Chrome and inspecting the website content. |
+| How the switch keeps the visitor on the same page | JavaScript dynamically updates translated content without navigating to another page. The current section is preserved. |
+| `lang` attribute per language | Verified using Chrome DevTools Console: English = en, Russian = ru, Kazakh = kk. Page title and meta description also change according to the selected language. |
+| UTF-8 and Kazakh letters checked on the deployed site | Kazakh characters were displayed correctly during local testing. Public deployment verification is pending. |
 
 ---
 
