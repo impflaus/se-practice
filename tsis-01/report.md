@@ -18,7 +18,7 @@ grader find your answers by them. You can add rows to any table, but never remov
 | Exact model (with its version, or `not displayed`) | Gemini 4 Hydrogen |
 | Stack (HTML/CSS/JS, PHP, React…, and any CSS framework) | HTML, CSS, JavaScript |
 | Languages of the site (Kazakh, Russian, English; a mother tongue in place of one: say which) | Kazakh, Russian, English |
-| Hosting (InfinityFree, the subdomain) | InfinityFree (free subdomain) |
+| Hosting (InfinityFree, the subdomain) | InfinityFree (Free Hosting), dauren-portfolio.xo.je |
 
 ---
 
@@ -122,7 +122,7 @@ is optional: a question you asked me, and the answer, if any.
 | --- | --- | --- | --- | --- |
 | CP1 Requirements | 2026-12-11 | 28c2b93 | none | Defined project scope, functional and non-functional requirements, user stories, acceptance criteria, backlog and privacy requirements. |
 | CP2 Design | 2026-12-11 | 2160ee1 | None | Created sitemap, desktop and mobile wireframes, UML use-case and component diagrams, architecture documentation and design decisions. |
-| CP3 Prototype | 2026-12-11 | | | |
+| CP3 Prototype | 2026-12-11 | f30d29b | None | Generated the initial website using Google Stitch, preserved the original output, refactored the source code, added personal content, multilingual support, responsive layouts and a personal photo gallery. |
 | CP4 Quality | 2026-12-11 | | | |
 | CP5 Launch | 2026-12-11 | | | |
 
@@ -205,6 +205,8 @@ Personal Portfolio (index.html)
 ├── Projects
 ├── Achievements
 ├── Hobbies and Interests
+├── Beyond the Code (Photo Gallery)
+├── Future Career Goals
 ├── Future Career Goals
 ├── Contact
 └── Privacy Statement
@@ -212,6 +214,8 @@ Personal Portfolio (index.html)
 Global functionality:
 ├── Navigation Menu
 └── Language Switch (KK / RU / EN)
+
+
 ```
 
 | Wireframe | File in `design/` |
@@ -262,12 +266,118 @@ is none.
 
 ### 5.1 The first version
 
-**First usable output, committed unchanged:** (the commit hash)
+**First usable output, committed unchanged:** 33013dc
 
 The exact initial prompt:
 
 ```text
-(paste here)
+Create a modern, premium personal portfolio website for Dauren Kaztay, a university student at KBTU.
+PROJECT OBJECTIVE
+Build a professional personal portfolio that presents the student's educational background, technical skills, academic projects, achievements, interests and future career goals.
+DESIGN DIRECTION
+
+
+Use a modern Bento Grid layout with cards of different sizes.
+
+Dark, minimalist and professional visual style.
+
+Background color: #101114.
+
+Card background: #22252B.
+
+Accent color: #B7F397.
+
+Primary text color: #F4F4F5.
+
+Modern sans-serif typography with strong visual hierarchy.
+
+Rounded cards, subtle borders and generous spacing.
+
+Smooth hover effects and subtle animations.
+
+Avoid excessive gradients, visual clutter and unnecessary decorations.
+
+Make the website visually distinctive rather than using a generic portfolio template.
+WEBSITE STRUCTURE
+Create a single-page website containing the following sections:
+
+
+Home / Hero — name, short professional introduction and a View Projects button.
+
+About Me — personal background and interests.
+
+Education — university, major, previous school and completed academic courses.
+
+Technical Skills — programming languages, tools and technologies.
+
+Selected Projects — cards containing project titles, descriptions and technologies.
+
+Achievements — verified academic and personal accomplishments.
+
+Hobbies and Interests.
+
+Future Career Goals.
+
+Contact — link to GitHub: https://github.com/impflaus.
+
+Privacy Statement.
+
+Footer.
+MULTILINGUAL SUPPORT
+Support three complete languages:
+
+
+Kazakh (kk)
+
+Russian (ru)
+
+English (en)
+Include a visible language switch in the header. Switching languages must preserve the current section and update all visible content, navigation labels, buttons, metadata and the HTML lang attribute.
+Store translations separately from the HTML layout. Save the selected language preference using localStorage, with graceful fallback if storage is unavailable.
+RESPONSIVE DESIGN
+
+
+Desktop: multi-column Bento Grid.
+
+Tablet: adaptive two-column layout.
+
+Mobile: single-column card layout.
+
+Support viewport widths from 320px to 1920px.
+
+No horizontal scrolling.
+
+Accessible mobile navigation.
+
+Keep all content available on smaller screens.
+TECHNICAL REQUIREMENTS
+Use vanilla HTML5, CSS3 and JavaScript.
+Organize the implementation into:
+
+
+index.html
+
+styles.css
+
+app.js
+
+translations.js
+
+assets/
+Use semantic HTML, accessible navigation, keyboard-friendly controls, visible focus states, sufficient color contrast, UTF-8 encoding and alternative text for informative images.
+Include graceful error handling for unsupported language values and unavailable browser storage.
+Respect prefers-reduced-motion.
+Avoid unnecessary external dependencies.
+The website must work on static InfinityFree hosting over HTTPS without a backend, database or build process.
+PRIVACY AND SECURITY
+Do not publish student IDs, home addresses, private phone numbers, academic grades, certificates, personal documents or credentials.
+Do not invent personal achievements, skills, educational details or projects.
+Only use the provided verified personal information. Leave unknown personal content clearly marked for the owner to complete during the subsequent review.
+Do not include authentication, tracking scripts or a contact form that collects personal information.
+Use original graphical elements or appropriately licensed resources.
+DELIVERABLE
+Generate a complete functional website with desktop and mobile layouts, consistent visual design and maintainable source code.
+Include all required sections and functional language switching, not just a visual mockup.
 ```
 
 ### 5.2 Clean-up of the generated code
@@ -277,11 +387,11 @@ looked.
 
 | Looked for | What I found and removed |
 | --- | --- |
-| Unused code | |
-| Placeholder text | |
-| Fabricated claims | |
-| Exposed secrets | |
-| Unnecessary packages | |
+| Unused code | Created a unified website structure with separate HTML, CSS, application logic and translation files. |
+| Placeholder text | Removed Owner review labels and replaced incomplete sections with actual personal information. Removed the unused third project card. |
+| Fabricated claims | Used actual educational background, technical skills and projects. No fictional awards or certificates were introduced. |
+| Exposed secrets | Pending final security inspection. |
+| Unnecessary packages | Pending final dependency and external resource inspection. |
 
 ---
 
